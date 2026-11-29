@@ -44,3 +44,9 @@
 ## 对照提示词增强规则与保留可复验版本
 
 - **已采用对照与记录方法，2026-11-28。** Prompt Optimizer 仓库的对照 Skill 用已配置的模型测试文本候选，固定共用输入并保存原始结果和个别失败。产品的收藏还能保留变量、示例与来源。迁移到[增强对照](../../short-video-supervisor/references/review-loop.md#比较一句话增强的收益)时，分别检查写词结果和实际 H3 样片，保留能复跑的正文、素材和版本。仓库页面另列视频工作区，具体视频入口及模型接入能力按对应工作流验证。 [对照 Skill](https://github.com/linshenkx/prompt-optimizer/blob/develop/.agents/skills/prompt-optimizer-compare/SKILL.md) · [新版 MCP 操作与请求字段](https://github.com/linshenkx/prompt-optimizer/blob/develop/docs/user/desktop-mcp.md#优化测试评估与比较) · [变量与示例保存](https://github.com/linshenkx/prompt-optimizer/blob/develop/releases/v2.9.6.en.md)
+
+## 定稿剧本、静帧和字幕的外部资料复核
+
+- **Gaven 剧本转视频提示词**的单文件版、技能与镜头、表演、连续性三个参考内容。吸收整段摄影机的动静节奏、关键接触松手与复位、素材当前身份和实际使用状态、段末到后段起幅。片长、逐镜计时、配乐与输出字段按目标工作流和用户决定。
+- **Gaven 图像提示词导演**的单文件版、技能与拍摄胶片、导演视觉、摄影风格、印片四份参考。吸收单帧定格、实体来源核对、主视觉与成像、最后色调分工。预设按当前画面展开为具体视觉特征。皮肤底色沿用资料，精确调色交给实际后期。
+- **Gaven 音频同步字幕**的技能、对齐证据、工具脚本与测试。吸收「转写草稿 → 文本确认 → 按最终音轨取证 → 输出后验收」及文本、音频、时码版本绑定。参考实现面向 25 fps 连续口播，对白戏的停顿与其他帧率按实际时间轴。原实现的逐词映射要求文本串完整相等，删填充词时要明确保留词的来源索引或重做对齐。当前记录为方法复核，成片同步按实际证据判断。

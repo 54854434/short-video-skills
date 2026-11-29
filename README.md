@@ -20,6 +20,8 @@
 
 明确要求成人向性内容或指定成人亲密场面专项时，额外读[成人场面调度](.agents/skills/adult-scene-direction/SKILL.md#适用范围与调用)。从同一版本按需打开相关参考，再交回 H3 格式与分段规则。混合剧本只在对应场次调用。
 
+已有定稿剧本时，按[分场到生成片段](.agents/skills/short-video-production/references/directing.md#从定稿剧本到实际生成片段)排动作、试读对白和检查段间接点。只做参考图时按[静帧设计](.agents/skills/h3-visual-prompting/references/reference-assets.md#定格素材版本与可见状态)。需要字幕时，有实际音频后走[对白与字幕同步](.agents/skills/short-video-production/references/postproduction-and-review.md#对白与字幕同步)。
+
 **交付前判断稿件状态。** H3 格式、实际输入模式、需要的素材绑定和关键镜头连续性均可核对时，交付可粘贴成稿。若必读文件无法访问、关键场面无法核对，或本段要求用的素材尚未实际绑定，继续完成可确定的剧本、镜头或资产方案，把受影响段落标为「待核对稿」，说明缺哪一项。素材待准备时保留所需文件名与职责，避免把方案自动改为纯文生成稿。跨对话续作使用[最小交接记录](.agents/skills/short-video-supervisor/references/progress.md#最小交接记录)。
 
 可参照[完整的两镜 Ref2VA 示例](.agents/skills/h3-visual-prompting/references/examples/courtyard-ring-1160.txt)。默认交付可复制的 1160 成稿和确有参考时的素材对应信息。DirectorDesk 清单按需提供。

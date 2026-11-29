@@ -33,6 +33,7 @@
 | 动态写真里有局部互动、完整体态和对镜表情 | [动态写真与镜头互动](../../video-scene-direction/references/live-action-performance.md#动态写真与镜头互动) | 用户指定的主要看点占足时长，接触和反馈同框可读，手势、目光和有惯性的发束在实际镜头里有触发与收势；身体、服装与参考职责对得上 |
 | 微表情读不出，或角色抢在反应前开口 | [H3 微表情的英文写法](../../video-scene-direction/references/live-action-performance.md#h3-微表情的英文写法) | 从成稿核对触发、具体部位、可见变化和开口或沉默的先后。眼与嘴在关键时刻可见。使用情绪锚定词时，把情绪幅度与动作顺序分开验收 |
 | 声音负责冲击、提示或跨镜衔接 | [声音与卡拍](../../video-scene-direction/references/music-and-sound.md) | 能找出声音开始的接触或事件，知道哪层延续、哪层该退下。需要对帧时把准确落点交给时间线 |
+| 用成片生成正式字幕或修字幕漂移 | [对白与字幕同步](../../short-video-production/references/postproduction-and-review.md#对白与字幕同步) | 每条文字可在最终音频核对，开始和结束有对齐或试听证据。项目帧率、停顿和剪接按实际时间线处理 |
 | 固定台词、静默反应或样片乱说话 | [对白与静默控制](../../h3-visual-prompting/references/h3-formats.md#对白与静默控制) | 有原文、说话者和收口动作，声景提供明确的环境或拟音，静默段的表演与发声要求相容 |
 | 招牌、屏幕、包装原字，或指定服装细节必须看清 | [画内文字与可读性](../../h3-visual-prompting/references/h3-formats.md#画内文字与可读性)、[主体外形写法](../../h3-visual-prompting/references/shot-enhancement.md#让主体外形在画面里可辨认) | 字样有原文、载体和读得出的取景。服装与配件有对应景别和实际可见时段 |
 | 角色、动物、道具或场景必须稳定 | [主体外形和场景交互](../../h3-visual-prompting/references/shot-enhancement.md)、[H3 素材职责](../../h3-visual-prompting/references/h3-formats.md) | 角色或场景在镜头里有稳定称呼和可见识别点。各参考对应实际素材，只继承它负责的特征 |
