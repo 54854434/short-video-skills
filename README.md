@@ -8,9 +8,9 @@
 
 把这句和你的创意一起发给能读取 GitHub 的模型。
 
-> 请先完整读取 54854434/short-video-skills 的 README「在聊天模式或其他模型中调用」及其中的必读文件，严格按仓库规则为下面的创意生成 MiniMax H3／ComfyUI 1160 提示词，并列出实际资产图的文件名与绑定关系。
+> 请先读取我提供的 README 链接及其中本任务必读的文件，使用同一 GitHub 提交的规则为下面的创意生成 MiniMax H3／ComfyUI 1160 提示词，并列出实际资产图的文件名与绑定关系。关键文件或实际素材未核对时，将受影响部分标为待核对稿。
 
-按以下顺序读正文和链接。使用指定分支或 PR 时，所有文件从同一版本读取。链接打不开时说明缺失的文件，再用已读规则继续可完成的部分。
+按以下顺序读正文和链接。优先使用用户给的 README 永久链接；给的是分支或 PR 时，先确认该版本的提交，再从同一提交读取下述文件。正式使用选择已发布版本，测试 PR 选择它的提交，不混读默认分支。
 
 1. [视频调度入口](.agents/skills/short-video-supervisor/SKILL.md)用于定镜头、选相关专业参考和做终审。
 2. [H3 格式与 1160](.agents/skills/h3-visual-prompting/references/h3-formats.md)用于选择生成模式、保留对应字段和装配 1160。使用实际参考的 Ref2VA 按六字段顺序输出，纯文生按 T2VA 三字段输出。每个生成段有 `[SHOT_START]`、`===H3_PROMPT===`、场景、视频、音频调度区、`[SHOT_END]`。镜头正文用英文，原对白、画内文字和匹配素材名保持原样。只有真实切镜写切点。
@@ -19,6 +19,8 @@
 4. [环境状态接镜](.agents/skills/h3-visual-prompting/references/shot-enhancement.md#把环境状态接到下一镜)和[环境连续性核对](.agents/skills/short-video-supervisor/references/event-validation.md#环境连续性核对)用于审查每个切点。上一镜写出接触与留下的结果，下一镜先接该状态再行动。导演清单留在审稿中，成稿用对应 Shot 的自然叙述。
 
 明确要求成人向性内容或指定成人亲密场面专项时，额外读[成人场面调度](.agents/skills/adult-scene-direction/SKILL.md#适用范围与调用)。从同一版本按需打开相关参考，再交回 H3 格式与分段规则。混合剧本只在对应场次调用。
+
+**交付前判断稿件状态。** H3 格式、实际输入模式、需要的素材绑定和关键镜头连续性均可核对时，交付可粘贴成稿。若必读文件无法访问、关键场面无法核对，或本段要求用的素材尚未实际绑定，继续完成可确定的剧本、镜头或资产方案，把受影响段落标为「待核对稿」，说明缺哪一项。素材待准备时保留所需文件名与职责，避免把方案自动改为纯文生成稿。跨对话续作使用[最小交接记录](.agents/skills/short-video-supervisor/references/progress.md#最小交接记录)。
 
 可参照[完整的两镜 Ref2VA 示例](.agents/skills/h3-visual-prompting/references/examples/courtyard-ring-1160.txt)。默认交付可复制的 1160 成稿和确有参考时的素材对应信息。DirectorDesk 清单按需提供。
 
