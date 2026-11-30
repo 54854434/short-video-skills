@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from itertools import zip_longest
 import math
 from pathlib import Path
 import re
@@ -28,7 +29,20 @@ OPENING_TIMECODE_PATTERN = re.compile(r"(?:(?:At|From)\s+)?\d{1,2}:[0-5]\d(?:\.\
 SEGMENT_PATTERN = re.compile(r"(?ms)^\[SHOT_START\][ \t]*\n(.*?)^\[SHOT_END\][ \t]*$")
 SECTION_PATTERN = re.compile(r"(?m)^===([A-Z0-9_]+)===[ \t]*$")
 SECTIONS_1160 = ("H3_PROMPT", "SCENE_INSTRUCTION", "VIDEO_INSTRUCTION", "AUDIO_INSTRUCTION")
-SEGMENT_DURATION_PATTERN = re.compile(r"(?m)^\*\*时长\*\*:[ \t]*(\d+(?:\.\d+)?)[ \t]*秒[ \t]*$")
+SEGMENT_DURATION_PATTERN = re.compile(r"(?m)^\*\*时长\*\*[：:][ \t]*(\d+(?:\.\d+)?)[ \t]*秒[ \t]*$")
+SLOT_SECTIONS = dict(zip(SECTIONS_1160[1:], ("Picture", "Video", "Audio")))
+SLOT_KINDS = {
+    "角色": "Picture", "场景": "Picture", "道具": "Picture", "分镜": "Picture",
+    "其他": "Picture", "视频": "Video", "音频": "Audio", "音色": "Audio",
+    "音效": "Audio", "音乐": "Audio",
+}
+SLOT_TYPES = {"scene": "场景", "character": "角色", "prop": "道具", "video": "视频", "audio": "音频"}
+SLOT_NAME_PATTERN = re.compile(r"(" + "|".join(SLOT_KINDS) + r")[A-Z]+")
+REFERENCE_PATTERN = re.compile(r"<(Picture|Video|Audio)\s+(\d+)>", re.IGNORECASE)
+DIRECTOR_HEADING_PATTERN = re.compile(
+    r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?(?:ENVIRONMENTAL STATE CONTINUITY"
+    r"(?:[ \t]*[-–—][ \t]*CRITICAL)?|PERFORMANCE AND DIALOGUE)[ \t]*:?[ \t]*$"
+)
 
 
 def parse_fields(prompt, mode):
@@ -73,6 +87,24 @@ def check_shots(description, mode, duration):
     return len(shots)
 
 
+def normalize_slot(slot):
+    category, sep, name = slot.partition(":")
+    if sep:
+        category = SLOT_TYPES.get(category, category)
+        if category in SLOT_TYPES.values() and re.fullmatch(r"[A-H]", name):
+            name = category + name
+    else:
+        name = category
+
+    match = SLOT_NAME_PATTERN.fullmatch(name)
+    if not match:
+        raise ValueError(f"Invalid 1160 slot name: {slot!r}. Copy the configured slot name.")
+    prefix = match[1]
+    if sep and category != prefix and not (category == "音频" and SLOT_KINDS[prefix] == "Audio"):
+        raise ValueError(f"Slot type does not match its name: {slot!r}.")
+    return SLOT_KINDS[prefix], name
+
+
 def check_1160_slots(section, raw_slots, mode):
     try:
         instruction = json.loads(raw_slots)
@@ -84,9 +116,19 @@ def check_1160_slots(section, raw_slots, mode):
     if mode == "t2va" and slots:
         raise ValueError(f"{section} must have empty slots for a text-only segment.")
 
+    names = []
+    for slot in slots:
+        kind, name = normalize_slot(slot)
+        if kind != SLOT_SECTIONS[section]:
+            raise ValueError(f"{section} cannot contain {kind} slot {slot!r}.")
+        if name in names:
+            raise ValueError(f"{section} repeats slot {name}.")
+        names.append(name)
+    return names
+
 
 def parse_1160_bodies(prompt, mode, duration):
-    bodies = []
+    segments = []
     previous_end = 0
     for index, block in enumerate(SEGMENT_PATTERN.finditer(prompt), start=1):
         content = block.group(1)
@@ -97,22 +139,91 @@ def parse_1160_bodies(prompt, mode, duration):
             raise ValueError(f"Segment {index} needs sections in order: {', '.join(SECTIONS_1160)}.")
         metadata, body, scene, video, audio = parts[::2]
         declared = SEGMENT_DURATION_PATTERN.search(metadata)
-        if declared and duration is not None and float(declared.group(1)) != duration:
-            raise ValueError(f"Segment {index} lists {declared.group(1)}s, panel duration is {duration:g}s.")
-        for section, raw_slots in zip(SECTIONS_1160[1:], (scene, video, audio)):
-            check_1160_slots(section, raw_slots, mode)
-        bodies.append(body.strip())
+        segment_duration = duration
+        if declared:
+            declared_duration = float(declared[1])
+            if not math.isfinite(declared_duration) or declared_duration <= 0:
+                raise ValueError(f"Segment {index} needs a positive duration.")
+            if duration is not None and declared_duration != duration:
+                raise ValueError(f"Segment {index} lists {declared[1]}s, panel duration is {duration:g}s.")
+            segment_duration = declared_duration
+        slots = {
+            kind: check_1160_slots(section, raw, mode)
+            for (section, kind), raw in zip(SLOT_SECTIONS.items(), (scene, video, audio))
+        }
+        segments.append((body.strip(), segment_duration, slots))
         previous_end = block.end()
-    if not bodies or prompt[previous_end:].strip():
+    if not segments or prompt[previous_end:].strip():
         raise ValueError("Match each [SHOT_START] with [SHOT_END].")
-    return bodies
+    return segments
 
 
-def check_body(prompt, mode, duration):
+def read_binding_rows(rows, label):
+    if not isinstance(rows, list):
+        raise ValueError(f"{label} must be an array of bindings.")
+    result = {kind: [] for kind in SLOT_SECTIONS.values()}
+    for row in rows:
+        if not isinstance(row, dict) or not all(
+            isinstance(row.get(key), str) and row[key].strip() for key in ("slot", "name", "file")
+        ):
+            raise ValueError(f"{label} bindings need nonempty slot, name and file strings.")
+        kind, slot = normalize_slot(row["slot"])
+        if any(entry[0] == slot for entry in result[kind]):
+            raise ValueError(f"{label} repeats slot {slot}.")
+        result[kind].append((slot, row["name"], row["file"]))
+    return result
+
+
+def compare_bindings(record, slots):
+    if not isinstance(record, dict):
+        raise ValueError("Each bindings record needs planned and loaded arrays.")
+    planned = read_binding_rows(record.get("planned"), "planned")
+    loaded = read_binding_rows(record.get("loaded"), "loaded")
+    for kind, expected in planned.items():
+        if slots is not None and slots[kind] != [row[0] for row in expected[:len(slots[kind])]]:
+            raise ValueError(f"Planned {kind} slots do not match the 1160 slot order.")
+        for index, (wanted, actual) in enumerate(zip_longest(expected, loaded[kind]), start=1):
+            if wanted != actual:
+                raise ValueError(
+                    f"Loaded {kind} {index} differs from the plan or is out of order: "
+                    f"expected {wanted}, got {actual}."
+                )
+    return loaded
+
+
+def check_body(prompt, mode, duration, references=None):
     fields = parse_fields(prompt, mode)
-    if mode == "t2va" and re.search(r"<(?:Picture|Video|Audio) \d+>", prompt):
-        raise ValueError("T2VA uses a text-only body. Choose a reference mode for asset tags.")
+    heading = DIRECTOR_HEADING_PATTERN.search(prompt)
+    if heading:
+        raise ValueError(f"Keep the director heading {heading[0].strip()!r} outside the model body.")
+
+    tags = list(REFERENCE_PATTERN.finditer(prompt))
+    if mode == "t2va" and (tags or (references is not None and any(references.values()))):
+        raise ValueError("T2VA uses a text-only body. Choose a reference mode for asset tags or bindings.")
+    for tag in tags:
+        kind = tag[1].capitalize()
+        number = int(tag[2])
+        if number < 1:
+            raise ValueError(f"{tag[0]} must use a positive reference number.")
+        if references is not None and number > len(references[kind]):
+            raise ValueError(f"{tag[0]} exceeds the {len(references[kind])} {kind} slot(s) for this segment.")
     return check_shots(fields[DESCRIPTION_FIELDS[mode]], mode, duration)
+
+
+def check_prompt(prompt, mode, duration=None, bindings=None):
+    prompt = prompt.strip()
+    wrapped = prompt.startswith("[SHOT_START]")
+    segments = parse_1160_bodies(prompt, mode, duration) if wrapped else [(prompt, duration, None)]
+    if bindings is not None and (not isinstance(bindings, list) or len(bindings) != len(segments)):
+        raise ValueError("Provide one bindings record per segment.")
+    shot_count = 0
+    for index, (body, segment_duration, slots) in enumerate(segments):
+        try:
+            references = compare_bindings(bindings[index], slots) if bindings is not None else slots
+            shot_count += check_body(body, mode, segment_duration, references)
+        except ValueError as error:
+            raise ValueError(f"Segment {index + 1}: {error}") from error
+    return len(segments), shot_count
 
 
 def main():
@@ -120,18 +231,20 @@ def main():
     parser.add_argument("prompt", type=Path)
     parser.add_argument("--mode", choices=MODE_FIELDS, required=True)
     parser.add_argument("--duration", type=float)
+    parser.add_argument("--bindings", type=Path, help="Optional JSON comparing planned and loaded 1160 bindings.")
     args = parser.parse_args()
     if args.duration is not None and (not math.isfinite(args.duration) or args.duration <= 0):
         parser.error("--duration must be a positive number of seconds.")
     try:
-        prompt = args.prompt.read_text(encoding="utf-8-sig").strip()
-        wrapped = prompt.startswith("[SHOT_START]")
-        bodies = parse_1160_bodies(prompt, args.mode, args.duration) if wrapped else [prompt]
-        shot_count = sum(check_body(body, args.mode, args.duration) for body in bodies)
+        prompt = args.prompt.read_text(encoding="utf-8-sig")
+        bindings = json.loads(args.bindings.read_text(encoding="utf-8-sig")) if args.bindings else None
+        if args.bindings and not isinstance(bindings, list):
+            raise ValueError("The bindings file must contain a JSON array.")
+        segment_count, shot_count = check_prompt(prompt, args.mode, args.duration, bindings)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(
-        f"H3 {args.mode}: {len(bodies)} segment(s), {len(MODE_FIELDS[args.mode])} fields per segment, "
+        f"H3 {args.mode}: {segment_count} segment(s), {len(MODE_FIELDS[args.mode])} fields per segment, "
         f"{shot_count} shot(s)."
     )
 
