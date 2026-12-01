@@ -526,3 +526,143 @@ non_diegetic_music: N/A
 ### 真实程序与可复验范围
 
 Python 3.13.5；本地已存在的 check_h3_prompt.py Blob `70def59d3f54f26ba28796e4e8443038dd0156da` 与本轮远端固定树核对。原始 O01 A 本地 Blob `957065a1bb90120ca0a673bfd714b802cf878159` 与原档一致；B `88ed20b012258b75c077b86578f411a137967ecc`；C `a8becef25ecee91b43fc9f244bd857ee55d07a10`；《交班》`19bc377920736981055f15ec58bb640e7809f5b1`。实际依次执行 `python check_h3_prompt.py <文件> --mode t2va --duration <10或12> --asset-counts '{"Picture":0,"Video":0,"Audio":0}'`，四次均退出 0、1 段 3 字段 2 镜。正文含字段名，以 Python len(strip()) 与 split() 计；《交班》1513 字符、267 个空白分词。未更改程序，不重跑无关 57 项测试。没有独立写词模型、加载路径/实际 token 及视频数据；不把同一执行者手工比较包装成独立实验或生成效果结论。
+
+## 跨题材原创导演文字验证（2026-12-01）
+
+基线 `cfd547a19d672b08676e50f0c6fe2e44ef0c6c92`。本轮响应用户继续提升实际作品质量的要求，由当前执行者自拟三个独立任务，以现有 L2 和 L1/L2 任务边界进行导演设计并从实际 H3 正文倒查。三例最终均按 L2 保留四阶段：第一例复杂交互与特效，第二例双人对白/切镜，第三例精确遮挡视差与光学连续性。没有真实素材，不伪造引用。创意、时长、画幅、对白为本轮主动设计而非用户给定；不替换固定 R07 或其他回归。实际读场面与 H3 入口、统一计划、格式、成稿筛选、空间/走位/摄影、动作/巨构/特效、真人表演、光色/材质/美术、声音及终审相关章节；官方基础指南 Blob 40cf586a634d677d6b7107b367cf0ec9621be728（4.4–4.7）。不再做重复外部研究。以下秒拍为导演排期，不代表 H3 精确帧控制。
+
+### 潮线·反制：力量转折的独立候选
+
+第一阶段：以12秒、两镜、写实宽幅作独立高潮试写，非原30秒方案的可无缝替换段。旧缺口、完整系缆柱、南水北岸和西侧观察位置保留；新机甲的门架肩梁、偏置米白传感舱、宽右板/窄左臂与巨兽低矮双背脊、宽蹼前肢形成区别。可选快速环绕以制造冲击或固定低位把承重、接触和姿态变化作为看点；选后者，再切宽景交代脱离。代价是少了机位动感，换取接触读法；不强加第二次破损。
+
+第二阶段时间计划（每一项为一秒窗口）：
+0–1 同侧低位建立机甲、兽、岸缘旧缺口及远景；1–2 生物由浅水支撑向前发力；2–3 左肩触右板、沉湿接触声；3–4 机体两脚着完好陆地、屈膝后倾；4–5 板肩持续接触、局部水花不遮触点；5–6 机械负荷声渐强；6–7 重心回到支撑区域并开始伸膝；7–8 同侧宽景切入，接触持续、机体恢复直立；8–9 右臂推离，生物前足退向南侧；9–10 双方脱开、大体积水体排开、小飞沫回落；10–11 机甲停止前倾、护板半低，水波延续；11–12 生物朝东南转向、旧缺口和系缆柱保持。声音以接触、负荷、退离三个强弱节点交接，无音乐或人声。
+
+第三阶段中文执行：西侧固定低位中远景，北侧陆坪上的氧化铁红救援机体面对南侧低伏两栖巨兽；门架肩梁、偏置米白传感舱、宽弧右臂护板与窄左臂；巨兽扁楔头、橄榄灰双低脊、宽蹼前足与长鳍尾。保留系缆柱以西白灰楔缺、远防浪闸门和两吊机、阴天西北柔光。巨兽由浅水支撑向前，左肩压住右板，机体膝屈、躯干后倾，双脚仍在完好陆坪；保持触点可读，湿沉撞声及液压低鸣。机体重心回稳并开始伸膝；7秒硬切同侧宽景，从仍接触的回稳姿态接起，右臂伸展使生物向南退开，前足排水、肩板脱离；飞沫回落、大波向外，机械声弱下。机甲不再前倾，右板半低，生物朝东南转身，旧缺口不再扩大，风浪延续。无配乐。
+
+第四阶段实际 1160：
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 潮线·反制
+**时长**: 12 秒
+**景别**: 低位中远景、大全景
+**运镜**: 两个固定机位，同侧硬切
+**角色**: 港口救援机甲、巨型两栖生物
+**场景**: 阴天港口、受损堤岸与浅水平台
+**道具**: 机甲右臂护板、系缆柱、远处防浪闸门
+**动作描述**: 巨兽压迫护板，机甲承重后重新站稳并推离巨兽；双方脱开，巨兽转向深水。
+**氛围光影**: 阴天自然光、冷灰海水与氧化铁红机甲
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Photorealistic cinematic CG, widescreen. From a stationary low western viewpoint, a medium-wide two-subject frame shows a colossal rust-red harbor rescue mech on the northern loading yard, facing a low-slung amphibious creature in the southern basin. A gate-shaped shoulder frame arches over the mech's offset ivory sensor cabin; its broad curved right forearm plate contrasts with a narrow left arm. The creature has a flattened wedge-shaped head, paired low olive-gray dorsal ridges, wide webbed forefeet and a long finned tail. Its left shoulder faces the raised plate. The intact mooring bollard and the existing pale wedge-shaped break immediately west of it remain visible at the quay edge. A distant curved floodgate and two cargo cranes anchor the scale. Under soft northwest daylight, the creature drives forward from its submerged footing. Its flexible left shoulder presses against the rigid right plate with a heavy wet thud. The mech yields toward the yard; both feet stay planted on sound concrete as its knees bend and its torso leans back. The plate stays against the shoulder; the contact remains visible above the local spray. With a rising hydraulic groan, the mech shifts its torso back over its feet and begins extending its knees. [Shot 2] At 00:07.000, the camera cuts to a static wider view from the same western side. The plate is still against the shoulder and the mech is recovering its upright stance. It extends its right arm, driving the creature a short distance southward. The creature's forefeet retreat across the shallow platform, displacing a broad surge of water; its shoulder separates from the plate. Fine spray falls back while larger ripples travel outward. The mech stops advancing, lowers the plate halfway and stays on the yard. The creature turns its head and body toward deeper water to the southeast. The pale wedge-shaped break remains unchanged beside the same intact bollard.
+overall_soundscape: Coastal wind and water against concrete continue beneath the action. A single wet contact thud gives way to rising mechanical strain; the groan subsides as the plate separates, leaving heavy displaced water and the receding wash.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+语义反查：接点前后承托和接触未重播，肩板脱开后不继续出现持续摩擦；地标可辨，旧损伤与完好系缆柱并存；局部小水花和广域波浪不同层。低位是否真的能同时看清支撑、肩板及地标，仍须实际分镜/视频确认；12秒内回稳与转身能否自然完成待测。未声称力学仿真。当前段不自动适配原10秒段界，若回归整片需同步修订其他段的身份、时长和接点。
+
+### 门槛：克制的对白与潜台词
+
+第一阶段：12秒、竖屏、双人两镜，父亲希望多送一段、成年女儿请他留在门口。自拟两句锁定原文「爸，别送了。」「好，到了说一声。」比较直接拍父女特写对切与以共同门槛保留距离关系的双人构图；选后者，末尾通过脚步的停与走体现接受，不靠泪水或配乐说明。门打开贴室内墙，父亲在内侧、女儿在外侧，走廊可通行；两机位同侧。女儿右手持帆布旅行袋不换手。
+
+第二阶段：0–1 门口双人中景与室内暖/走廊冷光；1–2 父亲起小步；2–3 女儿回身；3–4 女儿说原句；4–5 父亲停于门内、闭唇听；5–6 双方视线停留；6–7 同侧切较近双人景，父亲轻点头；7–9 父亲说原句，女儿闭唇听（实际语速与停顿待验证）；9–10 女儿短笑并转向走廊；10–11 右手持原袋向右走出；11–12 父亲仍在门内、目送、脚步渐弱、门开。台词句间不重叠，不跨切点。普通说话的时间为估计，不是音频实测。
+
+第三阶段中文执行：写实真人竖幅，侧面固定双人中景；父亲穿炭灰针织衫位于门内左，成年女儿浅蓝外套在门槛外右、右手持帆布旅行袋。室内暖光与走廊窗冷晨光；门靠室内墙打开，不阻断路径。父亲刚向门口迈小步，女儿回身以自然温和声音 S1 说「爸，别送了。」父亲停下，双脚仍在门内，闭唇听；她等、望他、袋仍在右手。6秒同侧硬切较近双人景保门框和两张脸，父亲轻点头，低略粗的 S2 轻声说「好，到了说一声。」女儿闭唇听，短笑、转向走廊右侧走出，原袋随右手轻摆；父亲不跟，眼神随她、门仍开。室内走廊底声、转身衣料和渐远脚步，无配乐。
+
+第四阶段实际 1160：
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 门槛
+**时长**: 12 秒
+**景别**: 双人中景、双人较近景
+**运镜**: 固定机位，同侧硬切
+**角色**: 父亲、成年女儿
+**场景**: 清晨的公寓门口与走廊
+**道具**: 帆布旅行袋、门框
+**动作描述**: 父亲想送女儿，听到她婉拒后停在门槛内，回应并目送她离开。
+**氛围光影**: 室内柔暖光、走廊冷色自然光，克制写实
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Naturalistic live-action, vertical medium two-shot from the side of an open apartment doorway. An older father in a charcoal knit sweater stands inside, on the left; his adult daughter in a pale blue coat holds a canvas travel bag in her right hand just outside the threshold, on the right. Soft warm interior light reaches the father's face while cooler morning light from the corridor window shapes the daughter's coat. The door remains open against the interior wall, leaving the passage clear. The father starts a small step toward the doorway. His daughter turns back toward him and, with a gentle, matter-of-fact voice (S1), says: <d>[Chinese] 爸，别送了。</d> He stops with both feet still inside the apartment, his lips closed as he listens. She waits, looking directly at him, the bag hanging at her right side. [Shot 2] At 00:06.000, the camera cuts to a closer two-shot from the same side, retaining the doorway between them and both faces. The father (S2), with a low, slightly rough voice, gives a small nod and says softly: <d>[Chinese] 好，到了说一声。</d> The daughter listens with closed lips, then offers a brief smile. She turns toward the corridor and walks out to the right, the same bag swinging lightly from her right hand. The father remains inside the threshold, following her with his eyes rather than his feet. He keeps the door open as her footsteps recede. The frame holds his still face against the softly lit doorway.
+overall_soundscape: Quiet apartment and corridor ambience, a soft clothing rustle at the turn, followed by the daughter's receding footsteps. The indoor room tone remains after she leaves.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+语义反查：两说话人第一次出现的音色/身份、各自原台词、听者闭唇、独立切点与袋归属明示，父亲始终留在门内。实际对白时长、嘴型、听者反应、门框与步态均待视频。镜头停留时不强制哭泣或多余动作。没有观众测试，不能断言必然读出亲情潜台词。
+
+### 折光：静物、视差和材质的视觉主导
+
+第一阶段：10秒、竖屏、一镜，原创无品牌香水广告，不承诺真实商品外观、无品牌文字。斜肩厚透明玻璃、磨砂底带、琥珀液面与低矮哑黑圆柱盖形成具体可记形状。比较旋转产品/移动灯光的展示与固定产品通过前景遮挡产生揭示；选后者以保持产品形体和单一摄影主线。冷软光和后方暖窄光均固定，前景磨砂板不接触产品。避免无因水滴、液面晃动、粒子、爆炸、突然形变。
+
+第二阶段：0–1 瓶被前景磨砂板遮成琥珀色模糊形，建立暖光透射和左冷软光；1–2 机位缓慢向右横移；2–3 近板边向左更快移出；3–4 瓶的右侧边缘先露；4–5 斜肩与瓶盖变得清晰；5–6 玻璃主体继续显露，石台暖色斑稳定；6–7 反光随视角变化，实体不动；7–8 机位减速停稳，瓶完整露出、前景板留左缘；8–9 完整产品定构图；9–10 保持构图，稀疏拨奏声渐弱。计划最后两秒固定，音乐原创听感设计，不绑定实际音轨。
+
+第三阶段中文执行：竖幅产品近景，浅灰石台上同一无品牌厚透明矩形瓶，单斜肩、磨砂底带、平琥珀液面与矮哑黑圆柱盖。近处竖立独立磨砂玻璃板初始遮住瓶的大半，轮廓为琥珀模糊色块。固定后暖窄光透过瓶内液体在瓶旁石台形成暖光斑；固定左冷软光勾边和瓶盖。摄影机沿台前缓慢向右横移、保持瓶为主体，近板右缘在画框向左移动更快，由右到左揭示产品。瓶不转不移、形体液面盖子保持，反射随视角改变、石台上的透射光斑受固定照明约束。末尾停稳，整瓶入画、磨砂板在左缘，停两秒，无文字。安静影棚底声，稀疏玻璃质感拨奏和持续低音床作非现场配乐，末尾渐弱。
+
+第四阶段实际 1160：
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 折光
+**时长**: 10 秒
+**景别**: 产品近景
+**运镜**: 单镜缓慢横移，末尾停稳
+**角色**: 无人物
+**场景**: 极简石材影棚
+**道具**: 无品牌香水瓶、浅灰石台、前景竖立磨砂玻璃板
+**动作描述**: 摄影机沿石台横移，从磨砂玻璃边缘逐渐揭示静止的香水瓶，最后停留在完整产品构图。
+**氛围光影**: 冷灰与琥珀色，精确克制的产品照明
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] High-end photorealistic product cinematography, vertical close framing. A single unbranded perfume bottle stands motionless on a pale gray limestone plinth. Its thick transparent rectangular glass body has one slanted shoulder, a narrow frosted band around the base, a level amber liquid line and a low cylindrical matte black cap. A tall translucent frosted-glass panel stands nearer the camera, initially overlapping the bottle in the frame, physically separate from it. At first the panel veils most of the bottle into a soft amber shape. A narrow warm beam from behind the bottle passes through the liquid and casts a small amber patch onto the stone beside its base; a large soft cool source from the left defines the glass edges and the cap. The camera trucks slowly to its right along the front of the plinth, keeping the bottle as its subject. The nearer panel edge slides leftward across the frame faster than the bottle and uncovers it from right to left as its right edge moves left. The actual bottle stays upright in the same position and retains its shape, fill level and cap. As the viewing angle changes, reflections travel naturally across its beveled glass edges while the transmitted amber patch remains attached to the fixed illumination and stone surface. The camera eases to a stop with the entire bottle clearly framed, the amber patch beside it and the frosted panel at the left edge. Hold this clean composition for the final two seconds. No visible lettering.
+overall_soundscape: A quiet studio ambience with no handling sounds or speech.
+non_diegetic_music: A few soft, widely spaced plucked glass-like notes over a sustained low tonal bed, fading gently during the final hold.
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+语义反查：实际横移而非摇摄或瓶自转；近板右缘向左揭示的相对视差有明确初末构图，固定透射区域和随视点变化的反光区分；无角色和假素材。是否存在合适视角、真实光斑和干净边缘，只能由光学布置/实际输出确认，不能凭文字宣称渲染或测量已完成。最终两秒停留由自然语句表达，不添加切镜标记。
+
+### 实际测试与本轮决定
+
+本地 Python 3.13.5，check_h3_prompt.py 文件经 git hash-object 核对为 `70def59d3f54f26ba28796e4e8443038dd0156da`，与基线树一致。每个实际文本含末尾换行，执行 `python check_h3_prompt.py <文件> --mode t2va --duration <12或10> --asset-counts '{"Picture":0,"Video":0,"Audio":0}'`。
+
+| 实际样本 | Blob | 程序结果 | 正文字符 / 空白分词 |
+| --- | --- | --- | --- |
+| 潮线·反制 | 21f8a2f7489b5c2ef38b897d4f61cb09fcb89583 | 退出0，1段3字段2镜 | 2243 / 351 |
+| 门槛 | 0f1e713eacc9cf5a1053672e0a080a21f71ddf27 | 退出0，1段3字段2镜 | 1691 / 274 |
+| 折光 | bb95803a03ab370452fb7bd8cf88d7f74b1f98ba | 退出0，1段3字段1镜 | 1748 / 283 |
+
+计量只针对实际 H3 三字段正文（strip 后），不是 token 或速度。初稿自审把《潮线》片尾的破损/完好混合措辞改为明确旧缺口不变，把《折光》磨砂板初始位置改为画框内重叠并明确右缘的揭示方向，再实际执行上述三次 CLI；未声称运行初稿反例。它们是普通导演语义修订，已有空间、状态及有效信息规则足以定位，尚无证据说明要改生产 Skill。用户未要求本轮视觉输出，未生成图像或视频、未绑定参考、未独立审美盲测或执行 57 项旧测试；本轮是当前执行者的实际创作和格式/语义核对，而非正式独立 Agent 回归或 H3 质量改善统计。真实样片可用时优先验证承重/遮挡、两句口型和产品光学一致性；不为测试新题材强制扩大专项或执行流程。
