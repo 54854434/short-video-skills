@@ -54,6 +54,7 @@
 | 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
 | 舞蹈、持续肢体动作及音乐 | [舞蹈动作](../../video-scene-direction/references/dance-and-skating.md)；脚位、承重、手势及可见重音；精确同步以实际音轨为准 |
 | 鞋袜、接触、材质、重要拟音或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、触发、声音质感 |
+| 听觉主观性、声音主导的悬念/情绪/空间揭示 | [听觉视点与声音叙事](../../video-scene-direction/references/music-and-sound.md#听觉视点与声音叙事)；听觉基准、叙事触发、声场变化及声源真实状态 |
 | 特定对白、口型及画内原字 | [H3 格式](../../h3-visual-prompting/references/h3-formats.md)与按需[声音设计](../../video-scene-direction/references/music-and-sound.md#对白时长与切镜)；原文、说话人和停点 |
 | 真实参考输入或外部视频拆解 | [素材职责](../../h3-visual-prompting/references/reference-assets.md)，需要逆向时读[视频重建](../../video-scene-direction/references/video-to-prompt.md)；实际绑定和证据范围 |
 | 高速交锋、奇幻、动作密集场面 | [动作升级](../../video-scene-direction/references/action-direction.md#高速动作与场面升级)、[高密度动作与特效](../../video-scene-direction/references/cinematic-shot-plan.md#高密度动作与特效分镜)；主形、空间、结果及破坏残留 |
