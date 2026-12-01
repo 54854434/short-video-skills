@@ -20,6 +20,23 @@
 
 先选择舞蹈、对话、道具交接各一类原创短片；每类 A/B 至少用三组相同配对种子作为建议起点，记录完整正文、工作流、模型/LoRA、步数、分辨率、时长、素材与音轨。逐项记录通过/失败/无法判断、可见证据和时间码，分别统计必要事件通过率、首次偏差、镜头运动和声画同步。只有在配对结果和另一场同类镜头或独立配对种子复验中保留原有通过项并显示改善时，才将经验性写法提升为默认生成策略。没有样片时保持候选状态；不设臆测的提升百分比。
 
+## WenWu 镜头观察、表演肌理、全片视听与生产调度
+
+- **公开源码证据，2026-12-01。** 阅读 TFboy1/oh-my-minimaxh3-director 的 [WenWu 导演规则](https://github.com/TFboy1/oh-my-minimaxh3-director/blob/911266137075a0b9fabf6268dc1c91ae05138ad9/references/wenwu-director.md)、[分镜结构](https://github.com/TFboy1/oh-my-minimaxh3-director/blob/911266137075a0b9fabf6268dc1c91ae05138ad9/references/storyboard-schema.md)、[hybrid 示例](https://github.com/TFboy1/oh-my-minimaxh3-director/blob/911266137075a0b9fabf6268dc1c91ae05138ad9/references/hybrid-example.md)、[工作流路由](https://github.com/TFboy1/oh-my-minimaxh3-director/blob/911266137075a0b9fabf6268dc1c91ae05138ad9/references/workflow-routing.md)、构建/提交/监控/拼合源码和 [evals](https://github.com/TFboy1/oh-my-minimaxh3-director/blob/911266137075a0b9fabf6268dc1c91ae05138ad9/evals/evals.json)。核对的是写法、源代码与预期任务，不是实际运行结果或成片效果。
+- **已采用导演设计流程，成片待复验。** 镜头观察任务与交接、按题材选择的表演动作链、全片视听签名及关键声音事件，分别融入[电影镜头](../../video-scene-direction/references/cinematic-shot-plan.md)、[真人表演](../../video-scene-direction/references/live-action-performance.md)、[美术](../../video-scene-direction/references/look-design.md)、[声音](../../video-scene-direction/references/music-and-sound.md)和[终审](../../short-video-supervisor/references/review-loop.md)。原有四阶段成稿、去冗余、用户明确的镜头结构、素材职责及官方格式优先。八条通道按题材选择，不额外展开；AU 只作为内部注释及试验候选。
+- **不采纳的规则。** 上游 hybrid 增加 constraints:，无参考示例仍用六字段，第二独立 10 秒段出现全片累计 12.5/16.5 秒切点；retention_analysis 示例与官方保留关系职责不一致，并禁止上一段尾帧续接。这些规则不移植。固定镜头密度、高潮百分比、12 个声音槽、固定色数、ASL 标准差阈值仅属启发式，不作为艺术验收门槛。
+- **工程接入方案已记录，调度器未实现。** 上游构建按 class_type 批量覆盖，参考图不足时重复末图；提交按段状态跳过，不足以证明改稿后任务正确重跑；剪映默认 0.3 秒叠化不适合所有接点。新增[批量生产接入与验收](h3-batch-production.md)，明确只读预检、实际绑定、单段验证、版本与恢复、真实剪辑时间线。未访问用户本机 1160、未执行外部脚本，不宣称兼容、幂等、出片或自动剪辑已验证。
+
+| 待复验项 | 控制条件与 A/B 试法 | 判据 |
+| --- | --- | --- |
+| 观察任务驱动机位 | 固定人物、素材、时长、动作，B 只调整观察目标及相应机位/切点；若故事或舞步也改动则记新版基线 | 必要动作、揭示及反应读得清；关键肢体不出框，切后不重置 |
+| 克制和余波 | 同一近景、触发和原台词，B 只补明确的克制/泄露或余波 | 刺激先于反应，表情自然，原台词和身份保留 |
+| AU 注释 | A 为同一自然语言面部动作，B 仅附对应 AU，不改动作或强度 | 可见部位更准确且不生硬，身份、口型与连续性不退化；不推断内在情绪 |
+| 视听签名 | 固定两段或更多相邻段的素材及动作，B 仅补必要的共同媒介/光色或声音基准，视觉和声音分别试 | 身份、材质、地标、光色或声轨连续，有意变化保留 |
+| 声音与静默 | 固定画面、台词和音轨条件，B 仅改一项声音进入、停留或退出规则 | 实际试听可分辨目标声层、静默和声桥；时间以实片和剪辑核对 |
+
+建议从三组配对种子开始，记录原始正文、素材、工作流、参数及实际时间码。必要事件逐项记录通过/失败/无法判断，主观审美另记；不可为新增技法牺牲原有通过项。按[采用条件](research-and-update.md#把发现更新进技能)复验后才能认定效果提升。生产自动化的模拟与真实 API 测试另见接入方案。
+
 ## 甩镜停在原对象或运动太小
 
 - **待本机复验，2026-11-28。** 适用本机 H3 Ref2VA 的视觉揭晓镜头。国外作者在双主体 Ref2VA 案例中报告，给甩镜指定清晰的第二主体落点后，测到的画面位移明显增加。本轮读到了作者公开的写法、测量与局限，样片与本机结果待核对。其测试设置及位移数值仅用于定位原实验。[作者的甩镜实验与提示词](https://github.com/loopforge0/minimaxh3-shots-skills/blob/main/.claude/skills/h3-camera-shots/shots/whip-pan.md)
