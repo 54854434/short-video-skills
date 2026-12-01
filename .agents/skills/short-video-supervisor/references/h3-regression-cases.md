@@ -21,7 +21,7 @@ S01/S02/C01/C02/E01 重点回归空间与摄影；F01/F02 回归上轮声学；D
 
 ## 第二批专项任务
 
-沿用第一批的测试入口、时长及无参考输入条件，另记以下三个任务，不覆盖原 8 个案例。以下只有固定用户输入及验收项，A/B 实际正文和样片仍待建立。均为纯文字方案，不要求白模。
+沿用第一批的测试入口、时长及无参考输入条件，另记以下三个任务，不覆盖原 8 个案例。以下为固定用户输入及验收项；O01 完整文字候选见本页纵向成稿验收，其余 A/B 正文及实际样片仍待建立。均为纯文字方案，不要求白模。
 
 | ID / 能力 | 固定用户输入 | 必须保留及检查证据 | 常见失败 |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ M01 检查速度和余势，O01 检查实体及支撑，P01 检查摄录者与�
 
 ## 第三批视觉专项任务
 
-沿用第一批纯 T2VA 条件，下面不锁定具体设计路线（导演可在用户权限内选择），评估同一用户目标的类别、形体、结构和视觉一致性。测试输入和必要结果固定，具体候选正文及实际样片另记，均待本机试拍。
+沿用第一批纯 T2VA 条件，下面不锁定具体设计路线（导演可在用户权限内选择），评估同一用户目标的类别、形体、结构和视觉一致性。测试输入和必要结果固定；V04 完整文字候选见本页纵向成稿验收，其余候选另记，实际样片均待本机试拍。
 
 | ID / 能力 | 固定用户输入 | 必须保留及检查证据 | 常见失败 |
 | --- | --- | --- | --- |
@@ -111,6 +111,117 @@ non_diegetic_music: N/A
 ```
 
 观察回广景时窗、沙发、茶几及人物位置是否恢复正确关系，杯子是否仅放下一次。若特写看不到整个空间，不视为场景失败。B 将杯子落点及同侧接镜明确为控制信息；这是空间交接组合写法测试，不证明单独某个词有效。若需要隔离落点和机位两个因素，再分别试。
+
+## 纵向成稿验收：O01 与 V04（2026-12-01）
+
+基线 `d7a3c7a76ea0e546227fdd30b6a53a76c22cfb93`。本次从统一入口走至 T2VA/1160 完整交付，人工执行一次 L2 设计及正文反查；不是独立 Agent 自动路由、实际节点穿透或成片验证。固定输入仍见原 O01、V04，10 秒、9:16、纯文字、无画外音乐；素材槽皆为空。选择具体外观、场景、光线与拍法属于测试导演新设计，不是用户锁定项。下述代码块是可复验的独立候选，不取代原固定输入，也不是成片最优模板。
+
+### O01：轻物交接完整成稿
+
+**阶段一：创意与共享状态。** 目标是平静而可信的一次交接；两位成年同事、同一白色杯、A 右手、B 左手、先接稳后放手、切 B 中景再放桌，无对白、两镜。新设计：陶艺工作室，木制工作桌与未完成陶碗、窗固定在 A 一端后方；A 短深色波波头、蓝灰棉围裙，B 短卷发、赭色棉围裙，二人在桌边相邻、身体略相向，开放通道侧两个固定机位，杯无柄、有釉、直立。光质柔和、暗面有反射，不强加暗调或大运镜。
+
+**阶段二：逐秒中文导演稿。** 下表时间为约略的表演分配；切点是明确设计，其余自然动作由先后关系组织，不承诺逐帧同步。
+
+| 时间（秒）/镜 | 可见、可听进程 |
+| --- | --- |
+| 0–1 / 1 | 双人中景，脸与桌上手可见，A 持唯一白杯，B 在右端。 |
+| 1–2 / 1 | A 右手将杯送向 B。 |
+| 2–3 / 1 | B 看杯，左手靠近并握住杯下部。 |
+| 3–4 / 1 | 短暂共同承托；B 接稳后 A 放手、收回右手。 |
+| 4–5 / 1 | B 左手稳持杯，双人闭唇；给下一镜接点。 |
+| 5–6 / 2 | 5 秒硬切同侧 B 中景，脸、左手、桌面入画，同杯仍被握持；开始下放。 |
+| 6–7 / 2 | 杯继续下降，保持直立。 |
+| 7–8 / 2 | 杯底落平木桌，轻响一次；稳定后 B 才松手。 |
+| 8–9 / 2 | B 收手，杯静止。 |
+| 9–10 / 2 | B 安静看杯，停留至尾帧，现场底声延续。 |
+
+**阶段三：中文模型执行稿。** 三字段；仅用于英文转写核对。
+
+```text
+integrated_multimodal_description: [Shot 1] 自然真人电影质感，竖屏，在陶艺工作室木桌开放通道一侧用双人中景取景。短深色波波头、蓝灰棉围裙的成年女性 A 位于左端，稍朝向右端短卷发、赭色棉围裙的成年男性 B。两人脸部与桌面上方的手均可见。搁架上未完成的陶碗和左端后方的大窗交代工作室；柔和窗光与环境反射塑形。A 右手拿一只直立的白色无柄釉面陶瓷杯，向 B 递出。B 看杯，用左手稳握杯下部，两手短暂共同承托同一杯。B 接稳后 A 松开右手并收回。B 左手稳持杯于桌面上方，不换手。两人闭唇。 [Shot 2] At 00:05.000, 硬切同一通道侧 B 的固定中景，脸、左手与木桌同框。他仍用左手持同一只直立白杯，轻轻下放至自己一端的桌面，杯底触桌时发出一次轻短陶瓷碰木声。杯底平稳承托后才松开手指，收回左手。杯直立静止至片尾，他安静看杯。同一扇窗照亮釉面柔和高光，围裙仍为哑光织物。
+overall_soundscape: 连续安静室内底声，递杯时微弱衣料声，实际落杯时一次短促陶瓷碰木声；无对白。
+non_diegetic_music: N/A
+```
+
+**阶段四：最终英文 1160 交付。** 取用下方整块（含末尾换行）可复验；正文 1740 个字符（Python len，去外层及首尾空白），不等于 token 数或运行时上限。
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 桌边递杯
+**时长**: 10 秒
+**景别**: 双人中景，B 中景
+**运镜**: 两个固定机位，一次硬切
+**角色**: A、B
+**场景**: 陶艺工作室木桌旁
+**道具**: 一只白色无柄陶瓷杯
+**动作描述**: A 右手递杯，B 左手接稳，A 松手；切到 B 放杯。
+**氛围光影**: 自然窗侧光，安静日常
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Live-action, naturalistic vertical medium two-shot from the open aisle beside a wooden worktable in a small ceramics studio. A woman with a short dark bob and a slate-blue cotton apron stands at the left end, facing slightly toward a man with short wavy hair and an ochre cotton apron at the right end. Both faces and their hands above the tabletop are visible. Unfinished bowls on a shelf and a large window behind the left end establish the workshop; soft window light shapes their faces, with gentle reflected fill. A holds one upright white handleless glazed ceramic cup in her right hand. She extends it toward B. He looks at the cup and cups its lower side securely with his left hand; both hands briefly support the same cup. Once B has its weight, A releases her right hand and withdraws it. B holds the cup steady above the table, without changing hands. Their lips remain closed. [Shot 2] At 00:05.000, the camera cuts to a static medium shot of B from the same aisle side, with his face, left hand and the wooden tabletop in frame. He continues holding the same upright white cup in his left hand and lowers it gently onto the tabletop near his end. The cup base makes one light ceramic-on-wood tap as it lands. Only after the base rests flat does he release his fingers and withdraw his left hand. The cup remains upright and still through the end; he looks at it quietly. The same window illuminates the glaze with a soft highlight; the apron retains its matte woven appearance.
+overall_soundscape: Quiet continuous indoor room tone, faint clothing movement during the handover, and one short ceramic-on-wood contact sound at the visible placement. No speech.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+**终审对应关系：** 第一镜实际正文建立不同外观、工作环境和固定窗光；手部取景由叙事任务决定，未增加手部插镜。共享承托及放手次序落在第一镜末；第二镜从同侧、同一左手及同一杯承接，杯底落平才撤手。一次触桌声有画面触发，声景只概括同一事件。衣料与釉面分别受光，不把镜头转换等同灯光改变。保留两个真实镜头、一个切点、静默。没有悬念、主观听觉、复杂重载、VFX、精确镜头参数或历史考据要求，故不强制打开对应专项或添加表现。这里的轻物共同承托由原道具恒存规则已足以表达，新增共载设计不应升级为重物表演。逐秒窗除明确切点外可按自然语序还原阶段，但并未硬编码各个秒点。
+
+### V04：儿童风格哨兵
+
+L2（多人），创意锁定圆润白色机器人、柔软圆形小怪兽、玩具房、互相挥手、一镜到底、儿童三维动画。新设计仅用薄荷绿、简单关节与柔软手臂区分轮廓及运动，明亮柔光、整洁背景、固定全身双人取景；不套防卫巨构、写实皮肤、压迫暗调、负补光或复杂运镜。共享导演与执行阶段：0–1 秒双人同框；1–2 秒互看；2–3 秒抬起彼此近侧手臂；3–6 秒自然往复挥手；6–7 秒结束挥动；7–8 秒放下手臂；8–10 秒保持愉快相向姿态。中文执行为：明亮儿童三维动画，整洁玩具房内左侧圆润白色机器人、右侧薄荷绿柔软圆形小怪兽在固定双人全景互看、抬起近侧手臂、轻柔挥手、放下后保持相向愉快姿态。机械关节转动、柔软手臂轻弯；光色轮廓保持，均无对白。现场底声与极轻动作声，无配乐。转写后的 1160 正文如下；正文 942 个字符。
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 玩具房挥手
+**时长**: 10 秒
+**景别**: 双人全景
+**运镜**: 固定一镜到底
+**角色**: 白色机器人、圆形小怪兽
+**场景**: 玩具房
+**道具**: 无关键道具
+**动作描述**: 两个角色互相挥手
+**氛围光影**: 明亮柔和的儿童三维动画
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Bright child-friendly 3D animation in a tidy toy room with pastel storage cubbies and a soft play mat. A small rounded white robot with a smooth shell, stubby jointed arms and two friendly dark eyes stands on the left; a mint-green round little monster with soft plush-like surfaces, tiny rounded ears and short flexible arms stands on the right. A static full-body two-shot keeps both figures and the space between them visible. They turn their eyes toward each other, lift their nearer hands and wave gently back and forth. The robot's simple arm joints rotate while the monster's soft arm bends slightly. They lower their hands and hold a cheerful quiet pose facing each other. Soft even daylight, simple clean silhouettes and warm pastel accents remain consistent. Neither character speaks.
+overall_soundscape: Gentle indoor ambience and very faint soft movement sounds.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+### 实际检查与反例
+
+使用基线 [格式检查器](../../h3-visual-prompting/scripts/check_h3_prompt.py) 的 Git Blob SHA `ea1385e52ed6f0b3911fdcc2a464c6941f39f07a`，已在临时目录通过 git hash-object 核对；Python 3.13.5。把上面两个完整代码块连末尾换行分别保存为 O01.txt、V04.txt；Git Blob SHA 分别为 `957065a1bb90120ca0a673bfd714b802cf878159`、`a60125e2e5c371d7934169b20a1273ac87a49443`。实际运行 `python check_h3_prompt.py <文件> --mode t2va --duration 10 --asset-counts '{"Picture":0,"Video":0,"Audio":0}'`。
+
+| 试验 | 实际结果 |
+| --- | --- |
+| 正例 O01 | 退出 0；1 segment(s), 3 fields per segment, 2 shot(s) |
+| 正例 V04 | 退出 0；1 segment(s), 3 fields per segment, 1 shot(s) |
+| 反例 O01：单独把切点改为 00:10.000 | 退出 2；切点须递增并小于视频时长 |
+| 反例 O01：单独把第一组空槽改为含 fake 的槽 | 退出 2；纯文字素材槽必须为空 |
+| 反例 O01：单独将 Once B has its weight 改为 Before B has its weight | 退出 0；格式仍正确，但人工语义终审须拒绝接稳前松手 |
+
+后三条实际命令不带可选 asset-counts 参数；其他条件相同。最后一条不是检查器故障：它不判断自然语言事件因果，[统一终审](review-loop.md#第二轮只从实际生效的正文重建画面)已明确负责此类冲突。本轮没有发现必须改生产规则的可复现缺口；两个真实文字候选及反例足以留下可复验增量。不用两个样本声称全系统覆盖、减少耗时、画面音轨通过或专业导演收益，实际节点穿透、独立 Agent 和成片仍待验。
 
 ## 版本差异检查（可选）
 
