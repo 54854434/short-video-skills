@@ -4,6 +4,22 @@
 
 新增记录写下日期、问题、适用入口和设置、来源及定位、看见或听见了什么、本机试法和通过条件、当前状态。能对照时记样片标识、时间码、原本通过的项目及新结果。看不到关键画面或听不到音轨的项目记「无法判断」。模型或本机工作流更新时，优先复查依赖该版本的结论。
 
+## H3 提示词编译、素材预检与语义终审
+
+- **来源核对，2026-12-01。** 阅读 [minimax-h3-opencode-skills 的总导演](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-creative-director/SKILL.md)、[多镜规划器](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-multishot-planner/SKILL.md)、[审查清单](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-prompt-reviewer/references/validation-checklist.md)、[参考规则](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-reference-video-prompt/references/reference-rules.md) 和 [验证脚本](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/tests/validate-skills.ps1)，并与 [MiniMax 官方全参考格式](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt) 对照。对方的核心贡献是流程门槛、镜头状态交接、模式及语义清单。其 PowerShell 脚本检查文件结构、字符串约束与 JSON 测试样本，并未运行 AI 路由或视频生成，不能证明其提示词提升成片质量。
+- **已采用的工作流程，非成片效果结论。** 本仓库继续用自动导演、四阶段成稿和一轮终审；吸收内部状态记录、有效信息筛选、明确素材职责及语义冲突审查。落点：[提示词转换](../../video-scene-direction/references/prompt-enhancement.md)、[摄影调度](../../video-scene-direction/references/camera-and-cutting.md)、[H3 格式](../../h3-visual-prompting/references/h3-formats.md)、[终审规则](../../short-video-supervisor/references/review-loop.md)。不移植强制五选项、十秒即询问多镜、逐镜六问、强制双语，也不移植仅凭图像用途判定纯首尾帧模式的绝对规则。在线产品限制不直接适用于 1160。
+- **已通过的确定性测试。** 保持检查器原有默认行为，新增可选的实际素材计数与正文长度检查；使用与仓库原始检查器 blob 一致的本地副本修改并运行 10 项 Python unittest，全部通过。提交前核对候选代码和测试文件的 Git blob SHA 与本地测试一致。测试文件位于 h3-visual-prompting/scripts/test_check_h3_prompt.py，未测试模型推理、真实工作流接线或 AI 路由。
+- **待本机复验。** 去冗余可能减少冲突，但也可能弱化少数需要重复强调的要求；弧移加跟摇与固定的前后景证据可能改善运镜可读性，也可能增加指令负荷。语义审查能找出文字矛盾，不保证模型执行。测试时分别改变一个变量，不同时压缩正文、换音乐、加视频参考和重编舞蹈。
+
+| 候选 | 可行性与限制 | 配对复验 |
+| --- | --- | --- |
+| 去冗余与自然时序 | 文本可直接执行；不得删独有动作、原字、字段必需信息或跨镜继承 | A 为原正文，B 仅移除重复附录、合并同义句；锁定相同事件与所有生成设置 |
+| 弧移与跟摇 | 摄影物理上可行，H3 幅度遵循未证实 | A/B 保持动作与构图，B 只补实际相机路径、跟摇和近远地标；看首中末帧，排除演员转身 |
+| 独立动作与音乐参考 | 需要真实可用输入和对应工作流；文字不能代替运动引导 | 固定身份图和正文，分别测试加入动作视频、再单测音频输入；按实际接线确认音轨及编号 |
+| 语义审查与格式回归 | 可在生成前定位冲突，自动化仅处理确定性边界 | 先用已知冲突例测试修订有无丢失锁定项；再生成必要的同参数对照样片 |
+
+先选择舞蹈、对话、道具交接各一类原创短片；每类 A/B 至少用三组相同配对种子作为建议起点，记录完整正文、工作流、模型/LoRA、步数、分辨率、时长、素材与音轨。逐项记录通过/失败/无法判断、可见证据和时间码，分别统计必要事件通过率、首次偏差、镜头运动和声画同步。只有在配对结果和另一场同类镜头或独立配对种子复验中保留原有通过项并显示改善时，才将经验性写法提升为默认生成策略。没有样片时保持候选状态；不设臆测的提升百分比。
+
 ## 甩镜停在原对象或运动太小
 
 - **待本机复验，2026-11-28。** 适用本机 H3 Ref2VA 的视觉揭晓镜头。国外作者在双主体 Ref2VA 案例中报告，给甩镜指定清晰的第二主体落点后，测到的画面位移明显增加。本轮读到了作者公开的写法、测量与局限，样片与本机结果待核对。其测试设置及位移数值仅用于定位原实验。[作者的甩镜实验与提示词](https://github.com/loopforge0/minimaxh3-shots-skills/blob/main/.claude/skills/h3-camera-shots/shots/whip-pan.md)

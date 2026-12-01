@@ -10,7 +10,7 @@ description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax
 凡是要设计或修改镜头，包括用户只给一句话、只要提示词或直接调用本技能的情况，都走[两轮调度与终审](../short-video-supervisor/references/review-loop.md#两轮调度与终审)。先按实际场面打开需要的专长资料；完成后只看模型实际会读到的正文和已绑素材，逐项补齐关键要求的画面或声音证据。纯原样排版只核对原文和格式，局部改动另检查受影响的前后镜。
 
 - 从一句话或开放想法开始时用[创意增强](../video-scene-direction/references/prompt-enhancement.md#一句话创意的自动增强)。新写或重写完整 H3 段直接进[四阶段成稿](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)，先写逐秒导演稿和独立的中文模型执行稿，再转成目标语言封装。
-- 交付 T2VA 或 Ref2VA 文件时，可用[格式检查器](scripts/check_h3_prompt.py)核对模型字段、镜头切点以及 1160 分段标记和素材槽。
+- 交付 T2VA 或 Ref2VA 文件时，可用[格式检查器](scripts/check_h3_prompt.py)核对模型字段、镜头切点以及 1160 分段标记和素材槽。 已知实际输入计数和运行环境正文长度限制时启用[可选检查](references/h3-formats.md#检查器可选参数与回归测试)。去冗余与语义冲突归现有[成稿筛选](../video-scene-direction/references/prompt-enhancement.md)及[终审](../short-video-supervisor/references/review-loop.md)，不另加一轮问答。
 - 做人物造型、白底三视图、系列人物资产包、面部或场景道具参考前，查阅[参考素材与连续性](references/reference-assets.md)。
 - 有台词、需要保持静默、或样片出现额外人声时，用[对白与静默控制](references/h3-formats.md#对白与静默控制)核对原文、发声时点和声景。用[对白时长与切镜](../video-scene-direction/references/music-and-sound.md#对白时长与切镜)检查能否保住自然语速、换气与反应。
 - 镜头中有必须可读的招牌、道具屏幕或标识时，用[画内文字与可读性](references/h3-formats.md#画内文字与可读性)处理原字、载体、取景和失败后的参考或后期。

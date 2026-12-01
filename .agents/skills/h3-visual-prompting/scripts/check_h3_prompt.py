@@ -115,19 +115,51 @@ def check_body(prompt, mode, duration):
     return check_shots(fields[DESCRIPTION_FIELDS[mode]], mode, duration)
 
 
+def parse_asset_counts(raw):
+    """Counts of actually enabled source inputs, in their own categories."""
+    try:
+        counts = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise ValueError("--asset-counts must be a JSON object.") from error
+    if (not isinstance(counts, dict) or set(counts) != {"Picture", "Video", "Audio"}
+            or any(type(value) is not int or value < 0 for value in counts.values())):
+        raise ValueError("--asset-counts requires nonnegative integer Picture, Video and Audio counts.")
+    return counts
+
+
+def check_input_limits(body, asset_counts=None, max_body_chars=None):
+    if max_body_chars is not None and len(body) > max_body_chars:
+        raise ValueError(f"Model body has {len(body)} characters; selected limit is {max_body_chars}.")
+    if asset_counts is not None:
+        for kind, raw_index in re.findall(r"<(Picture|Video|Audio) (\d+)>", body):
+            index = int(raw_index)
+            if not 1 <= index <= asset_counts[kind]:
+                raise ValueError(f"<{kind} {index}> is outside the enabled {kind} count ({asset_counts[kind]}).")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt", type=Path)
     parser.add_argument("--mode", choices=MODE_FIELDS, required=True)
     parser.add_argument("--duration", type=float)
+    parser.add_argument("--asset-counts", help='Actual inputs for one segment, e.g. {"Picture":1,"Video":0,"Audio":0}')
+    parser.add_argument("--max-body-chars", type=int, help="Explicit runtime-specific model-body character limit")
     args = parser.parse_args()
+    if args.max_body_chars is not None and args.max_body_chars <= 0:
+        parser.error("--max-body-chars must be positive.")
     if args.duration is not None and (not math.isfinite(args.duration) or args.duration <= 0):
         parser.error("--duration must be a positive number of seconds.")
     try:
         prompt = args.prompt.read_text(encoding="utf-8-sig").strip()
         wrapped = prompt.startswith("[SHOT_START]")
         bodies = parse_1160_bodies(prompt, args.mode, args.duration) if wrapped else [prompt]
-        shot_count = sum(check_body(body, args.mode, args.duration) for body in bodies)
+        asset_counts = parse_asset_counts(args.asset_counts) if args.asset_counts is not None else None
+        if asset_counts is not None and len(bodies) != 1:
+            raise ValueError("--asset-counts applies to one segment; check segments separately.")
+        shot_count = 0
+        for body in bodies:
+            shot_count += check_body(body, args.mode, args.duration)
+            check_input_limits(body, asset_counts, args.max_body_chars)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(
