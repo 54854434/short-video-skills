@@ -74,6 +74,22 @@
 
 建议先选一个可复现的全身或足部可辨步行片段，采用至少三组配对种子作为小规模探索，记录真实送模文本、工作流、输入音轨、模型/LoRA、设置及实际输出；原生音频条件必须一致。必要事件逐项填通过/失败/无法判断，标注真实接触帧及听到的瞬态。再对同类场面复验；混合音轨的修复和原生生成是两个实验，不混同。尚无实片数据，不报告成功率或提升幅度。
 
+## 文生视频空间连续性与摄影因果调度
+
+- **公开来源，2026-12-01。** 阅读 snowfrost/skill-movie 的 [Screen-Geometry Contract 与 Shot-Pair Expectation Transaction](https://github.com/snowfrost/skill-movie/blob/main/cinematic-audiovisual-language/references/continuity-space-editing.md)（blob c8fd683feae62269fb0a37f0171f68f365fb450d）、[主镜反推](https://github.com/snowfrost/skill-movie/blob/main/master-shot-camera-planning/SKILL.md)（816ac5bf2badd64b321553f8dedaf81a5c5622cc）、[摄影跟随对象与固定场景](https://github.com/snowfrost/skill-movie/blob/main/cinematic-audiovisual-language/SKILL.md)（84cba40227e9769c51e8a870c489b0022d9c27e2）、[镜头信息递进](https://github.com/snowfrost/skill-movie/blob/main/shot-information-progression/SKILL.md)（e78d95a8c3a7e688d8ba6bc2474e239e0b16c572）及 [Editing and Montage](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/post-production/editing-montage/SKILL.md)（eaaa3ffd5409d9ee2c2e37f4b57063f3d62fcf89）。来源提供导演及剪辑方法，不是 H3 对照实验。
+- **用户反馈与采用。** 文生视频站位不合理、运镜不符合场景、切镜僵硬、场景突变；用户不熟悉白模。无故障样片及实际送模正文，根因未确认。新增[纯文字空间推演](../../video-scene-direction/references/spatial-continuity.md)，接入现有走位、摄影、主镜、四阶段成稿、终审与逐事件验收。导演内部完成同一场景记录、可达性推演、摄影跟随对象及线索回应。白模保留可选，不是默认交付前提。未采用固定主镜数、强制命名风格、固定机位属性变化数量、强制运镜或非官方字段。
+- **待验证。** 固定场景契约可减少文字矛盾，但 H3 文本并不等于持久三维控制。通过相同模式、素材、语言、时长及生成设置测试下表；每项建议先用三组配对种子，记录全部输出及首个失败时间，不只挑最好样片。
+
+| 实验 | A/B 主要变化 | 验收 |
+| --- | --- | --- |
+| 场景关系 | 原有场景描述 vs 同一地标、实位、通路及必要跨镜状态 | 人物可达、实位、家具与门窗重入画时是否一致；区分透视变化 |
+| 运镜动机 | 原有路径 vs 相同目标动作下补跟随对象、触发及相容相对速度 | 是否出现预期视差和落幅，动作没有被相机遮挡；若改变完整路径则记导演方案比较 |
+| 切镜交接 | 原有切点 vs 明确同一动作/视线及后镜回应 | 原动作、状态和方向连续，观众可理解下一镜；如果同时改镜数/结构，另记组合方案 |
+| 空间复杂度 | 原多动作并发 vs 保住目标事件的简化站位/调度 | 必要事件完成率、首次位置漂移与重生成成本 |
+| 重入画 | 固定地标一次描述 vs 仅在风险切点重申必要关系 | 场景结构和动态状态保留、无多余约束 |
+
+对白、声音与外观均保持原任务；对比方案不人为制造矛盾作为基线。若另加实际参考图、尾帧或白模，须另开实验并核对模式及输入变化，不归因于纯文字策略。按[逐事件验收](../../short-video-supervisor/references/event-validation.md)记录通过/失败/无法判断，并在同类场面复验后按[采纳条件](research-and-update.md#把发现更新进技能)升级效果经验。
+
 ## 甩镜停在原对象或运动太小
 
 - **待本机复验，2026-11-28。** 适用本机 H3 Ref2VA 的视觉揭晓镜头。国外作者在双主体 Ref2VA 案例中报告，给甩镜指定清晰的第二主体落点后，测到的画面位移明显增加。本轮读到了作者公开的写法、测量与局限，样片与本机结果待核对。其测试设置及位移数值仅用于定位原实验。[作者的甩镜实验与提示词](https://github.com/loopforge0/minimaxh3-shots-skills/blob/main/.claude/skills/h3-camera-shots/shots/whip-pan.md)
