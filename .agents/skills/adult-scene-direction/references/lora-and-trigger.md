@@ -4,7 +4,7 @@
 
 ## 常见有用触发 / 训练词
 - 解剖与动作：penis, vagina, vaginal, penetration, insert, pull out, thrust, breasts, bouncing, jiggle, anus, anal, buttocks, ass ripple
-- 体位：cowgirl, reverse cowgirl, doggy style, missionary, deep throat, blow job, suck
+- 体位与玩法：cowgirl, reverse cowgirl, doggy style, missionary, deep throat, blow job, suck, footjob, handjob, titjob, paizuri
 - 声音相关：moan, grunt, heavy breathing, deep breathing, plopping sound
 - 男娘：otoko no ko, femboy, trap（谨慎）
 - 贞操锁：chastity cage, locked chastity, padlock, testicles
