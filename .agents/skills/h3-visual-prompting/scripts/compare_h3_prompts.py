@@ -19,6 +19,85 @@ def sha256(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+DIALOGUE = re.compile(r"<d>(.*?)</d>", re.S)
+SOURCE = re.compile(r"<(?:Picture|Video|Audio) \d+>")
+SUBJECT = re.compile(r"<Subject \d+>")
+SPEAKER = re.compile(r"\((S[1-9]\d*(?:\s*,\s*S[1-9]\d*)*)\)")
+
+
+def binding_regions(fields, desc, prefix, shots):
+    regions = {}
+    for field, value in fields.items():
+        if field == desc:
+            regions[(field, None)] = prefix
+            regions.update(((field, n), shot) for n, shot in shots.items())
+        else:
+            regions[(field, None)] = value
+    return regions
+
+
+def extract_bindings(regions):
+    """Textual co-occurrence only; do not infer identity from prose."""
+    dialogue, references, subjects = [], [], {}
+    for (field, shot), value in regions.items():
+        cursor = 0
+        for match in DIALOGUE.finditer(value):
+            context = re.split(r"[.!?;。！？；\n]", value[cursor:match.start()])[-1]
+            groups = SPEAKER.findall(context)
+            marker = (sorted(set(re.findall(r"S\d+", groups[0])), key=lambda s: int(s[1:]))
+                      if len(groups) == 1 else None)
+            dialogue.append(dict(field=field, shot=shot, payload=match.group(1), marker=marker))
+            cursor = match.end()
+        outside = DIALOGUE.sub(lambda m: " " + "\n" * m[0].count("\n"), value)
+        tags = Counter(SOURCE.findall(outside))
+        if tags:
+            references.append(dict(field=field, shot=shot, tags=dict(sorted(tags.items()))))
+        if field == "subject_definitions":
+            for line in outside.splitlines():
+                subject = SUBJECT.match(line.lstrip())
+                if subject and set(SUBJECT.findall(line)) == {subject[0]}:
+                    sources = SOURCE.findall(line)
+                    if sources:
+                        subjects.setdefault(subject[0], Counter()).update(sources)
+    return dict(dialogue=dialogue, reference_locations=references,
+                subject_sources={s: dict(sorted(tags.items())) for s, tags in sorted(subjects.items())})
+
+
+def binding_changes(before, after):
+    a, b = before["bindings"], after["bindings"]
+    ad, bd = a["dialogue"], b["dialogue"]
+    am, bm = a["subject_sources"], b["subject_sources"]
+    flags = {
+        "dialogue_locations_changed": [(d["field"], d["shot"]) for d in ad] !=
+                                      [(d["field"], d["shot"]) for d in bd],
+        "speaker_markers_changed": any(x["marker"] is not None and y["marker"] is not None
+                                       and x["marker"] != y["marker"]
+                                       for x, y in zip(ad, bd)) if before["dialogue"] == after["dialogue"] else False,
+        "reference_locations_changed": a["reference_locations"] != b["reference_locations"],
+        "subject_reference_bindings_changed": any(am[s] != bm[s] for s in am.keys() & bm.keys()),
+    }
+    review = []
+    for field, shot in dict.fromkeys([*before["regions"], *after["regions"]]):
+        old = before["regions"].get((field, shot), "")
+        new = after["regions"].get((field, shot), "")
+        if old == new:
+            continue
+        reasons = []
+        if DIALOGUE.search(old) or DIALOGUE.search(new):
+            reasons.append("dialogue_context_changed")
+            if any(d["marker"] is None and (d["field"], d["shot"]) == (field, shot) for d in ad + bd):
+                reasons.append("dialogue_marker_unresolved")
+        if SOURCE.search(old) or SOURCE.search(new):
+            reasons.append("reference_context_changed")
+        if field == "subject_definitions":
+            reasons.append("subject_definition_changed")
+            if am.keys() != bm.keys():
+                reasons.append("subject_reference_coverage_changed")
+        if reasons:
+            review.append(dict(field=field, shot=shot, reasons=reasons))
+    return flags, review
+
+
 def load_prompt(text, mode, duration):
     text = text.strip()
     slots = None
@@ -45,9 +124,12 @@ def load_prompt(text, mode, duration):
         cut = CUT_PATTERN.match(desc[match.end():].lstrip()) if i else None
         if cut:
             cuts.append(cut.group(0))
+    prefix = desc[:matches[0].start()].strip()
+    regions = binding_regions(fields, DESCRIPTION_FIELDS[mode], prefix, shots)
     return {
+        "regions": regions, "bindings": extract_bindings(regions),
         "body": body, "fields": fields, "shots": shots, "cuts": cuts,
-        "prefix": desc[:matches[0].start()].strip(), "slots": slots,
+        "prefix": prefix, "slots": slots,
         "metadata": metadata, "dialogue": re.findall(r"<d>(.*?)</d>", body, re.S),
         "references": Counter(re.findall(r"<(?:Picture|Video|Audio) \d+>", body)),
         "body_sha256": sha256(body), "normalized_input_sha256": sha256(text),
@@ -69,6 +151,8 @@ def compare(before, after, mode, allow_shots=None, allow_fields=(),
         "metadata_changed": before["metadata"] != after["metadata"],
         "description_prefix_changed": before["prefix"] != after["prefix"],
     }
+    extra_flags, manual_review = binding_changes(before, after)
+    flags.update(extra_flags)
     violations = []
     # Scope restrictions are opt-in; the structural locks apply by default.
     if allow_shots is not None:
@@ -79,7 +163,11 @@ def compare(before, after, mode, allow_shots=None, allow_fields=(),
             violations.append("Description prefix changed outside scope")
     for key, allowed in (("cut_sequence_changed", allow_cuts),
                          ("dialogue_payload_changed", allow_dialogue),
+                         ("dialogue_locations_changed", allow_dialogue),
+                         ("speaker_markers_changed", allow_dialogue),
                          ("reference_occurrences_changed", allow_references),
+                         ("reference_locations_changed", allow_references),
+                         ("subject_reference_bindings_changed", allow_references),
                          ("slots_changed", allow_slots),
                          ("metadata_changed", allow_metadata)):
         if flags[key] and not allowed:
@@ -88,8 +176,9 @@ def compare(before, after, mode, allow_shots=None, allow_fields=(),
         "status": "scope_violation" if violations else "text_checks_passed",
         "mode": mode, "changed_fields": changed_fields, "changed_shots": changed_shots,
         "flags": flags, "violations": violations,
-        "before": {k: before[k] for k in ("body_sha256", "normalized_input_sha256", "cuts")},
-        "after": {k: after[k] for k in ("body_sha256", "normalized_input_sha256", "cuts")},
+        "manual_review_required": bool(manual_review), "manual_review": manual_review,
+        "before": {k: before[k] for k in ("body_sha256", "normalized_input_sha256", "cuts", "bindings")},
+        "after": {k: after[k] for k in ("body_sha256", "normalized_input_sha256", "cuts", "bindings")},
         "semantic_and_media_validation": "not_performed",
         "body_diff": "\n".join(difflib.unified_diff(before["body"].splitlines(),
                                                      after["body"].splitlines(),

@@ -74,5 +74,82 @@ class RevisionTests(unittest.TestCase):
                 load_prompt(prompt, 't2va', 10)
 
 
+    def test_speaker_marker_change_and_allowance(self):
+        b = T.replace('(S1)', '(S2)')
+        r = report(T, b)
+        self.assertIn('speaker_markers_changed', r['violations'])
+        self.assertFalse(r['flags']['dialogue_payload_changed'])
+        r = report(T, b, allow_dialogue=True, allow_shots=[2])
+        self.assertFalse(r['violations'])
+        self.assertTrue(r['manual_review_required'])
+        self.assertIn('Shot 2 changed outside scope', report(T, b, allow_dialogue=True, allow_shots=[1])['violations'])
+
+    def test_dialogue_moved_between_shots(self):
+        b = T.replace(' (S1) She says <d>[Chinese] 到了。</d>', '').replace(
+            '[Shot 2]', '(S1) She says <d>[Chinese] 到了。</d> [Shot 2]')
+        self.assertIn('dialogue_locations_changed', report(T, b)['violations'])
+        self.assertFalse(report(T, b, allow_dialogue=True)['violations'])
+
+    def test_group_marker_order_and_membership(self):
+        a = T.replace('(S1)', '(S1,S2)')
+        self.assertFalse(report(a, a.replace('(S1,S2)', '(S2, S1)'))['violations'])
+        self.assertIn('speaker_markers_changed', report(a, a.replace('(S1,S2)', '(S1,S3)'))['violations'])
+
+    def test_unresolved_marker_is_review_not_identity_guess(self):
+        for replacement in ('', '(S1) faces (S2).', '(S1) faces (S2) and'):
+            with self.subTest(replacement=replacement):
+                r = report(T, T.replace('(S1)', replacement))
+                self.assertFalse(r['violations'])
+                self.assertTrue(r['manual_review_required'])
+                self.assertIn('dialogue_marker_unresolved', r['manual_review'][0]['reasons'])
+
+    def test_markers_do_not_inherit_from_prior_dialogue_or_shot(self):
+        a = T.replace('[Shot 2]', '(S9) He says <d>[Chinese] (S8) 好。</d> [Shot 2]').replace(
+            '(S1) She says', 'She says').replace('到了。</d>', '到了。</d> She adds <d>[Chinese] 好。</d>')
+        markers = [d['marker'] for d in report(a, a)['before']['bindings']['dialogue']]
+        self.assertEqual(markers, [['S9'], None, None])
+
+    def test_subject_picture_swap_same_counts(self):
+        a = R.replace('summary:', '<Subject 2> is the man in <Picture 2>.\nsummary:')
+        b = a.replace('<Picture 1>', '<Picture 9>').replace('<Picture 2>', '<Picture 1>').replace('<Picture 9>', '<Picture 2>')
+        r = report(a, b, 'ref2va')
+        self.assertFalse(r['flags']['reference_occurrences_changed'])
+        self.assertIn('subject_reference_bindings_changed', r['violations'])
+        self.assertFalse(report(a, b, 'ref2va', allow_references=True)['violations'])
+        self.assertIn('Field subject_definitions changed outside scope', report(a, b, 'ref2va', allow_references=True, allow_shots=[])['violations'])
+
+    def test_reference_moved_across_fields_and_shots(self):
+        a = R.replace('Soft daylight.', 'Soft daylight from <Video 1>.').replace('stands.\noverall_soundscape:', 'stands. [Shot 2] At 00:04.000, she sits.\noverall_soundscape:')
+        for b in (a.replace(' from <Video 1>', '').replace('Quiet room.', 'Quiet room in <Video 1>.'),
+                  a.replace(' from <Video 1>', '').replace('she sits.', 'she sits in <Video 1>.')):
+            with self.subTest(b=b):
+                r = report(a, b, 'ref2va')
+                self.assertFalse(r['flags']['reference_occurrences_changed'])
+                self.assertIn('reference_locations_changed', r['violations'])
+
+    def test_same_source_different_prose_requires_review(self):
+        r = report(R, R.replace('is the woman in', 'takes her pose from'), 'ref2va')
+        self.assertFalse(r['violations'])
+        self.assertTrue(r['manual_review_required'])
+        self.assertIn('reference_context_changed', r['manual_review'][0]['reasons'])
+
+    def test_multiline_subject_does_not_guess_binding(self):
+        r = report(R, R.replace('is the woman in <Picture 1>.', 'is the woman.\nAppearance from <Picture 1>.'), 'ref2va')
+        self.assertFalse(r['violations'])
+        self.assertIn('subject_reference_coverage_changed', r['manual_review'][0]['reasons'])
+
+    def test_unrelated_audio_edit_needs_no_binding_review(self):
+        r = report(T, T.replace('Footsteps.', 'Soft steps.'))
+        self.assertFalse(r['manual_review_required'])
+        self.assertEqual(r['manual_review'], [])
+        self.assertEqual(r['semantic_and_media_validation'], 'not_performed')
+
+    def test_same_marker_different_speaker_prose_requires_review(self):
+        r = report(T, T.replace('She says', 'He says'))
+        self.assertFalse(r['violations'])
+        self.assertTrue(r['manual_review_required'])
+        self.assertIn('dialogue_context_changed', r['manual_review'][0]['reasons'])
+
+
 if __name__ == '__main__':
     unittest.main()
