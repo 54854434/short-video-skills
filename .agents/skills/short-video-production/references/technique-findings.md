@@ -125,6 +125,14 @@
 - **本仓库采用设计方法，成片待测。** 新增[生产美术](../../video-scene-direction/references/production-design.md)，在既有[角色设计](../../video-scene-direction/references/character-visual-design.md#服装设计与文化逻辑)增加服装结构及文化逻辑，在[电影镜头设计](../../video-scene-direction/references/cinematic-shot-plan.md#动态构图与视线流)增加动态画框和注意力接点，在[画面美术](../../video-scene-direction/references/look-design.md#色彩脚本与视觉情绪变化)增加按事件变化的色彩脚本。沿用实际 H3 字段、纯文字优先和已有身份/构图保护机制。日常题材不默认扩展复杂世界观。
 - **待复验。** [第四批专项](../../short-video-supervisor/references/h3-regression-cases.md#第四批生产美术与构图专项)包含 A01–A05。固定工作流、模式、素材、模型、参数、时长及配对种子，比较同一任务的泛化描述与具体设计；记录世界设计、可达空间、服装身份、动态构图及光色证据，另保留对称/可爱风格哨兵。此轮没有执行外部代码或 H3 试拍，不报告改善率。
 
+## 材质表面、毛发织物、天气及特效融合
+
+- **来源阅读，2026-12-01。** [Scenario Blender Texturing & Shading](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-texturing-shading/SKILL.md)（blob 38b5fcaa7b2908a82740584b2c71a6656d71e153）强调区域表面参数、皮肤组织及在适当光线下检查；[PBR Texturing](https://github.com/matty/agent-skills/blob/main/skills/pbr-texturing/SKILL.md)（afb4fb6931e17556a20d77affeaf304bf3fa5477）区分底色、表面响应、局部磨损与纹理尺度。仅提取可见现象，不移植具体 PBR 参数、颜色数值、贴图规范或渲染器限制；H3 不视为 PBR 渲染器。
+- **动态材质。** [Scenario Blender Hair](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-hair/SKILL.md)（a78ebd24b1f92938fb09124b1a2c607011e1373f）强调先发束方向与轮廓，再局部变化、在实际姿态中检查；[Blender Clothing](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-clothing/SKILL.md)（7586cb15333631da24663ded7734a2d151e6a76b）强调衣物层次、身体适配及动态穿插检测；[Maya FX](https://github.com/scenario-labs/skills/blob/main/skills/dcc/maya/scenario-maya-fx/SKILL.md)（6ab123e3d849f0ad4700dbd4ea0b1ea1d9b91283）强调尺度、输入、单变量迭代及实际渲染视点验证，其文档明确区分离线测试与未运行 Maya 调用。吸收状态、接触、尺度及动态验收，不引入骨骼、模拟缓存或安装依赖。
+- **天气与融合。** [Blender Weather FX](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-weather-fx/SKILL.md)（b8e4dc097a694832e16a887baf81bffde0e39631）将天气置于世界空间，并按材质区分受雨、湿润、积水和遮挡；[VFX Compositing](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/post-production/vfx-compositing/SKILL.md)（1bd38e7db3a3eff951c0ff3041500775598f8aa3）以透视、尺度、接触、光色、边缘及光学融合评估合成。保留明确风格化、图形叠加等创作选择；不移植固定雨速、反射数值、真实工具接线或保证 AI 可模拟。
+- **采用设计，效果待测。** 在原有生产美术、角色、构图和色彩脚本之上新增[材质与动态表面](../../video-scene-direction/references/material-and-surface-behavior.md)，补充[特效融合](../../video-scene-direction/references/vfx-design.md#特效与镜头的融合检查)和按需路由、终审。表面附着与视点高光分开，衣发固定点与自由边分开，天气与场景空间及状态相容。原有 1160/H3 字段、白模可选原则不变。
+- **复验计划。** [第五批专项](../../short-video-supervisor/references/h3-regression-cases.md#第五批材质与特效专项)覆盖 T01–T04。先验证最终正文及实际输入，再做同一模式、工作流、设置、任务和配对种子的对照；记录真实画面或音轨及首次偏差，区分形体、材质、光照、纹理、状态与融合。保留 V04 等非写实哨兵。此次仅阅读外部规则及相关技术说明，未运行外部脚本、未执行 H3 生成或测量提升率。
+
 ## 甩镜停在原对象或运动太小
 
 - **待本机复验，2026-11-28。** 适用本机 H3 Ref2VA 的视觉揭晓镜头。国外作者在双主体 Ref2VA 案例中报告，给甩镜指定清晰的第二主体落点后，测到的画面位移明显增加。本轮读到了作者公开的写法、测量与局限，样片与本机结果待核对。其测试设置及位移数值仅用于定位原实验。[作者的甩镜实验与提示词](https://github.com/loopforge0/minimaxh3-shots-skills/blob/main/.claude/skills/h3-camera-shots/shots/whip-pan.md)

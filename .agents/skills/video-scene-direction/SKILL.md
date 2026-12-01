@@ -16,7 +16,8 @@ description: 将一句话创意增强为视频分镜，设计人物站位与走�
 - 高速交锋、攻守换位和多段接镜用[高速动作与场面升级](references/action-direction.md#高速动作与场面升级)。需要冲击分级、分层特效或遮挡接剪时，读[高密度动作与特效分镜](references/cinematic-shot-plan.md#高密度动作与特效分镜)。
 - 原创人物、动物、动漫角色、机器人、怪兽、吉祥物或造型重设计、类型泛化时，读[通用角色视觉设计](references/character-visual-design.md)，先解决身份、整体形体、结构和材质，再设计动作；已锁定的参考身份不擅自重画。巨型机体、巨兽及非人类生物按需读[巨构机体与非人类生物设计](references/mecha-and-creature-design.md)，不将某一题材的造型变成通用默认。
 - 原创地点、建筑、世界观、场景与服化道关系或环境美术泛化时，读[场景概念设计与生产美术](references/production-design.md)，先定用途、空间、材料与实际摄影机会；简单背景不扩写世界观。
-- 美术风格、材质塑料感、灯光、视觉主次，或半写实 3DCG、三渲二与真人媒介混用时，读[画面美术与角色渲染](references/look-design.md)。画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留。
+- 美术风格、材质塑料感、灯光、视觉主次，或半写实 3DCG、三渲二与真人媒介混用时，读[画面美术与角色渲染](references/look-design.md)。皮肤、毛发、织物、硬表面、透明介质、天气或纹理动态是关键时，按[材质真实性与动态表面](references/material-and-surface-behavior.md)选择实际可见响应；保持用户选择的媒介。
+- 画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留；需要写实融合或混合媒介时核对[特效与镜头的融合](references/vfx-design.md#特效与镜头的融合检查)。
 - 遇到鞋袜与地面声错配、衣料/道具/接触拟音、声音修复或精确声画同步时，读[拟音与声学设计](references/foley-and-acoustic-design.md)。当前状态改变时同步更新依赖音效，普通镜头按需取关键声音，不另加输出字段。
 - 对白原文需要排进固定时长时，读[对白时长与切镜](references/music-and-sound.md#对白时长与切镜)。卡拍、动作拟音和跨镜声场也在同一文档。连续多段或系列作品需要一致风格时，合用[全片视听签名](references/look-design.md#全片视听签名与跨段状态)与[跨段声音事件](references/music-and-sound.md#跨段声音事件与静默)，沿用同一导演稿，不新增模型字段。
 - 想把 Seedance 或其他样片的画面表现用到 H3，读[样片拆解与风格迁移](references/visual-style-transfer.md)，提取可观察的光影、构图、材质、表演节奏和摄影手法。

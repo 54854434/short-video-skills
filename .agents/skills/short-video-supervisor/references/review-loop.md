@@ -17,6 +17,7 @@
 | 原创角色、造型重设计、类型或审美泛化 | [通用角色视觉设计](../../video-scene-direction/references/character-visual-design.md)，巨构/非人类按需读[专项设计](../../video-scene-direction/references/mecha-and-creature-design.md)；先造型后渲染，不重画锁定身份 |
 | 原创地点、建筑美术、服化道与世界观 | [生产美术](../../video-scene-direction/references/production-design.md)，必要时结合[服装设计](../../video-scene-direction/references/character-visual-design.md#服装设计与文化逻辑)；用途、共同设计关系、可拍摄空间 |
 | 动态构图或跨镜注意力 | [动态构图与视线流](../../video-scene-direction/references/cinematic-shot-plan.md#动态构图与视线流)；起幅、转折、落幅及注意力接点 |
+| 表面质感、衣发动态、天气及特效融合 | [材质与动态表面](../../video-scene-direction/references/material-and-surface-behavior.md)，必要时结合[特效融合](../../video-scene-direction/references/vfx-design.md#特效与镜头的融合检查)；区域表面、附着、接触、深度及实际状态 |
 | 材质、光色、风格或视觉主次 | [画面美术与渲染](../../video-scene-direction/references/look-design.md)；实际光源、色值、表面响应和观看重点 |
 | 简单单人、固定机位、写真 | [创意增强](../../video-scene-direction/references/prompt-enhancement.md)，按需要补[真人表演](../../video-scene-direction/references/live-action-performance.md)；可见动作和收势 |
 | 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)；关键站位、路径、切点和状态 |
@@ -52,6 +53,7 @@
 | 时间与切镜 | 一镜到底又指定实际切镜、切点越界、开场带独立切点、同一动作无因重播 | 保留用户锁定的镜头约束，修真实切点与动作交接 |
 | 角色造型与媒介 | 模糊类别词导致默认造型、真人无意卡通化、不同角色共用外形、无意修改锁定外观、材质与结构冲突、巨构无尺度证据 | 先核对可见整体形体与本次媒介，明确少量身份锚点、功能连接、材质和实际尺度；按任务排除错误类别而非统一审美 |
 | 环境美术与服装 | 背景只有风格词、建筑/服装与指定世界不符、结构不支持动作、光色变化误作换物件、构图装饰遮挡关键事件 | 按地点用途和角色授权修具体形体、材料、光源及活动空间；保留锁定服装、媒介和实际空间，按镜头写主要视觉证据 |
+| 表面与特效融合 | 纹理随屏幕滑动、湿痕无故消失、衣料/毛发穿插、特效透过实体或贴屏、反射与光源冲突 | 区分实体纹理和视点反射，核对固定点、接触、遮挡、光源与状态继承；保留目标媒介及已通过造型 |
 | 摄影与画框 | 同一时段固定机位又横移、需要看清落脚却只取面部、人物转身代替运镜 | 明确各自运动路径；优先保住关键动作和可见证据 |
 | 动作与并发负荷 | 前镜持物手与后镜不一致、同一肢体同时执行互斥动作、重心跳变、无故重启或瞬间刹停、时长放不下台词或动作 | 还原动作起止、支撑及速度；错开并发、缩减次要动作或拆段 |
 | 道具与真实摄录 | 物件无支撑即松手、同一物件复制或无因换归属、持机手同时执行独立接触、第一人称突然变第三人称 | 按单一物件状态和操作者实际位置回放；保留必要接触、遮挡和取景关系，按实际设备写响应 |
