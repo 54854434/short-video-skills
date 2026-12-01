@@ -14,7 +14,8 @@ description: 将一句话创意增强为视频分镜，设计人物站位与走�
 - 人物串位、目光偏移或涉及持物、递接、遮挡后重入画时，读[人物走位与真人表演](references/performance-and-blocking.md)，按需继承关键道具的实际归属、承托与状态。真人短剧、宅家或街头自拍、情绪和口型僵硬时，读[真人表演、口型与写真质感](references/live-action-performance.md)。涉及克制、潜台词与反应余波时，从其表演肌理方法选择可见动作。
 - 用户给了详细样稿，或需要从首帧到收尾的长镜头设计、多空间动作、复杂转场时，读[电影镜头设计与提示词交付](references/cinematic-shot-plan.md)。用其画面、空间、轨迹和声音六部分组织导演稿；多镜或注意力变化明显时按[镜头观察任务](references/cinematic-shot-plan.md#镜头的观察任务与注意力交接)确定机位和切点，并按实际工作流输出。
 - 高速交锋、攻守换位和多段接镜用[高速动作与场面升级](references/action-direction.md#高速动作与场面升级)。需要冲击分级、分层特效或遮挡接剪时，读[高密度动作与特效分镜](references/cinematic-shot-plan.md#高密度动作与特效分镜)。
-- 半写实 3DCG、三渲二或真人的质感与表演方式出现混用时，读[画面美术与角色渲染](references/look-design.md)。画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留。
+- 原创人物、动物、动漫角色、机器人、怪兽、吉祥物或造型重设计、类型泛化时，读[通用角色视觉设计](references/character-visual-design.md)，先解决身份、整体形体、结构和材质，再设计动作；已锁定的参考身份不擅自重画。巨型机体、巨兽及非人类生物按需读[巨构机体与非人类生物设计](references/mecha-and-creature-design.md)，不将某一题材的造型变成通用默认。
+- 美术风格、材质塑料感、灯光、视觉主次，或半写实 3DCG、三渲二与真人媒介混用时，读[画面美术与角色渲染](references/look-design.md)。画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留。
 - 遇到鞋袜与地面声错配、衣料/道具/接触拟音、声音修复或精确声画同步时，读[拟音与声学设计](references/foley-and-acoustic-design.md)。当前状态改变时同步更新依赖音效，普通镜头按需取关键声音，不另加输出字段。
 - 对白原文需要排进固定时长时，读[对白时长与切镜](references/music-and-sound.md#对白时长与切镜)。卡拍、动作拟音和跨镜声场也在同一文档。连续多段或系列作品需要一致风格时，合用[全片视听签名](references/look-design.md#全片视听签名与跨段状态)与[跨段声音事件](references/music-and-sound.md#跨段声音事件与静默)，沿用同一导演稿，不新增模型字段。
 - 想把 Seedance 或其他样片的画面表现用到 H3，读[样片拆解与风格迁移](references/visual-style-transfer.md)，提取可观察的光影、构图、材质、表演节奏和摄影手法。
