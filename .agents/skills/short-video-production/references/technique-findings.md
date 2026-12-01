@@ -194,3 +194,10 @@
 - **E2 专业设计。** Animation Mentor 课程文字摘要：[Weight and Force: Lifting a Heavy Object](https://www.animationmentor.com/blog/how-to-animate-weight-and-force-lifting-heavy-object/)（2025-11-14）说明姿势、预备、重量转移及恢复的可读性；[Animating Pushing and Pulling Motions](https://www.animationmentor.com/blog/tutorial-animating-pushing-and-pulling-motions/)（2026-01-05）讨论表面阻力、物体与手保持联系、躯干和支撑姿势。读取文章文字，未观看完整课程视频。多人共载的单一物体轨迹与各方响应是本仓库独立设计应用，不把动画师工作流当成 H3 功能证明。
 - **采用。** 在[动作编排](../../video-scene-direction/references/action-direction.md#多人共载接触约束与受力反馈)新增共载、持续接触、受阻、承重转移及主动/被动响应，统一计划仅补对应条件路由。已有单人速度、惯性、归属和材质规则继续有效。普通轻物、同步舞蹈、指定机械或动画运动不强制夸张用力或失衡。
 - **验证范围及候选试法。** 人工推演同一硬木箱双人搬运的承托→共同握持→移动调整→新承托→松手，核对 O01 单杯交接、M01 单人收势、F02 先接触后松手、A04 对称同步舞台和 V04 儿童风格保护。实际 A/B 候选：两人将同一硬木箱由低台搬至相邻低台，允许一人缩步时另一人协调，固定角色、起终态、镜头、工作流和配对种子，A 为简洁动作描述，B 只增加共享接触/支撑与协调信息；记录共同握点、箱体恒存、承托、步伐反馈、落稳及原风格，不把文字推演当成生成质量。未执行实际模型或媒体测试。
+
+## 空间叙事与生活痕迹（2026-12-01）
+
+- **E1 外部 Skill。** [Audit Environmental Storytelling](https://github.com/Stanestane/narrative-design-skills/blob/main/skills/audit-environmental-storytelling/SKILL.md)（blob ceb6b32c8fa879ec7d3c0e380b6375949dc9921f，仓库许可未标注）从可见证据、可能推断和竞争解释审视空间叙事；特别注意重要信息不应依赖微小、可错过的细节。仅参考公开方法并独立改写，不复制原文、结构化报告或代码，不执行外部项目。
+- **E2 专业依据。** [Sarah Greenwood 的生产美术访谈](https://www.pushing-pixels.org/2012/11/15/the-art-and-craft-of-production-design-conversation-with-sarah-greenwood.html)（2012-11-15）以《傲慢与偏见》两处家庭布景为例，说明家具年代、维护程度和使用历史如何表现人物处境，而非把场景做成单一时代的样板间。[Matthias Worch 与 Harvey Smith 的 GDC 2010 环境叙事讲座作者摘要](https://www.worch.com/2010/03/11/gdc-2010/)强调由环境线索推断隐含历史及事件。已读访谈和讲座作者网页摘要，未观看完整讲座或下载讲义；电影观众没有游戏玩家的自由探索权，因此按实际画框与停留时间安排证据。
+- **采用。** 在既有[生产美术](../../video-scene-direction/references/production-design.md#空间叙事与生活痕迹)增加使用习惯、时间层次、物件归属、近期变化，以及可见证据与角色推断的区分。避免重复已有材质、色彩及空间推演；已有生产美术路由可达，无需新增路由、检查表或字段。整洁空间、产品展示和简洁动画不默认做旧。
+- **验证范围及候选试法。** 人工推演裁缝工作室案例，检查工作区、取物可达性、不同年代物件共存、镜头中可辨线索；反查 A01 维护站不堆无用管线，A03 书店保留柜台与揭示路径，S02 保持场景与道具，A04/V04 保持简洁、对称或可爱风格。实际 A/B 候选：同一原创工作室任务固定动作、机位、光色、时长、模型、工作流和配对种子，A 用通用环境描述，B 仅替换成与角色活动相容的陈设和使用痕迹；比较场所用途、角色关联、主体可读性、物件连续性和风格保真。未运行实际模型或独立观众测试。
