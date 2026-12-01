@@ -92,7 +92,9 @@ Ref2VA 的任务标记依据实际使用关系。`[video editing]` 适用于直�
 
 ### 检查器可选参数与回归测试
 
-已有 T2VA/Ref2VA 校验的默认行为不变。已核对本段实际启用素材数量时，可额外使用 `--asset-counts`；三个独立类别必须全部提供非负整数，0 表示没有启用。只检查一段，多个 1160 分段分别校验，避免错误复用编号。它会检查正文中 Picture、Video、Audio 来源标签的索引是否在对应数量内；允许未被引用的素材，也不要求仅作为来源的 Picture/Video 另立条目。它不读取节点日志，不验证实际文件、绑定名称、语义职责或独立主体的保留关系。
+默认检查原有字段、镜号、切点和 1160 结构，并在 Ref2VA 的 `retention_analysis` 中校验明确的单行 `<Subject N>`、`<Picture N>`、`<Video N>` 或 `<Audio N>` 条目（可带括号内用途/镜号说明，冒号后为固定英文关系标记）。视觉条目只接受 `fully_preserved`、`partially_preserved`、`attribute_transfer`、`weak_reference`；音频只接受 `fully_copy`、`partially_copy`、`reference`、`weak_reference`。大小写、空标记、错类或未知值报错，未识别为上述结构的行不作枚举判断；不检查条目覆盖率、素材职责是否真实、解释是否语义正确。T2VA 不增加此检查。版本比较器复用同一正文检查，比较双方均须先符合格式；旧稿如有错误枚举，单独核对并修正后再建立比较基线，不假装原错误稿已经通过。
+
+已核对本段实际启用素材数量时，可额外使用 `--asset-counts`；三个独立类别必须全部提供非负整数，0 表示没有启用。只检查一段，多个 1160 分段分别校验，避免错误复用编号。它会检查正文中 Picture、Video、Audio 来源标签的索引是否在对应数量内；允许未被引用的素材，也不要求仅作为来源的 Picture/Video 另立条目。它不读取节点日志，不验证实际文件、绑定名称、语义职责或独立主体的保留关系。
 
 若运行环境已确认正文字符上限，可选 `--max-body-chars` 传入正整数。计量的是提取并去首尾空白后的每段模型正文的 Python Unicode 字符数，不含 1160 元数据和 JSON 调度；不是 token、字节或在线接口的实际计费/限长证明。未传参数就不猜测上限。
 
@@ -103,7 +105,7 @@ python scripts/check_h3_prompt.py prompt.txt --mode ref2va --duration 15 --asset
 python -m unittest discover -s scripts -p 'test_check_h3_prompt.py' -v
 ```
 
-测试覆盖原有模式、镜号及切点、来源图片无需独立定义、越界及禁用输入编号、独立计数、非法数量、正文长度和 1160 单/多段入口。脚本仅检测确定性结构与边界；动作物理可行性、景别、标签语义和实际声画遵循由[终审与样片验收](../../short-video-supervisor/references/review-loop.md)处理。
+测试覆盖原有模式、镜号及切点、来源图片无需独立定义、越界及禁用输入编号、独立计数、非法数量、正文长度、1160 单/多段入口，以及 Ref2VA 关系标记的合法枚举、错类、空值和未知值；版本比较复用枚举检查。脚本仅检测确定性结构与边界；动作物理可行性、景别、标签语义和实际声画遵循由[终审与样片验收](../../short-video-supervisor/references/review-loop.md)处理。
 
 ## 适配本机 1160
 

@@ -31,6 +31,30 @@ SECTIONS_1160 = ("H3_PROMPT", "SCENE_INSTRUCTION", "VIDEO_INSTRUCTION", "AUDIO_I
 SEGMENT_DURATION_PATTERN = re.compile(r"(?m)^\*\*时长\*\*:[ \t]*(\d+(?:\.\d+)?)[ \t]*秒[ \t]*$")
 
 
+# MiniMax Ref2VA retention markers are fixed English values by reference kind.
+VISUAL_RETENTION = ("fully_preserved", "partially_preserved", "attribute_transfer", "weak_reference")
+AUDIO_RETENTION = ("fully_copy", "partially_copy", "reference", "weak_reference")
+RETENTION_ROW = re.compile(
+    r"^\s*<(?P<kind>Subject|Picture|Video|Audio) (?P<index>\d+)>"
+    r"\s*(?:\([^\n]*?\))?\s*:\s*(?P<marker>\S*)"
+)
+
+
+def check_retention_markers(analysis):
+    """Check explicit rows only, not reference coverage or semantic fidelity."""
+    for line in analysis.splitlines():
+        match = RETENTION_ROW.match(line)
+        if not match:
+            continue
+        kind, index, marker = match.group("kind", "index", "marker")
+        allowed = AUDIO_RETENTION if kind == "Audio" else VISUAL_RETENTION
+        if marker not in allowed:
+            raise ValueError(
+                f"retention_analysis: <{kind} {index}> has invalid marker {marker!r}; "
+                f"expected one of {', '.join(allowed)}."
+            )
+
+
 def parse_fields(prompt, mode):
     headers = list(FIELD_PATTERN.finditer(prompt))
     if not headers or headers[0].start() != 0:
@@ -110,6 +134,8 @@ def parse_1160_bodies(prompt, mode, duration):
 
 def check_body(prompt, mode, duration):
     fields = parse_fields(prompt, mode)
+    if mode == "ref2va":
+        check_retention_markers(fields["retention_analysis"])
     if mode == "t2va" and re.search(r"<(?:Picture|Video|Audio) \d+>", prompt):
         raise ValueError("T2VA uses a text-only body. Choose a reference mode for asset tags.")
     return check_shots(fields[DESCRIPTION_FIELDS[mode]], mode, duration)

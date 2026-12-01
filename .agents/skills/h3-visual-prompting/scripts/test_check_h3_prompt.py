@@ -35,6 +35,48 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(check_body(T2VA, "t2va", 10), 1)
         self.assertEqual(check_body(REF2VA, "ref2va", 10), 1)
 
+    def test_retention_visual_markers(self):
+        for kind in ("Subject", "Picture", "Video"):
+            for marker in ("fully_preserved", "partially_preserved", "attribute_transfer", "weak_reference"):
+                with self.subTest(kind=kind, marker=marker):
+                    prompt = REF2VA.replace("<Subject 1>: fully_preserved", f"<{kind} 1> (appears in [Shot 1]): {marker}")
+                    self.assertEqual(check_body(prompt, "ref2va", 10), 1)
+
+    def test_retention_audio_markers(self):
+        for marker in ("fully_copy", "partially_copy", "reference", "weak_reference"):
+            with self.subTest(marker=marker):
+                prompt = REF2VA.replace("detailed_description:", f"<Audio 1>: {marker} - sound.\ndetailed_description:")
+                self.assertEqual(check_body(prompt, "ref2va", 10), 1)
+
+    def test_retention_rejects_wrong_kind_and_unknown_values(self):
+        for kind, markers in (("Audio", ("fully_preserved", "partially_preserved", "attribute_transfer", "REFERENCE", "")),
+                              ("Subject", ("fully_copy", "partially_copy", "reference", "fully_preservd")),
+                              ("Picture", ("reference",)), ("Video", ("fully_copy",))):
+            for marker in markers:
+                with self.subTest(kind=kind, marker=marker):
+                    prompt = REF2VA.replace("<Subject 1>: fully_preserved - appearance.", f"<{kind} 1> (role: [Shot 1]): {marker}")
+                    with self.assertRaisesRegex(ValueError, f"retention_analysis: <{kind} 1> has invalid marker"):
+                        check_body(prompt, "ref2va", 10)
+
+    def test_retention_does_not_infer_roles_or_scan_other_fields(self):
+        prompt = REF2VA.replace("<Subject 1>: fully_preserved - appearance.",
+                                 "<Subject 1>: fully_preserved - appearance, not reference.\nLegacy prose without a structured entry.")
+        prompt = prompt.replace("Quiet room.", "Quiet room. <Audio 1>: partially_preserved is discussed in prose.")
+        self.assertEqual(check_body(prompt, "ref2va", 10), 1)
+        self.assertEqual(check_body(T2VA + " fully_preserved", "t2va", 10), 1)
+
+    def test_retention_cli_wrapped_rejects_wrong_audio_marker(self):
+        prompt = REF2VA.replace("detailed_description:", "<Audio 1> (used in [Shot 1]): partially_preserved - voice.\ndetailed_description:")
+        result = self.run_cli(wrap(prompt))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("<Audio 1> has invalid marker 'partially_preserved'", result.stderr)
+
+    def test_retention_comparison_uses_same_validation(self):
+        from compare_h3_prompts import load_prompt
+        self.assertEqual(load_prompt(REF2VA, "ref2va", 10)["shots"].keys(), {1})
+        with self.assertRaisesRegex(ValueError, "invalid marker"):
+            load_prompt(REF2VA.replace("fully_preserved", "fully_copy"), "ref2va", 10)
+
     def test_opening_timestamp_and_cut(self):
         with self.assertRaises(ValueError):
             check_body(T2VA.replace("[Shot 1]", "[Shot 1] At 00:00.000"), "t2va", 10)
