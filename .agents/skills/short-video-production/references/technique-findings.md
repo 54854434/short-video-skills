@@ -173,3 +173,10 @@
 ## 对照提示词增强规则与保留可复验版本
 
 - **已采用对照与记录方法，2026-11-28。** Prompt Optimizer 仓库的对照 Skill 用已配置的模型测试文本候选，固定共用输入并保存原始结果和个别失败。产品的收藏还能保留变量、示例与来源。迁移到[增强对照](../../short-video-supervisor/references/review-loop.md#比较一句话增强的收益)时，分别检查写词结果和实际 H3 样片，保留能复跑的正文、素材和版本。仓库页面另列视频工作区，具体视频入口及模型接入能力按对应工作流验证。 [对照 Skill](https://github.com/linshenkx/prompt-optimizer/blob/develop/.agents/skills/prompt-optimizer-compare/SKILL.md) · [新版 MCP 操作与请求字段](https://github.com/linshenkx/prompt-optimizer/blob/develop/docs/user/desktop-mcp.md#优化测试评估与比较) · [变量与示例保存](https://github.com/linshenkx/prompt-optimizer/blob/develop/releases/v2.9.6.en.md)
+
+## 观众知情差与信息节奏（2026-12-01）
+
+- **E1 外部 Skill。** [Film and Video Editor](https://github.com/wonsukchoi/domain-experts/blob/main/roles/film-video-editor/SKILL.md)（blob 3bd2bd9801797092bcb47559ec41c111ff620858，仓库 MIT，文件标注 draft）区分内容、顺序、停留时长问题，保留有意义的停顿，压缩时优先删除低价值重复；[Video by Reference 的 Story, concept and pacing](https://github.com/ishuagrawal/skills/blob/main/skills/video-by-reference/references/story-and-pacing.md)（blob 550bd9e5f454481b893fb0401cc55682d5389e2a，仓库 MIT）强调理解时间、结果可读性和参考方法迁移。已读取原文，未运行外部工具；不采用固定剪辑比例、文字阅读秒数、模板镜数、强制慢动作或每个动作配音。来源自述观众反馈未独立复验。
+- **E2 专业原则。** Walter Murch 的剪辑取舍重视情感、叙事、节奏与视线连续性，参见[加州大学伯克利分校课程摘录](https://blogs.ischool.berkeley.edu/i290-viznarr-s12/the-rule-of-six-walter-murch/)。不把排序或百分比机械用于 H3，也不以情绪为由破坏用户锁定的空间、事件或身份。观众与角色知情先后的设计是本仓库独立的叙事应用。
+- **采用。** 在[电影镜头设计](../../video-scene-direction/references/cinematic-shot-plan.md#观众知情差与揭示节奏)补足观众知情、角色知情与场景事实的区分，以及证据、反应、节奏的取舍；摄影切镜链接此责任章节。已有视线流、空间连续性、声音桥和表演触发规则不重复建设。原路由与官方字段不变。
+- **验证范围与后续试法。** 本轮静态设计反例沿用 E01（手机先响、视线后切、触达才停）、D01（原话一次且听者闭唇反应）、V04（儿童动画无需悬念）。另以本章钥匙示意比较同一事件的两种知情顺序。真正 A/B 时在允许两种拍法的同一任务固定实际素材、事件、时长、工作流和配对种子，只改变证据何时可读及相应机位/剪辑；分别记录首次可辨认时间、意外泄露、动作与反应、空间和身份保真。观众感受另由未看导演稿的人评估；没有实际样片，不宣称效果提高。
