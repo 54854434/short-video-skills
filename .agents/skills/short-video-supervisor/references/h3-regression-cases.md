@@ -1,0 +1,72 @@
+# H3 固定回归任务与验收 v1
+
+仅在维护技能、用户要求测试、反复偏差或比较版本时读取。不进入每次普通创作上下文，不发送给视频模型。以下为原创合成测试任务，不是已生成的样片或性能报告。目的：先验证技能路由及最终文字，再以相同本机条件验证成片。不得把格式通过、人工读稿通过或案例清单存在等同于模型质量提升。
+
+## 第一批优先回归任务
+
+下列任务的输入固定。均默认同一 1160 实际支持的 T2VA 工作流、10 秒、9:16、无参考输入（除另标明），无画外配乐，除指定对白或音效外按自然现场声。10 秒是本测试的选择，不是 H3 通用上限；实际入口不支持该配置时先记录修改后的基线。未指定细节由导演合理补足，不增加剧情或角色。使用真实已绑定素材的测试单独记录。
+
+| ID / 能力 | 固定用户输入 | 必须保留及检查证据 | 常见失败 |
+| --- | --- | --- | --- |
+| S01 站位与可达性 | 客厅，桌在沙发前。一位成年女性从门口沿桌右侧通路走到桌边，右手拿起桌上白杯，停住。固定机位一镜到底。 | 入口、桌、沙发相对关系可读；通路可走，手可达；杯子先在桌上、接触后在右手；无真实切镜 | 穿过桌子、瞬移、杯子换手、相机移动 |
+| S02 同场切镜 | 客厅里成年 A 站茶几左端、B 站右端，两人面向彼此。B 将杯放桌上，A 看杯；切杯子接触近景，再回双人同框。三镜。 | 同一场景同一物件，前后实位、眼线、杯子与手状态连续；回广景能辨识原地标；只出现两次切镜 | 家具换位、左右无因反转、杯子重置或重复放下 |
+| C01 跟拍 | 成年人沿走廊向窗边走，在窗前停下望向窗外；摄影机侧向跟拍，停步后减速收稳，一镜到底。 | 人、机位各自路径可达；移动相对速度、停点与注意力清楚；固定地标有合理相对运动 | 相机绕墙、无因加速或环绕、人物停而跟随失控 |
+| C02 环绕与视差 | 成年人站在开阔摄影棚固定点，近处立柱、远处墙线可作参照；相机从正面偏左短弧移到正面偏右，全身，人物朝向固定。 | 人不代替相机旋转；近远地标关系随真实视点改变；头脚在画内 | 原地转人、纯变焦、场景换成另一个棚 |
+| E01 视线接切 | 成年女性坐桌前读信，突然把目光转向桌边响铃的手机；第二镜拍到手机正在响，第三镜回她伸手停止铃声。 | 视线与铃声先建立目标；拍的是同一手机，手实际触达后停止铃声；座位与桌面连续 | 铃声先停、镜头换地点、手机瞬移、无因转场 |
+| F01 赤脚拟音 | 成年女性赤脚在干燥木地板轻走，画面能看清三次落脚；不说话，安静室内，一镜到底。 | 裸足与木地板、真实承重、三次实际接触、柔和足音；无来源硬鞋跟声记语义失败 | 鞋底声、额外脚步、音效提前、错把音乐拍点当接触 |
+| F02 道具拟音 | 成年人将陶瓷杯轻放木桌，松手后杯子不再移动；固定中近景，无对白。 | 杯底接触、后松手、短促材质相容声；稳定末态 | 杯子悬空响、金属铃声、多次碰击 |
+| D01 表演对白 | 两位成年人同桌，A 说「我到了。」B 听完后抬眼，闭唇微笑，不发声；两镜。 | 原文一次、发声者正确、B 静默、听者反应跟随实际刺激、眼线一致 | 复读、B 开口、额外对白、换人换桌 |
+
+S01/S02/C01/C02/E01 重点回归空间与摄影；F01/F02 回归上轮声学；D01 回归表演与官方对白。每次修改只跑受影响案例，再选至少一项未修改能力作为哨兵。保持用户锁定的事件、时长和镜数，不以弱化任务取得通过。复刻、参考身份图、K-pop 卡拍等需要真实资产的测试另登记，不能凭空标为已绑定。
+
+## 两组可直接试拍的 T2VA 对照正文
+
+以下是固定起始候选，非最终艺术模板。使用同一工作流、同样生成参数、同一时长/画幅，绕过会重写 A/B 的自动增强或保存实际穿透后的文字；如果无法取得真正送模正文，标记试验不可归因。纯文生的 1160 素材槽全部为空。可将任一代码块单独保存为 UTF-8 文本交给已有 [check_h3_prompt.py](../../h3-visual-prompting/scripts/check_h3_prompt.py)，使用 `--mode t2va --duration 10`；它只检查结构和时间，不判断成片质量。A/B 保持用户意图不变，B 增加的是关键控制信息；这不是严格等字数的格式实验。
+
+### F01：声源具体化
+
+A：
+```text
+integrated_multimodal_description: [Shot 1] A realistic vertical full-body locked-off shot of an adult woman walking barefoot across a dry wooden floor in a quiet room. She takes three unhurried steps from left to right, then stops with both feet planted. Her lips remain closed.
+overall_soundscape: Quiet indoor room tone with natural footsteps synchronized to her three visible landings.
+non_diegetic_music: N/A
+```
+
+B（仅改变声景，动作及构图原样）：
+```text
+integrated_multimodal_description: [Shot 1] A realistic vertical full-body locked-off shot of an adult woman walking barefoot across a dry wooden floor in a quiet room. She takes three unhurried steps from left to right, then stops with both feet planted. Her lips remain closed.
+overall_soundscape: Quiet indoor room tone with three soft, short barefoot contact sounds as her bare soles meet the dry wooden floor.
+non_diegetic_music: N/A
+```
+
+先比较 A/B；只在 B 仍出现无来源硬鞋声时，另设 B/C，C 在 B 的声景后追加一句 `No hard-soled shoe clicks or heel clacks.`。不能把正向细化和排除词的效果混在一个结论里。若声音只是很轻或不可辨，不直接认定失败或通过，按实际听感和可用音轨记录。
+
+### S02：同场空间交接
+
+A：
+```text
+integrated_multimodal_description: [Shot 1] A realistic living room, with a window behind a sofa and a wooden coffee table in front of it. From the open side of the table, a medium-wide two-shot shows an adult woman in a blue shirt at the left end and an adult man in a gray shirt at the right end, facing each other. The man lowers a white ceramic cup in his right hand toward the tabletop; the woman looks at the cup. [Shot 2] At 00:04.000, cut to a close-up as he sets the cup on the table and releases it. [Shot 3] At 00:07.000, return to the two-shot. The woman looks up at the man; the cup rests on the table. Both remain silent.
+overall_soundscape: Continuous quiet room tone and one soft ceramic-on-wood contact.
+non_diegetic_music: N/A
+```
+
+B（相同事件、切点和景别，仅补空间接点）：
+```text
+integrated_multimodal_description: [Shot 1] A realistic living room, with a window behind a sofa and a wooden coffee table in front of it. From the open side of the table, a medium-wide two-shot shows an adult woman in a blue shirt at the left end and an adult man in a gray shirt at the right end, facing each other. The man lowers a white ceramic cup in his right hand toward the tabletop near his end; the woman looks at the cup. [Shot 2] At 00:04.000, cut to a close-up from the same side of the table, continuing the downward movement of his right hand as the cup meets the tabletop near the man's end and he releases it. [Shot 3] At 00:07.000, return to the opening camera position and two-shot. The window remains behind the sofa, both people stand at their original ends of the same table, and the cup rests near the man's end. The woman looks up at him. Both remain silent.
+overall_soundscape: Continuous quiet room tone and one soft ceramic-on-wood contact.
+non_diegetic_music: N/A
+```
+
+观察回广景时窗、沙发、茶几及人物位置是否恢复正确关系，杯子是否仅放下一次。若特写看不到整个空间，不视为场景失败。B 将杯子落点及同侧接镜明确为控制信息；这是空间交接组合写法测试，不证明单独某个词有效。若需要隔离落点和机位两个因素，再分别试。
+
+## 三类结果不可混写
+
+| 阶段 | 检查 | 记录 |
+| --- | --- | --- |
+| 路由/文本 | 用固定用户输入调用指定入口，保存实际读取的必要资料、最终 prompt、实际字段、引用、用户锁定项及具体生效句 | 通过/失败/无法判断；只代表文本设计 |
+| 生成 | 同一工作流、模型/LoRA、采样设置、画幅、帧率、时长、实际输入及增强设置，建议先三组配对种子 | 每个实际输出、失败也保留；逐项画面和声音证据 |
+| 版本复验 | 修改后同条件再跑，另选同类场面或独立配对种子，检查未变更能力 | 已支持的条件、反例、是否采纳/缩小/撤回；不报未测成功率 |
+
+文案与素材哈希、仓库提交版本、实际送模正文、种子、运行设置、输出文件、实际时间码、事件 ID、通过/失败/无法判断及原因一并记录。缺少真实音轨、遮挡关键动作、实际输入不明都不能填通过。失败定位到首次偏差而不是只看末帧。样片主观审美与任务必要事件分开；有条件盲评配对样片，报告每组实际数量，不把三组探索当统计充分证明。
+
+用户没有实际运行环境时仍可做文本审查，不要求白模或其他素材。若无模型输出则所有成片结果为待测。后续扩展真实案例用匿名/原创素材，不提交私人素材或本地凭据。参照[逐事件审片](event-validation.md)与[研究采纳条件](../../short-video-production/references/research-and-update.md#把发现更新进技能)。

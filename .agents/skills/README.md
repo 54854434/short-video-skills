@@ -34,6 +34,8 @@
 
 H3 提示词从 `$short-video-supervisor` 进入，按[官方正文与本机交付](h3-visual-prompting/references/h3-formats.md#从官方正文到本机交付)统一读取 MiniMax 官方指南并适配 1160。涉及切镜或跨段时，按[易穿帮状态](video-scene-direction/references/performance-and-blocking.md#逐项核对容易穿帮的状态)核对前后镜头。需要两项交付时，可在指令末尾加上「并附 DirectorDesk 分镜清单」，按 [预演交接](directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)处理。
 
+普通文生视频及同场多镜先由导演完成[纯文字空间推演](video-scene-direction/references/spatial-continuity.md)，不需要学习 DirectorDesk 或制作白模。按[任务路由与取舍](short-video-supervisor/references/review-loop.md#任务路由与取舍)加载必要专题，普通提示词只输出实际模型正文及所需封装。维护或比较技能版本时可用[固定回归任务与 A/B 正文](short-video-supervisor/references/h3-regression-cases.md)，它是待实测的测试集，不是生成质量报告。
+
 ## 按导演任务查阅
 
 | 任务 | 阅读位置 |

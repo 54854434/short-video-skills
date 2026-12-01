@@ -9,7 +9,7 @@ description: 将一句话创意增强为视频分镜，设计人物站位与走�
 
 - 动作含糊、双人接不上或奇幻交锋缺少因果时，读[动作指导与编排](references/action-direction.md)。舞步、队形、冰上动作或音乐跨段时，读[舞蹈与冰上动作设计](references/dance-and-skating.md)。
 - 破坏效果只剩粒子、布景跨镜重建或损伤复原时，按[场景连续性与破坏](references/action-direction.md#场景连续性与破坏)限定受击位置和残留状态。
-- 文生视频出现不合理站位、同场多镜布景突变、无动机运镜或生硬切镜时，读[纯文字空间连续性与摄影因果调度](references/spatial-continuity.md)。由导演自行完成场景记录、主镜反推、可达性及切镜交接，不要求用户制作白模或平面图。
+- 文生视频涉及多人、同场多镜、走位、复杂运镜或空间揭示时（新创作提前调用，不等样片出错），以及已有站位、布景或切镜偏差时，读[纯文字空间连续性与摄影因果调度](references/spatial-continuity.md)。由导演自行完成场景记录、主镜反推、可达性及切镜交接，不要求用户制作白模或平面图。
 - 运镜、构图和换机位干扰动作，或需要做对话、舞蹈、战斗分镜时，读[摄影与切镜调度](references/camera-and-cutting.md)。
 - 人物串位、目光偏移或道具交接失败时，读[人物走位与真人表演](references/performance-and-blocking.md)。真人短剧、宅家或街头自拍、情绪和口型僵硬时，读[真人表演、口型与写真质感](references/live-action-performance.md)。涉及克制、潜台词与反应余波时，从其表演肌理方法选择可见动作。
 - 用户给了详细样稿，或需要从首帧到收尾的长镜头设计、多空间动作、复杂转场时，读[电影镜头设计与提示词交付](references/cinematic-shot-plan.md)。用其画面、空间、轨迹和声音六部分组织导演稿；多镜或注意力变化明显时按[镜头观察任务](references/cinematic-shot-plan.md#镜头的观察任务与注意力交接)确定机位和切点，并按实际工作流输出。
