@@ -16,6 +16,8 @@
 | --- | --- |
 | 简单单人、固定机位、写真 | [创意增强](../../video-scene-direction/references/prompt-enhancement.md)，按需要补[真人表演](../../video-scene-direction/references/live-action-performance.md)；可见动作和收势 |
 | 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)；关键站位、路径、切点和状态 |
+| 起停、转身、持物、递接、物体状态变化 | [动作速度与惯性](../../video-scene-direction/references/action-direction.md#动作时间速度曲线与惯性)、[道具恒存](../../video-scene-direction/references/performance-and-blocking.md#关键道具的恒存支撑与归属)；支撑、运动阶段、归属与收势 |
+| 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
 | 舞蹈、持续肢体动作及音乐 | [舞蹈动作](../../video-scene-direction/references/dance-and-skating.md)；脚位、承重、手势及可见重音；精确同步以实际音轨为准 |
 | 鞋袜、接触、材质、重要拟音或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、触发、声音质感 |
 | 特定对白、口型及画内原字 | [H3 格式](../../h3-visual-prompting/references/h3-formats.md)与按需[声音设计](../../video-scene-direction/references/music-and-sound.md)；原文、说话人和停点 |
@@ -45,7 +47,8 @@
 | 模式与素材 | 将三视图当硬首帧、虚构已接入音轨、标签索引超出启用素材、语义首帧误作真实锚点 | 对照真实节点接线与素材职责；不清楚的绑定标记待核对 |
 | 时间与切镜 | 一镜到底又指定实际切镜、切点越界、开场带独立切点、同一动作无因重播 | 保留用户锁定的镜头约束，修真实切点与动作交接 |
 | 摄影与画框 | 同一时段固定机位又横移、需要看清落脚却只取面部、人物转身代替运镜 | 明确各自运动路径；优先保住关键动作和可见证据 |
-| 动作与并发负荷 | 前镜持物手与后镜不一致、同一肢体同时执行互斥动作、重心跳变、时长放不下台词或动作 | 还原动作起止与支撑关系；错开并发、缩减次要动作或拆段 |
+| 动作与并发负荷 | 前镜持物手与后镜不一致、同一肢体同时执行互斥动作、重心跳变、无故重启或瞬间刹停、时长放不下台词或动作 | 还原动作起止、支撑及速度；错开并发、缩减次要动作或拆段 |
+| 道具与真实摄录 | 物件无支撑即松手、同一物件复制或无因换归属、持机手同时执行独立接触、第一人称突然变第三人称 | 按单一物件状态和操作者实际位置回放；保留必要接触、遮挡和取景关系，按实际设备写响应 |
 | 声音和原文 | 配乐要求与 N/A 冲突、场内声音误放配乐字段、台词重复或跨镜不连续、原字被改写 | 按实际触发和声源分层，保护原台词、歌词和画内字；区分生成音频与后期音轨 |
 | 末尾冗余和覆盖 | 同义约束附录重复镜头、只写风格形容词、必拍动作仅出现在标题或摘要 | 按[有效信息筛选](../../video-scene-direction/references/prompt-enhancement.md)回填独有信息，再删重复；复核实际正文 |
 

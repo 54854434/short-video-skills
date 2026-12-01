@@ -90,6 +90,24 @@
 
 对白、声音与外观均保持原任务；对比方案不人为制造矛盾作为基线。若另加实际参考图、尾帧或白模，须另开实验并核对模式及输入变化，不归因于纯文字策略。按[逐事件验收](../../short-video-supervisor/references/event-validation.md)记录通过/失败/无法判断，并在同类场面复验后按[采纳条件](research-and-update.md#把发现更新进技能)升级效果经验。
 
+## 动作速度、物件恒存与真实摄录行为
+
+- **来源阅读，2026-12-01。** [Action Prompt Grammar From Motion](https://github.com/snowfrost/skill-movie/blob/main/action-choreography-reference/references/action-prompt-grammar-from-motion.md)（blob d8b1a153065b8630f0d4251e47822d971154a375）提出起势、路线、速度、峰值、余势、制动及可衔接末态；[Seedance Motion](https://github.com/Emily2040/seedance-2.0/blob/main/skills/seedance-motion/SKILL.md)（4e2aadddffe85273bf622b499e8130634302da75）强调实际动作后果与未完成阶段继承；[Animator's Survival Kit Skill](https://github.com/sumyunq/custom_skills/blob/master/skills/animatorsSurvivalKit/SKILL.md)（268cff8de27266db38e4a035f50148340f082034）区分 timing 与 spacing、预备、弧线和跟随运动。后者是动画制作指导，不能据此声称 H3 可执行骨骼、关键帧或固定帧数控制。
+- **物件与镜头。** [DirectorSKILL continuity bible](https://github.com/wuwangzhang1216/DirectorSKILL/blob/main/references/continuity-bible.md)（14657fb6052049154e0b0a6811a1ce305ef5992d）以物件识别、持有者、手、朝向、状态轨迹记录交接风险；[Scenario Seedance Storyboard](https://github.com/scenario-labs/skills/blob/main/skills/scenario-seedance-storyboard/SKILL.md)（76cd43839685b58adc542b50ceecd5fee6682e56）用相邻姿态和图像锚点衔接动作；[Performance Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/creative-direction/performance-direction/SKILL.md)（a865954eed5210609dbe263e16c26087aa888fdb）强调每个手势有表演功能、调整从可见事件发生，与本仓库现有表演肌理方法相容，不另建规则。
+- **真实拍摄。** [Realistic Video Prompting](https://github.com/HiAPIAI/realistic-video-prompting/blob/main/SKILL.md)（0131e982df4d1899b852a9cc2f97adf61a3e8ba7）及[设备特征](https://github.com/HiAPIAI/realistic-video-prompting/blob/main/references/camera-aesthetics.md)（166626eb5d7907b15736bf27ba991e029d9ce93b）先确认记录者、设备与摄录物理；[Reference Video Director](https://github.com/sgyno09-source/reference-video-director/blob/main/SKILL.md)（0dc52fb28b73b0af6ddbf75cd02dafe4a479b44a）区分伴侣视角、入画手臂与镜面反射。仅在需要真实 POV 或摄录风格时调用，不将真实感等同于抖动、失焦和噪声。
+- **H3 作者经验，非本机结论。** [AI Video Movie Production](https://github.com/jlacroix82/ai-video-movie-production/blob/main/SKILL.md)（044d5089f8c9d70a287981a6a324a3f264960dc2）报告接触道具融合以及多角色描述被误带入单人段的现象，建议稳定物件轮廓并按当前角色数更新文字；[Comfy H3 MCP](https://github.com/jonpojonpo/comfy-h3-mcp/blob/main/skills/minimax-h3-prompting/SKILL.md)（040b71160ea5563b8f619fa4f939d64aa3ec6795）报告其参考视频可能引入原声并影响目标音频。仅阅读公开说明，未复现其输出、硬件、节点或测试结果；不移植固定动作数、禁用视频参考、固定对白字数、分辨率和采样设置。
+- **采用范围。** 将可观察的速度变化与余势加入[动作编排](../../video-scene-direction/references/action-direction.md#动作时间速度曲线与惯性)，物件支撑和归属加入[人物走位](../../video-scene-direction/references/performance-and-blocking.md#关键道具的恒存支撑与归属)，设备和操作者关系加入[摄影调度](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)。补充现有入口和终审表，保持四阶段、纯文字优先、H3 官方字段及 1160 封装。道具或人体真实材质不因追求稳定性而被擅自简化。未运行外部脚本或安装依赖。
+
+| 待复验项 | 对照方式 | 主要证据 |
+| --- | --- | --- |
+| M01 运动收势 | 同动作、同路径和镜头，B 仅明确减速、支撑与实际次级余摆 | 停点、支撑、脚滑、物件回稳；不牺牲原本动作速度 |
+| O01 道具交接 | 同一杯子、人物和交接事件，B 只补有效握持、共同接触、放手及归属 | 物件数量、边界、交接先后、重入画一致 |
+| P01 手持视角 | 同一事件、同一视角意图和轨迹，B 补拍摄者实位、握持手和必要取景响应 | 视点、手的来源、接触可达性、无意第三人称切换 |
+| 参考原声干扰 | 仅在实际工作流允许独立控制时比较保留与不保留参考原声；若模式也变则作为组合比较 | 声源正确、对白/音乐保留与动作同步 |
+| 角色数量继承 | 固定实际任务、参考与参数，清理旧多人描述中与当前单人段冲突的内容 | 目标角色保留、无无因重复人物 |
+
+优先用[固定回归任务](../../short-video-supervisor/references/h3-regression-cases.md#第二批专项任务)做文本审查及三组配对种子的探索性试拍；保存实际送模正文、版本、设置、输出和首个偏差证据。成片改善未验证，不报告成功率。
+
 ## 甩镜停在原对象或运动太小
 
 - **待本机复验，2026-11-28。** 适用本机 H3 Ref2VA 的视觉揭晓镜头。国外作者在双主体 Ref2VA 案例中报告，给甩镜指定清晰的第二主体落点后，测到的画面位移明显增加。本轮读到了作者公开的写法、测量与局限，样片与本机结果待核对。其测试设置及位移数值仅用于定位原实验。[作者的甩镜实验与提示词](https://github.com/loopforge0/minimaxh3-shots-skills/blob/main/.claude/skills/h3-camera-shots/shots/whip-pan.md)
