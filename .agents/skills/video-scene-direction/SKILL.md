@@ -14,6 +14,7 @@ description: 将一句话创意增强为视频分镜，设计人物站位与走�
 - 用户给了详细样稿，或需要从首帧到收尾的长镜头设计、多空间动作、复杂转场时，读[电影镜头设计与提示词交付](references/cinematic-shot-plan.md)。用其画面、空间、轨迹和声音六部分组织导演稿；多镜或注意力变化明显时按[镜头观察任务](references/cinematic-shot-plan.md#镜头的观察任务与注意力交接)确定机位和切点，并按实际工作流输出。
 - 高速交锋、攻守换位和多段接镜用[高速动作与场面升级](references/action-direction.md#高速动作与场面升级)。需要冲击分级、分层特效或遮挡接剪时，读[高密度动作与特效分镜](references/cinematic-shot-plan.md#高密度动作与特效分镜)。
 - 半写实 3DCG、三渲二或真人的质感与表演方式出现混用时，读[画面美术与角色渲染](references/look-design.md)。画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留。
+- 遇到鞋袜与地面声错配、衣料/道具/接触拟音、声音修复或精确声画同步时，读[拟音与声学设计](references/foley-and-acoustic-design.md)。当前状态改变时同步更新依赖音效，普通镜头按需取关键声音，不另加输出字段。
 - 对白原文需要排进固定时长时，读[对白时长与切镜](references/music-and-sound.md#对白时长与切镜)。卡拍、动作拟音和跨镜声场也在同一文档。连续多段或系列作品需要一致风格时，合用[全片视听签名](references/look-design.md#全片视听签名与跨段状态)与[跨段声音事件](references/music-and-sound.md#跨段声音事件与静默)，沿用同一导演稿，不新增模型字段。
 - 想把 Seedance 或其他样片的画面表现用到 H3，读[样片拆解与风格迁移](references/visual-style-transfer.md)，提取可观察的光影、构图、材质、表演节奏和摄影手法。
 - 用户提供实际视频并要求完整拆镜、复刻、迁移动作或替换主体，读[参考视频逆向导演与 H3 重建](references/video-to-prompt.md)。先核对可观察范围、音轨与证据，再重建目标时间线；只转换文字时不调用视频分析。
