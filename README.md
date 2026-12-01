@@ -13,3 +13,5 @@
 | [directordesk-h3-previs](.agents/skills/directordesk-h3-previs/SKILL.md) | DirectorDesk 白模预演与视频参考交接 |
 
 具体调用示例和协作关系见[技能入口与使用说明](.agents/skills/README.md)。
+
+日常视频任务按[统一导演执行计划](.agents/skills/short-video-supervisor/references/execution-plan.md)自动选择深度并共享导演状态，无需另行准备白模。维护仓库时先读[维护规范](MAINTENANCE.md)及[项目状态与路线图](PROJECT_STATUS.md)；它们不进入普通提示词创作。

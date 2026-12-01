@@ -5,35 +5,12 @@
 ### 第一轮从用户意图分派
 
 1. 提取「用户锁定」「为取得目标必须拍出来」「可交给模型发挥」三类信息。锁定时长、画幅、原文对白、素材职责和指定结果。把「有电影感、节奏别掉、人物要稳」等要求改写为可从样片判断的效果，如「贴地横移露出入口」「从起势、接触到回稳一直有可跟随的重点」「切后从同一个地标接人物动作」。
-2. 按[场面选择技法](#按场面选择技法)判断本轮需要哪些专长，并实际打开相关资料。若当前入口已完成分派，沿用已有决定，补齐本轮缺项。纯排版只核对原文与格式，局部修改核对受影响的前后镜、声画及素材。
-3. 内部为关键要求保留「预期观感 → 选用技法 → 段/镜 → 可见或可听证据」。新写或重写完整 H3 段按[四阶段成稿](../../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)分别形成导演稿与模型执行稿，逐拍核对后才转成英文。同一事件的动作、摄影与声音共用同一触发。冲突按用户明示要求、可见关键事件、辅助风格的顺序修订。
+2. 按[导演执行计划](execution-plan.md)判断本轮等级及需要哪些专长，并实际打开相关资料；[场面选择技法](#按场面选择技法)仅在需要具体技法时作为补充。若当前入口已完成分派，沿用已有决定，补齐本轮缺项。纯排版只核对原文与格式，局部修改核对受影响的前后镜、声画及素材。
+3. 内部为关键要求保留「预期观感 → 选用技法 → 段/镜 → 可见或可听证据」。按[导演执行计划](execution-plan.md)所定等级完成[成稿](../../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)；L1 合并中间记录，L2/L3 保留完整四阶段及逐拍核对，L0 只处理实际变化。同一事件的动作、摄影与声音共用同一触发。冲突按用户明示要求、可见关键事件、辅助风格的顺序修订。
 
 ### 任务路由与取舍
 
-第一轮先判断用户要新创作、保真转换、局部修订、原样排版、样片诊断还是技能研究。不因为仓库中存在某项专长就加载或输出它。新创作及重写沿用四阶段成稿，保真转换不擅改镜数、动作或原文，纯排版不改语义，局部修订只检查变化的依赖链及相邻接点。
-
-| 当前任务风险 | 优先打开的资料及实际产物 |
-| --- | --- |
-| 原创角色、造型重设计、类型或审美泛化 | [通用角色视觉设计](../../video-scene-direction/references/character-visual-design.md)，巨构/非人类按需读[专项设计](../../video-scene-direction/references/mecha-and-creature-design.md)；先造型后渲染，不重画锁定身份 |
-| 原创地点、建筑美术、服化道与世界观 | [生产美术](../../video-scene-direction/references/production-design.md)，必要时结合[服装设计](../../video-scene-direction/references/character-visual-design.md#服装设计与文化逻辑)；用途、共同设计关系、可拍摄空间 |
-| 动态构图或跨镜注意力 | [动态构图与视线流](../../video-scene-direction/references/cinematic-shot-plan.md#动态构图与视线流)；起幅、转折、落幅及注意力接点 |
-| 表面质感、衣发动态、天气及特效融合 | [材质与动态表面](../../video-scene-direction/references/material-and-surface-behavior.md)，必要时结合[特效融合](../../video-scene-direction/references/vfx-design.md#特效与镜头的融合检查)；区域表面、附着、接触、深度及实际状态 |
-| 材质、光色、风格或视觉主次 | [画面美术与渲染](../../video-scene-direction/references/look-design.md)；实际光源、色值、表面响应和观看重点 |
-| 简单单人、固定机位、写真 | [创意增强](../../video-scene-direction/references/prompt-enhancement.md)，按需要补[真人表演](../../video-scene-direction/references/live-action-performance.md)；可见动作和收势 |
-| 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)；关键站位、路径、切点和状态 |
-| 起停、转身、持物、递接、物体状态变化 | [动作速度与惯性](../../video-scene-direction/references/action-direction.md#动作时间速度曲线与惯性)、[道具恒存](../../video-scene-direction/references/performance-and-blocking.md#关键道具的恒存支撑与归属)；支撑、运动阶段、归属与收势 |
-| 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
-| 舞蹈、持续肢体动作及音乐 | [舞蹈动作](../../video-scene-direction/references/dance-and-skating.md)；脚位、承重、手势及可见重音；精确同步以实际音轨为准 |
-| 鞋袜、接触、材质、重要拟音或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、触发、声音质感 |
-| 特定对白、口型及画内原字 | [H3 格式](../../h3-visual-prompting/references/h3-formats.md)与按需[声音设计](../../video-scene-direction/references/music-and-sound.md)；原文、说话人和停点 |
-| 真实参考输入或外部视频拆解 | [素材职责](../../h3-visual-prompting/references/reference-assets.md)，需要逆向时读[视频重建](../../video-scene-direction/references/video-to-prompt.md)；实际绑定和证据范围 |
-| 研究、回归或生产执行 | 按请求读[固定测试](h3-regression-cases.md)或[生产接入](../../short-video-production/references/h3-batch-production.md)；不在普通提示词任务中加载 |
-
-核心是原始意图、必要导演资料、实际 H3 格式和一次终审。其余专题按本次是否有独立控制价值选择；已读取且适用的同一资料在本轮不重复打开。不能据标题宣称已使用专长，最终正文应有对应生效句。研究记录仅在需要复验、未知写法或维护时读取有关条目，外部仓库不能覆盖本机已核实的格式。
-
-冲突按层次处理：用户明确的创意与交付目标优先保留；官方语法及真实工作流能力决定可用表达和硬控制边界，两者冲突时说明不可同时实现，不虚构接线；导演手法是可取舍方案，实测有效且同条件的经验优先于未经验证的通用建议；泛化质量词和次要装饰最后处理。一个专长负责一个问题，其他资料只补缺，统一写入同一份时间线。默认不要求白模、额外素材或确认每镜。
-
-在内部时间表检查并发难度，而非按固定镜数/动作数限流：若关键接触同时叠加大幅运镜、复杂表演和新特效，先决定关键证据必须在哪个画框可读，再把不必要的机位变化、次要反应、特效或声音移到前后拍；保留必须同步的因果事件。用固定机位或简单连续路径不是降级艺术质量；用户明确要求的长镜、大幅运镜和动作不因简化而被删除。确实无法满足的硬要求如实注明。
+统一按[导演执行计划](execution-plan.md)进行任务分级、专项路由与共享状态设计。沿用同一任务已有决定，只在发现新风险时补充。下方终审负责实际正文和素材，不重复分派。
 
 ### 第二轮只从实际生效的正文重建画面
 
@@ -128,7 +105,7 @@
 
 ### 从成稿倒查镜头
 
-1. 用[逐拍保留细节](../../video-scene-direction/references/prompt-enhancement.md#逐拍保留细节)依次对照导演稿、中文模型增强稿与英文终稿。单独读最终正文时，从画面和声响重建实际变化，检查首段、中段和末段能否逐项对上。若几拍因为主体在循环而被一并概括，检查其间是否遗漏机位、幅度、承重、过渡或环境变化。修回缺失的执行句，核对相邻拍后再交付。最后按需复核原台词和收口、画内原字、关键服装细节入画。
+1. 按已选等级核对：L2/L3 用[逐拍保留细节](../../video-scene-direction/references/prompt-enhancement.md#逐拍保留细节)依次对照导演稿、中文模型增强稿与英文终稿；L1 对照共享简明导演/执行记录与实际正文，L0 只核对修改范围和受影响接点。单独读最终正文时，从画面和声响重建实际变化，检查首段、中段和末段能否逐项对上。若几拍因为主体在循环而被一并概括，检查其间是否遗漏机位、幅度、承重、过渡或环境变化。修回缺失的执行句，核对相邻拍后再交付。最后按需复核原台词和收口、画内原字、关键服装细节入画。
 2. 分开核对人物路线与摄影机路径，随后检查它们在画面里能同时成立。镜内接触固定道具或把它用作近景视差参照时，按[固定道具与运镜视差](../../h3-visual-prompting/references/camera-control.md#固定道具与运镜视差)核对场景锚点、机位和接触范围。双脚是看点时，按[双脚入画与落点](../../video-scene-direction/references/performance-and-blocking.md#双脚入画与落点)核对迈步中途的取景与支撑。对每个真实切点按[硬切与过渡怎么选](../../video-scene-direction/references/camera-and-cutting.md#硬切与过渡怎么选)核对切法目的、前镜落幅、切换触发、后镜起幅。连续时空按[切点站位对齐](../../video-scene-direction/references/performance-and-blocking.md#在切点对齐人物站位)核对地标、落脚点、朝向、动作阶段和道具状态。确认使用了过渡时的画面或声音接点有写入正文。
 3. 将每一关键变化的写法横向核对到摘要、保留分析、逐镜正文和声音。出现同一部件在一处只写局部变化、另一处暗示整体变化时，改成一致的部位、范围与结果。连续发生两个可能引起同类反应的动作时，查每个反应是否从正确的地点和可见触发开始。仅仅写出先后顺序容易让观众把后一个大反应归因于前一个动作，必要时将接触点、介质、传播方向或声音落点分开。素材切换或一镜多拍时另查资产名称、引用映射与可用时长。
 4. 紧张节奏让动作、反应、机位揭晓或声音延续接替主导画面。镜头拥挤时优先让观众读清关键接触或结果，再加入能帮助阅读的动态层。按[让关键接触在画面里可见](../../video-scene-direction/references/performance-and-blocking.md#让关键接触在画面里可见)核对衣料、身体与前景会不会遮住触发点。凡是找不到对应正文、过程互相冲突或画框看不到的关键要求，修正后再交付。
