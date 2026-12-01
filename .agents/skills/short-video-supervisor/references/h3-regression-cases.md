@@ -223,6 +223,87 @@ non_diegetic_music: N/A
 
 后三条实际命令不带可选 asset-counts 参数；其他条件相同。最后一条不是检查器故障：它不判断自然语言事件因果，[统一终审](review-loop.md#第二轮只从实际生效的正文重建画面)已明确负责此类冲突。本轮没有发现必须改生产规则的可复现缺口；两个真实文字候选及反例足以留下可复验增量。不用两个样本声称全系统覆盖、减少耗时、画面音轨通过或专业导演收益，实际节点穿透、独立 Agent 和成片仍待验。
 
+## Ref2VA 素材职责与局部修订验收（2026-12-01）
+
+基线 `2cf0f70415306d9149d0b766cac2dfa351603527`。承接 O01 的场面逻辑，构造一个**独立合成 Ref2VA 测试**，不是改写固定 O01 输入：10 秒、9:16、两镜，新增 A 说「给你。」一次，B 静默；没有真实素材文件、实际加载日志或模型运行。合成槽位仅用于验证文本，**不得直接送模或当成已接入资产**。按[多参考冲突与属性级优先权](../../h3-visual-prompting/references/reference-assets.md#多参考冲突与属性级优先权)明确 A 身份/发型来自 Picture 1，围裙仅来自 Picture 2，B 身份及衣服来自 Picture 3，工作室布局来自 Picture 4，Video 1 仅给 B 放杯动作（不继承人物、场景或声音），Audio 1 仅给 A (S1) 音色（不是录音复用）。据 [MiniMax 官方 Ref2VA 指南](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt)（实际读取 blob 7ae1b2d07d743fd2392258a96449be9e9e322d35），保留六字段、独立素材类别编号、音频 reference 关系和真实切点语法。
+
+L2 基线设计：第一镜同侧双人中景，A 说话后右手递杯，B 左手接稳，A 再放手；第二镜 5 秒切 B 同侧中景，继承同杯同手、动作来源仅用于下放、杯底落桌才松手，保持窗光及底声，B 安静停留。L0 新请求只改第二镜收尾目光（由看杯改为松手后持续注视），不改其他镜头、对白、素材、切点、声音、元数据或保留关系。
+
+### 合成基线正文
+
+将以下完整代码块含末尾换行保存为 baseline.txt。仅为维护测试，不供普通创作读取。
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 工作室递杯（合成测试）
+**时长**: 10 秒
+**景别**: 双人中景、B 中景
+**运镜**: 两个固定机位
+**角色**: A、B
+**场景**: 陶艺工作室
+**道具**: 白色陶瓷杯
+**动作描述**: A 说话并递杯，B 接稳后放在桌上。
+**氛围光影**: 柔和窗光
+
+===H3_PROMPT===
+subject_definitions:
+<Subject 1> is A, an adult woman whose facial identity and short dark hair come from <Picture 1>, and whose blue cotton apron comes from <Picture 2> only.
+<Subject 2> is B, an adult man whose identity and clothing come from <Picture 3>, and whose cup-lowering movement comes from <Video 1> only.
+<Subject 3> is the ceramics studio in <Picture 4>, with a wooden table and window; its layout is the environment reference, not a first-frame anchor.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1), not a reused recording of the line.
+
+summary:
+[reference generation + audio reference] <Subject 1> hands a white ceramic cup to <Subject 2> in <Subject 3>; her line uses <Audio 1> as voice guidance. Two shots cover the handover and placement.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair and the designated apron.
+<Subject 2> (appears in [Shot 1] and [Shot 2]): fully_preserved - identity and clothing are retained; the defined cup-lowering movement is used in [Shot 2].
+<Subject 3> (appears in [Shot 1] and [Shot 2]): fully_preserved - layout and window position.
+<Audio 1> (used in [Shot 1]): reference - voice timbre is referenced, not the original audio signal.
+
+detailed_description:
+Natural live-action, vertical framing, soft fixed window light with gentle reflected fill.
+[Shot 1] A static medium two-shot from the open side of the wooden table in <Subject 3> shows <Subject 1> A on the left with her blue apron and <Subject 2> B on the right. A (S1) says softly in the timbre of <Audio 1>, <d>[Chinese] 给你。</d> She offers one upright white ceramic cup in her right hand. B grips the lower side of the cup with his left hand; A releases only after B supports its weight. B holds the same cup above the tabletop, lips closed.
+[Shot 2] At 00:05.000, the camera cuts to a static medium shot of <Subject 2> B from the same side of the table in <Subject 3>. He still holds the same cup with his left hand. Following only the cup-lowering motion from <Video 1>, he sets the base flat on the wood with one quiet tap, then releases his grip. B glances down at the cup. He stays silent; the cup remains upright and still under the same window light.
+
+overall_soundscape:
+Continuous quiet studio room tone and one ceramic-on-wood tap when the cup touches the table. No additional voices.
+
+non_diegetic_music:
+N/A
+
+===SCENE_INSTRUCTION===
+{"slots":["角色:合成A身份","角色:合成A服装","角色:合成B身份","场景:合成工作室"]}
+
+===VIDEO_INSTRUCTION===
+{"slots":["合成放杯动作"]}
+
+===AUDIO_INSTRUCTION===
+{"slots":["合成A音色"]}
+[SHOT_END]
+```
+
+### 可复验的修改与实际程序结果
+
+本轮实际使用 Python 3.13.5，在独立临时目录恢复基线两个原版脚本，以 git hash-object 核对：check_h3_prompt.py = ea1385e52ed6f0b3911fdcc2a464c6941f39f07a；compare_h3_prompts.py = f8e5527089f5f3ef7f5aa358570f5f809af3fe50。最终基线样本 Git Blob SHA = bde849c86eca09e88f54f34f06d9f6e8d52cd620，正例 local.txt = 0105261cf446fb48af2ee64f4d13026a1c14a23d。各变体从同一 baseline.txt 独立替换，不叠加。格式命令为 `python check_h3_prompt.py <文件> --mode ref2va --duration 10 --asset-counts '{"Picture":4,"Video":1,"Audio":1}'`，计数是合成测试输入，不代表实际绑定。比较命令为 `python compare_h3_prompts.py baseline.txt <变体文件> --mode ref2va --duration 10` 再追加表中范围参数，其他结构保护保持默认。
+
+| 试验（独立改动） | 命令范围参数 | 实际结果 |
+| --- | --- | --- |
+| 格式 baseline.txt / local.txt | 格式命令 | 各退出 0，1 段、6 字段、2 镜 |
+| 格式 bad_index：两处 from Video 1 的标签改为 Video 2（保持同样句式） | 格式命令 | 退出 2，Video 索引超出 1 |
+| 正例 local：B glances down at the cup. → B keeps his gaze on the cup after releasing it. | --allow-shots 2 | 退出 0，仅镜 2 变化；reference_context_changed，须人工复核 |
+| 反例 other_shot：She offers one upright → She slowly offers one upright | --allow-shots 2 | 退出 1，Shot 1 changed outside scope |
+| 反例 wrong_speaker：A (S1) says softly → A (S2) says softly | --allow-shots 1 | 退出 1，speaker_markers_changed |
+| 反例 swap_identity：全局同时交换 Picture 1 与 Picture 3 标签 | --allow-shots --allow-fields subject_definitions | 退出 1，subject_reference_bindings_changed（总次数不变） |
+| 反例 swap_slots：交换首两个图片槽字符串顺序 | --allow-shots 2 | 退出 1，slots_changed |
+| 语义反例 swap_roles：仅在 Subject 1 定义中交换 Picture 1 与 Picture 2 标签，保留身份和围裙措辞 | --allow-shots --allow-fields subject_definitions | 退出 0，但 manual_review_required=true；人工拒绝属性职责互换 |
+| 语义反例 wrong_voice_role：voice-timbre reference for Subject 1 (S1) 改为 Subject 2 (S1)，保留标签尖括号 | --allow-shots --allow-fields subject_definitions | 退出 0，但 manual_review_required=true；人工拒绝音色对象与实际发声者不一致 |
+
+实际 bad_index 用 Python replace('from <Video 1>', 'from <Video 2>')；其他标签交换同样保留尖括号。正例的语义反查确认 A 原句、B 静默、道具归属、实际接触声、两镜及所有来源职责不变，人工确认只在第二镜目光表达有改动。两个语义反例故意允许改主体定义，以隔离职责保护能力；正常 L0 目光修订不应开放该字段。比较器按标签数量、区域及同一主体行内来源集合工作，无法推断同一行各来源对应的具体属性，或仅凭主体/说话人文字判断声音身份；已按设计发出复核信号，并非自动验收通过。见[局部修改与版本对照](review-loop.md#局部修改与版本对照)。
+
+**本轮另发现的格式边界：** 初稿误将 Audio 的关系标记写作 partially_preserved，原版格式程序仍退出 0；对照官方指南后改为 reference，同时将未发生任何已定义属性损失的 B 标为 fully_preserved，并重新运行上述全部十次检查。原工具未声称检查关系枚举，文档已写明正确枚举；本轮不仓促扩展检查器，下一轮以该可复现反例为起点评估 Ref2VA 关系标记的精确校验，兼顾合法音频 reference、视觉 fully_preserved 和旧案例。未见需要改变现有导演决策或额外管理规范的证据。实际资产职责、独立 Agent 与 H3 生成仍未测试。
+
 ## 版本差异检查（可选）
 
 将 A/B 正文保存为本地 UTF-8 文件，用[版本对照脚本](../../h3-visual-prompting/scripts/compare_h3_prompts.py)核对改动范围。F01 只允许 overall_soundscape；S02 允许镜号 1 2 3，不允许其他字段和默认保护项改变。使用 --mode t2va --duration 10，按[局部修改与版本对照](review-loop.md#局部修改与版本对照)指定范围。文字差异检查不等于语义一致或样片改善；继续按实际事件验收。单元测试使用合成文字，不运行 H3。
