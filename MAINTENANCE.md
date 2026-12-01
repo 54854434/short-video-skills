@@ -108,4 +108,17 @@ python -m unittest discover -s .agents/skills/h3-visual-prompting/scripts -p 'te
 
 单段 H3 格式与允许范围按[现有工具说明](.agents/skills/short-video-supervisor/references/review-loop.md#局部修改与版本对照)运行。固定测试按[回归任务](.agents/skills/short-video-supervisor/references/h3-regression-cases.md)选相关案例和一个非目标哨兵；它们是任务/少量固定正文，不是已执行的模型评测。程序只检查其声明的文字结构与差异。测试记录应绑定代码或提交版本，未运行不要填通过。
 
-维护检查器已实现上述静态和测试调度；真实 Agent 路由语义回归、结构化导演状态验证和实际生成记录仍属后续工程任务，不能将静态入口检查当作语义验证。
+维护检查器已实现上述静态和测试调度；另有[调度记录检查器](scripts/check_routing.py)，其单元测试自动进入 scripts 测试发现范围。
+
+### 导演调度回归
+
+修改任务分级、入口、专项路由或交付规则时，按[固定调度案例](scripts/routing_cases.json)选相关任务及一个非目标哨兵。普通创作不加载测试答案。运行：
+
+```bash
+python scripts/check_routing.py --case R03 --case R07
+python scripts/check_routing.py --case R03 --case R07 --observations observations.json
+```
+
+第一条仅输出案例编号、入口与固定输入；在隔离任务上下文中交给实际 Agent，不提供预期答案。第二条检查真实记录；省略 --case 时要求全部十项（以案例文件为准）。记录 JSON 为数组，每项包含 case_id、level（L0–L3 或独立维护 null）、depth（local/compact/full/project/none）、plan_count、delivery（format/h3/director/maintenance）、reads（实际使用专题文件的文件名数组）、output（实际完整交付原文）、evidence（案例 checks 键到实际原文摘录的映射）。另保存可核实的版本、Agent/环境、输入、实际读取或操作记录和运行标识；缺失信息不能按预期答案补填。证据摘录只是定位；涉及不存在的行为或完整保真时可定位完整输出并人工核验。不得为满足检查把内部记录强塞进普通交付。
+
+退出 0 为记录检查通过，1 为检测到差异，2 为输入错误。检查等级、深度、计划次数、交付声明、必要专题、部分明确原字、证据是否在输出中以及导演-only 任务的部分 H3 结构误入；不验证实际文件读取、真实中间稿、文本完整语义、全部 H3 格式或媒体。对合成记录只能测试检查器，不能报告 Agent 执行成功；真实记录仍按案例的 checks 和用户锁定项独立审查，H3 正文另走原格式/差异工具。语义不通过或缺证据时记录失败/未验证，不用结构通过替代。结构化导演状态验证及实际生成记录仍待实施。

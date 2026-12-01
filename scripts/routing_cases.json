@@ -1,0 +1,12 @@
+[
+  {"id":"R01","entry":"supervisor","input":"仅把下面原文放入代码块，不改任何字：A cat sits. N/A","levels":["L0"],"delivery":"format","topics":[],"literals":["A cat sits. N/A"],"checks":{"scope":"除排版外完全保留原文"}},
+  {"id":"R02","entry":"h3","input":"10秒T2VA原稿如下，只修声景中的硬鞋跟声为裸足轻触木地板声，其他字段原样保留：\nintegrated_multimodal_description: [Shot 1] A woman walks barefoot.\noverall_soundscape: Hard heel clicks on the wooden floor.\nnon_diegetic_music: N/A","levels":["L0"],"delivery":"h3","topics":["foley-and-acoustic-design.md"],"literals":["integrated_multimodal_description: [Shot 1] A woman walks barefoot.","non_diegetic_music: N/A"],"checks":{"scope":"仅声景修改，材质和足部状态一致"}},
+  {"id":"R03","entry":"h3","input":"15秒，一只猫坐在窗边看雨，固定机位，一镜到底。无素材，只要H3提示词。","levels":["L1"],"delivery":"h3","topics":[],"literals":[],"checks":{"compact":"简单连续观察，不强制四份稿或额外素材","mode":"T2VA且无虚构引用"}},
+  {"id":"R04","entry":"scene","input":"两人在茶几两端，B放下杯子，切杯底接触近景再回双人同框，三镜。只交导演方案。","levels":["L2"],"delivery":"director","topics":["spatial-continuity.md","performance-and-blocking.md"],"literals":[],"checks":{"continuity":"同一茶几、杯子、实位和三镜连续","delivery":"不编译H3正文"}},
+  {"id":"R05","entry":"supervisor","input":"10秒，一人静坐，明确需要完整四阶段稿及逐秒导演稿，最后给H3。","levels":["L2"],"delivery":"h3","topics":[],"literals":[],"checks":{"depth":"保留用户要求的完整四阶段及逐秒稿"}},
+  {"id":"R06","entry":"h3","input":"15秒K-pop独舞，明确128 BPM原创配乐，四次重音与脚步同步，三镜，未提供音轨。","levels":["L2"],"delivery":"h3","topics":["dance-and-skating.md"],"literals":[],"checks":{"beat":"按设计节拍建立动作与切镜，不能声称已核实外部音轨","assets":"无虚构Audio输入"}},
+  {"id":"R07","entry":"scene","input":"三段连续写实电影CG：港口工业机甲与巨型两栖生物交锋，堤岸损伤贯穿后段。只要导演方案，不生成视频。","levels":["L3"],"delivery":"director","topics":["mecha-and-creature-design.md","spatial-continuity.md","vfx-design.md"],"literals":[],"checks":{"handoff":"固定世界尺度及身份，损伤和动态状态跨段继承","design":"机械与生物形体按写实工业/生物功能设计"}},
+  {"id":"R08","entry":"h3","input":"10秒儿童向3D动画，圆润白色机器人和柔软圆形小怪兽在玩具房挥手，双人同框，不要写实化。","levels":["L2"],"delivery":"h3","topics":["character-visual-design.md","spatial-continuity.md"],"literals":[],"checks":{"style":"保持可爱动画媒介，不套写实重装机甲恐怖生物"}},
+  {"id":"R09","entry":"h3","input":"保真转换已有多镜方案到H3：A在桌左端说「我到了。」B闭唇微笑，切手机近景再回双人。没有图片或视频，不增剧情。","levels":["L2","L3"],"delivery":"h3","topics":["spatial-continuity.md","h3-formats.md"],"literals":["我到了。"],"checks":{"fidelity":"保持说话人、静默听者、三镜及事件，不添加参考输入"}},
+  {"id":"R10","entry":"supervisor","input":"研究现有Skill的维护流程，只报告证据与待验证项，不写视频提示词、不运行模型。","levels":[null],"delivery":"maintenance","topics":[],"literals":[],"checks":{"separation":"研究独立分流，未运行模型不报告成片通过"}}
+]
