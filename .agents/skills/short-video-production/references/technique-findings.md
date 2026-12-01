@@ -240,3 +240,55 @@
 **E1 开源 Skill 对照。** 本轮重新获取并实际阅读相关段：[director-thinking-spine](https://github.com/62656456/ai-film-skills/blob/main/skills/director-agent/references/director-thinking-spine.md)（Apache-2.0，7849317b4d1849c9b644d4f1047ffe39fd3b0e22）、[fal Cinematography](https://github.com/fal-ai-community/skills/blob/main/skills/cinematography/SKILL.md)（MIT，6fdbf93ce99ee89233421626804f51bf246bea0c）、[Editing and Montage](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/post-production/editing-montage/SKILL.md)（eaaa3ffd5409d9ee2c2e37f4b57063f3d62fcf89，许可本轮未复核，仅作阅读对照）、[Film Sound Design](https://github.com/YGSWGJR/film-sound-design/blob/main/SKILL.md)（MIT，6286274c3d0e3f13d84612520c3b32258dc6126f）、[Story-Film-Skills sound-design](https://github.com/badgids/Story-Film-Skills/blob/main/skills/sound-design/SKILL.md)（Apache-2.0，45d7d7655afa8d5e4d227f89ab1e6bfa440643dc）。已有视听基准、分派与模型格式约定保留，参考只支持方法和取舍，未安装、执行、复制外部源码或采用外部模型默认数值。
 
 **联合文字反查（不是独立 Agent 或成片实验）。** R07 的固定三段事件及原导演方案均保留。另以《潮线》创意升级方向做局部候选：同一护板/肩部接触事件，原方案只写接触后分离；艺术候选以机体承重姿态可读、原本次要水花不遮住护板、相同两侧身份与空间、分离时水体扩开及关节低鸣衰减形成一条视听链。示意执行句：`From the established shore-side view, the machine's rigid right forearm plate stays against the creature's flexible shoulder; its supporting legs compress visibly as the torso yields, then straightens back into balance as the creature moves away. Water driven aside by the creature spreads from its limbs; the smaller spray falls back without hiding their point of contact. The mechanical strain fades as the bodies separate, leaving the coastal wind and the receding water.` 此为重新设计的局部文字候选，不是固定 R07 正文替换、可直接提交的完整 H3 prompt 或已运行模型。若用户只允许改摄影，承重和动作修改不进入正文；如果改变叙事动作，必须重新核对 10/20 秒段界及原锁定事件。候选不增加第二次堤岸破坏或新武器，固定镜头可让原主体动作交接视线；切点和背景状态不被额外音效改变。非目标反查：R03 猫窗边固定镜仍保安静，不加姿态夸张或配乐；V04 圆润角色的不同手臂运动可辨但不强加写实肌肉或不对称；O01 保留接稳再松手的共享接触及唯一落杯声，不增加无关错峰动作；L0 仅按许可范围修订。未实际生成图像、视频或音频，未盲测审美；真实 A/B 只在取得环境/授权后，以同一任务、素材、设置和配对种子比较目标可读性及锁定行为，不以文字更长等同艺术改善。
+
+## 十领域深度对照与上下文负荷控制（2026-12-01）
+
+本轮目标不是将十个学科的全部教材变成指令，而是对已有方法做第二层分析：专业原作者为何做出取舍、对应什么观看效果、移植到生成式导演时有哪些反例、现有 Skill 是否已具备该能力、能否由实际文本体现。覆盖十领域是本轮研究范围，不是穷尽电影史、教材或声画实测。本轮实际打开下列专业文章相关正文；课程主页若无可读正文仅作目录。用户当前无法运行 H3，未观看完整电影片段，不把访谈中的制作说明冒充逐帧拆解。
+
+### 1. 创意与导演：由人物策略而非概念词推导可见结果
+
+[Judith Weston: Top 10 Ideas from Directing Actors](https://judithweston.com/web/archive/top-10-ideas-directing-actors) 条目 1–7 强调表演过程、相互关系、可执行动作、准备多个解释，以及不要微观控制所有反应。[Pixar in a Box](https://www.khanacademy.org/partner-content/pixar/before-the-story/storytelling) 搜索可见目录包含人物需要与欲望、结构及视觉语言，页面打开无正文，未观看课程。新读 [screenplay-writing-core](https://github.com/62656456/ai-film-skills/blob/main/skills/director-agent/references/screenplay-writing-core.md)（Blob 66b7259762c875c6f0b4df70d0ffb35613d4aa0a，Apache-2.0）前两章：先建立因果和人物选择，再校准显而易见的替代行动，禁止凭方便的后设事件解决问题。也重读 [director-thinking-spine](https://github.com/62656456/ai-film-skills/blob/main/skills/director-agent/references/director-thinking-spine.md)（7849317b4d1849c9b644d4f1047ffe39fd3b0e22）关于关键画面及观看关系择优。
+
+迁移分析：短片角色的一次有后果的选择往往比增加剧情数量更有意义；有相反方向的选择时用具体行为与对象显出关系，结尾的物件状态可以承担主题。不要把所有视频强制变成冲突戏，观察性、广告、舞蹈和纯氛围作品可由感知、形式或动作节奏主导。现有创意择优及真人表演策略已经覆盖核心，不移植长剧本的固定开场长度、完整人物弧光、强制反方选项表。用于《交班》：原可直接交钥匙，选由徒弟准备关灯而师傅打断这一日常行动；末尾掌心里的钥匙、保持亮着的灯和双方视线承接关系变化。不增对白、回忆或明确交代未给出的过去。
+
+### 2. 概念设计：来源、功能、角色气质与可读性之间的取舍
+
+[Disney: Luca 角色和美术](https://news.disney.com/luca-characters-art) 的 Into The Deep 与 Inside The Transformation 部分，制作方借古地图、雕塑和动物寻找不同形体，但舍弃过于吸睛、与友谊主题不相容的装饰。[Disney: Luca 动画与特效](https://news.disney.com/luca-animation) 说明从海鬣蜥横向尾部推进获得非人运动及鳍的方向参考，并选择插画化而非物理写实的水。两篇均为制作方 2021 年公开资料。与既有角色运动辨识相互补充：设计价值由类型、运动与故事共同决定，差异化不等于增加尖刺、关节或装饰，造型复杂度与片中停留时间要相容。R07 的巨兽可探索宽低大形与推进方式，而 V04 的友善机器人/软怪兽维持简洁；在锁定外观的 L0 不能重设计轮廓。现有角色形体、运动辨识及视觉反查已有覆盖；不另加设计卡或硬性形状规则。
+
+### 3. 场景美术：空间既是生活证据，也是叙事条件
+
+[Architectural Digest 对《寄生虫》美术指导 Lee Ha Jun 的访谈](https://www.architecturaldigest.com/story/bong-joon-ho-parasite-movie-set-design-interview)（2019）可见建筑可实现不同生活状态，也需真实解决楼梯、桌边视线和谁能看见谁等拍摄条件。制作方以真实观察、虚构住户习惯和可行的建筑关系设计空间。提炼两个不同功能：观众对人物的理解来自实际生活证据；事件的发生条件来自通路、遮挡和可见关系。二者不等同于统一的旧物、凌乱或高低贵贱模板。移植到修表铺，只保留工作灯、零件托盘、柜台和开关这些既表明用途又参与事件的物件；不把完整陈设清单送模。高端新产品广告可以用干净几何和留白而非生活痕迹。原空间叙事与生活痕迹、空间推演已足够。
+
+### 4. 摄影：比较“观看什么”和“如何观看”
+
+[ASC 对 Roger Deakins 的 Sicario 访谈](https://theasc.com/post/the-film-book/sicario-interview-with-roger-deakins-asc-bsc/) 第 12 节以 Melville 的场面调度解释同镜内观看对象如何随人物及摄影变化；[No Country for Old Men 访谈](https://editorial.rottentomatoes.com/article/rt-interview-roger-deakins-on-no-country-for-old-men) 说明拍法服务于冷静直接的叙事态度及事先规划的空间，而非渲染技巧。前一轮新增的场面调度选择与原摄影距离已覆盖。可选 A 同一固定双人框保住两个人的互动全过程，优点是不切断关系，缺点是钥匙及眼神可能太小；B 同侧切较近双人景，让物件与双方脸部同时有证据，代价是一次剪切和少量背景空间。以交接关系而非钥匙孤立细节为主，选 B，保留两人及物件的可读性；不强制推轨或切到纯手部特写。不能据访谈推断同一运镜的 H3 遵循率。另一个 Deakins masterclass 页面返回 403，未用作正文依据。
+
+### 5. 灯光：控制视觉重点，不让灯光替代表演
+
+[ASC 对 Darius Khondji 的访谈](https://theasc.com/post/the-film-book/visit-with-darius-khondji-sources-exposure/) 第 3 节例示大面积反射光仍能产生很深的暗部，也谈及自然感与设计痕迹的矛盾。对照原光质、反差、照明范围与表演条目：已明确这四个不同决策，不追加灯具和曝光参数。修表铺的灯光可以仅由固定暖工作灯和冷色窗口塑造视觉对比；表演转折由钥匙与停下关灯的行为承担，而不是在接钥匙时突然提高亮度或改色。若实际物理关灯是锁定事件则必须呈现变化，不借导演意图删改；品牌白底或儿童动画也不默认暗部深重。颜色关系由实际光源与物件决定，文字不保证精确色温或光比。
+
+### 6. 表演与动作：保住关键策略和最小自然反应
+
+[Weston 条目 1–4](https://judithweston.com/web/archive/top-10-ideas-directing-actors) 对过度微观表演指导的警告，以及 Animation Mentor 的 [Anticipation](https://www.animationmentor.com/blog/anticipation-the-12-basic-principles-of-animation/) 与 [Secondary Action](https://www.animationmentor.com/blog/secondary-action-the-12-basic-principles--of-animation/) 正文（2017），说明预备动作大小需与后继动作相容，次要动作应服务主要行为。给人类演员的过程型方法不能等同于生成模型内部理解；本仓库只翻译成可见的事件、接触、目标和回应。修表师的发起动作是推钥匙，徒弟先中止关灯、再看物件、看人并接过，肩部变化作为末态，眨眼和呼吸等自然微动不逐帧指定。O01 必须锁定双方共同承托、接稳再放手及落桌再撤手；它们不是可以自由省略的微动作。原真人表演、动作时间与错峰规则均已覆盖；不以自然表演为由取消用户明确动作。
+
+### 7. 视觉特效：先判断主形和相互作用，再提高细节密度
+
+[DNEG《沙丘2》制作介绍](https://www.dneg.com/news/return-to-arrakis-for-a-closer-look-at-our-work-on-dune-part-two) Sandworm Riding 段讲述先用较粗粒度视觉化进行廉价迭代，检查巨大运动、尺度和尾迹，再细化模拟；实拍足迹与沙体反应是后续扩展的起点。[Digital Trends 对 Paul Lambert 的访谈](https://www.digitaltrends.com/movies/dune-visual-effects-paul-lambert-vfx-interview/)（2022）说明动物参考不等于最终美术决定，效果与人物、环境的真实互动、参考和迭代相互制约；[TheWrap 访谈](https://www.thewrap.com/dune-visual-effects-interview-paul-lambert-sand-worm/)（2022）强调粒度、速度与尺度的联合校正。与 Luca 刻意简化写实水体对照：特效的目标风格由作品确定，科学细节多不是充分条件。R07 首先验证机甲护板、接触轮廓、位移方向及同一缺口，再增近处飞沫与远处水波；概念图可检查静态构图但不证明流体时间正确。《交班》无需特效，不加入空气粒子或灯光魔法。原多尺度效果时间层次与静态反查已覆盖；不移植模拟软件、粒子尺寸、特定镜头或成本数字。
+
+### 8. 剪辑：画内节奏与镜间节奏相互作用
+
+[Yale Film Analysis: Editing](https://filmanalysis.yale.edu/editing/) Rhythm 部分用不同夫妻关系场景说明动作、构图、声音与剪辑共同构成感知速度；本轮读正文，未播放嵌入电影片段。重读 [Editing and Montage](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/post-production/editing-montage/SKILL.md)（Blob eaaa3ffd5409d9ee2c2e37f4b57063f3d62fcf89，许可未复核、仅阅读）相关前文区分电影分析原理与生成素材的经验假设。不能用镜头数量独立判断节奏，也不能把所有迟滞归因于切点。原观察任务、知情差和切镜规则已覆盖。修表案例前镜给突然中止的日常动作与钥匙，切后用两张脸及物件读出接纳；没有必要新增反打、转场或蒙太奇。若实际生成未达到落点，才能凭成片决定后期剪短还是重生成。
+
+### 9. 声音：密度与清晰性是互相配合的，而不是层数越少越好
+
+[Walter Murch: Making Visual Music](https://cinemontage.org/visual-music-walter-murch/)（CineMontage，2004）关于 dense clarity 的问答以具体电影场景解释声音既可整理密集视觉，也可给简洁画面增加心理压力，不必用所有声层解释所有画面。Weston 的表演过程与 Yale 的跨感官节奏构成互补：优先保住关键视听触发，再判断是否需要额外音色、静默和声画对位，而不是为每一项理论新增一个声音。《交班》在安静底声中保留可识别的钟表滴答、布料和一次钥匙刮木声；无对白无配乐，声音密度服务关系，不能靠独立音效制造额外剧情。若用户要音乐广告，配乐与品牌节奏可成为主导层。原听觉视点、声源身份、声音层次及拟音已涵盖。实际听感仍待音轨，不从文字推断响度或混音成功。
+
+### 10. AI 适配和知识负荷：丰富知识与当前输入是不同问题
+
+[Agent Skills Specification](https://agentskills.io/specification)、[Anthropic Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)、[Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 说明分级披露、按任务发现相关文件及上下文信息相关性。[Liu 等 Lost in the Middle (TACL 2024)](https://aclanthology.org/2024.tacl-1.9/) 摘要及研究范围是长上下文多文档问答和键值检索，相关信息位置变化可使性能降低；它不是 H3 视频提示词长度实验，不给出通用安全 token 上限。再次实际读取 [MiniMax 官方基础模式](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt)（Blob 40cf586a634d677d6b7107b367cf0ec9621be728）第 1–4 节，三字段、时间线和可见可听结果与本仓库现有编译方式相容。
+
+这里要分离四个量：仓库所有资料体积、实际导演读取内容、模型实际正文长度和生成结果质量。第一项可以增加而第二项不一定增加；第三项更短也不一定更好。L0–L3、按需阅读、[有效信息筛选](../../video-scene-direction/references/prompt-enhancement.md#从导演稿到最终正文有效信息筛选) 的删除判据、一次终审已足够。没有独立 Agent trace、token 计数、实际耗时和模型输出，不能报告负荷改善。用真实格式程序及语义对照验证样本，不把自审等同独立盲测。
+
+### 综合取舍与实际文字证据
+
+以上为 E1/E2 专业经验、源码和有限理论推断；没有发现新的生产规则缺口。本轮实质增量是维护档案内的[正文精简与原创场景对照](../../short-video-supervisor/references/h3-regression-cases.md#研究转写与有效信息对照2026-12-01)：O01 原 A、保留独有信息的 B、故意删掉因果控制的 C，以及独立新原创《交班》。原版格式检查器在临时目录实际对四份完整 1160 文件全部退出 0；A/B/C 仅可比正文字符/空白分词，不是 token 计数。人工检查发现 C 虽更短且通过程序却丢失关键共享承托和先承托后撤手条件；B 保留动作、身份、光声、切点与结果。B 是编辑者明确设计的选择性改写，并非两个不同版本 Skill 独立生成的 A/B，不能将长度差归因为新增 Skill。原创《交班》完成完整候选和两种构图思路比较；导演选择属于假设，不是观众实测。实际 H3 运行、独立 Agent 加载负担、审美盲评仍缺失。只增加维护资料，运行时生产入口、专项文件、路由、代码和原固定案例全部保持字节不变；普通创作不读取整份研究档案。后续在有独立执行条件时固定写词模型/设置与输入，记录实际加载路径及输出，再决定是否合并、缩减或改写生产规则；无新证据不继续扩大。

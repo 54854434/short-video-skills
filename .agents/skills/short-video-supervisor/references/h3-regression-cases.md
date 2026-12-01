@@ -413,3 +413,116 @@ non_diegetic_music: N/A
 实际读取了场面导演入口、统一计划、角色视觉、巨构机体与非人类生物、空间连续性、特效、场景损伤、电影镜头高密度动作、全片视听签名、跨段声音及终审的相关部分。具体采用：形体对比与相同地标建立尺度；共享南北关系轴使切镜不重建世界；第一次接触造成唯一 D1，后续两段只继承，不为高潮反复损坏；机械接触到分离与转身再到撤离按先后组织；水声与触点匹配。自审反例：若把第二段开场写为完整堤岸、把第三段写为再次转向或把护板换到左臂，分别与 D1、20 秒出态及 M1 固定设计冲突；上述方案已明确避免。没有渲染、精确受力仿真、独立盲测、实际首尾帧或生成成功率。只在实际需要时再接模型格式、素材、动作参考和预演。
 
 两个任务形成同一规则下的实际交付差异：简单任务只有一份用户所需提示词，复杂任务有项目级共享状态、六镜的完整事件时间线及两处接点，不输出用户未要的模型稿。既有分级和专业路由足以支持此两例；不以样本字数或读取数量声称节省 token、耗时或全体系正确。当前执行者接触维护档案和答案的事实不隐瞒，不将自审包装为路由记录通过。
+
+## 研究转写与有效信息对照（2026-12-01）
+
+基线 `9053ef452f72d348c0b3a99e50e4c3843c700659`。对应[十领域研究](../../short-video-production/references/technique-findings.md#十领域深度对照与上下文负荷控制2026-12-01)，本轮不是独立 Agent A/B 或实际 H3 生成；由已知原稿和目标的当前执行者直接改写。目的：证实删减有无丢失独有控制，并用原创任务展示专业取舍，不以字符越少越优。
+
+### O01：A 原稿、B 选择性精简、C 过度压缩反例
+
+A 使用本页原 O01 的完整第四阶段代码块，原文与固定输入不变。B 保留原 1160 外层、两镜、10 秒、无参考、原身份服装场景、道具、左/右手、接点、灯光和声音，仅改写正文句式、合并重复名词及已可由动作明确继承的表述。为避免歧义，B 显式写明原设计的第一镜固定机位（原元数据已有此要求）。将以下完整代码块保存含末尾换行。
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 桌边递杯
+**时长**: 10 秒
+**景别**: 双人中景，B 中景
+**运镜**: 两个固定机位，一次硬切
+**角色**: A、B
+**场景**: 陶艺工作室木桌旁
+**道具**: 一只白色无柄陶瓷杯
+**动作描述**: A 右手递杯，B 左手接稳，A 松手；切到 B 放杯。
+**氛围光影**: 自然窗侧光，安静日常
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Naturalistic live-action, vertical static medium two-shot from the open aisle of a small ceramics studio. A, a woman with a short dark bob and slate-blue cotton apron, stands at the left end of a wooden worktable, slightly facing B, a man with short wavy hair and an ochre cotton apron at the right end. Both faces and hands above the table are visible. Unfinished bowls sit on a shelf; a large window behind the left end gives soft light and gentle reflected fill. A extends one upright white handleless glazed ceramic cup in her right hand. B looks at it and securely cups its lower side with his left hand. Both briefly support it; only once B has its weight does A release and withdraw her right hand. B holds it steady above the table in his left hand. Their lips remain closed. [Shot 2] At 00:05.000, the camera cuts to a static medium shot of B from the same aisle side, keeping his face, left hand and tabletop visible. He lowers the same upright cup gently onto the wood near his end, making one light tap at contact. Only after the base rests flat does he release his fingers and withdraw his left hand. He looks quietly at the upright cup, which remains still through the end. The same window gives the glaze a soft highlight while the apron stays matte and woven.
+overall_soundscape: Continuous quiet indoor room tone, faint clothing movement at the handover, one short ceramic-on-wood tap at placement. No speech.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+C 从 B 仅做两处替换：`Both briefly support it; only once B has its weight does A release and withdraw her right hand.` → `A releases and withdraws her right hand.`；`Only after the base rests flat does he release his fingers and withdraw his left hand.` → `He releases his fingers and withdraws his left hand.`。其余保持，故意删去共同承托、确认接稳再放手和确认桌面承托后的撤手条件。C 不一定实际出现掉杯，但允许错误结果；不接受为合格候选。
+
+| 保留项/证据 | A | B | C |
+| --- | --- | --- | --- |
+| 身份、两件围裙、同一唯一杯、木桌、窗、陶碗、竖屏 | 有 | 有 | 有 |
+| A 右手到 B 左手、双方短暂共同承托 | 明示 | 明示 | 左右手仍有，共同承托缺失 |
+| B 接稳承重后 A 放手 | 明示 | 明示 | 条件缺失 |
+| 5 秒同侧切镜、B 持同杯、手和桌面可见 | 有 | 有 | 有 |
+| 杯底平稳承托后 B 撤手 | 明示 | 明示 | 条件缺失 |
+| 单次落杯声、连续底声、静默、同窗光与釉面/围裙 | 有 | 有 | 有 |
+| 正文字符 / 空白分词数 | 1740 / 296 | 1494 / 259 | 1405 / 241 |
+| 实际格式程序退出 | 0 | 0 | 0 |
+| 人工语义反查 | 基线 | 保留独有控制 | 不接受，丢失必要条件 |
+
+B 较 A 少 246 字符（约 14.1%），只证明本次编辑结果缩短；不是 token、时延、遵循度或质量提升统计。B 有少量措辞重组，不能视为仅删除机械重复字符；关键语义由表中逐项反查。原片未生成，既不宣称 B 比 A 成片更好，也不宣称 C 实际失败。保留 A 作对照，不替换其固定回归。
+
+### 原创情绪短片：《交班》
+
+独立合成任务：12 秒，修表店打烊时，年长师傅将钥匙交给成年徒弟，徒弟接过；无对白、两镜。设计自由选择宽画幅、静谧写实真人，男师傅/女徒弟、暖工作灯和冷窗外余光、简单工作区。这是本轮自拟任务，不改变原 25 个固定案例，也不是用户锁定的人物设定。目标让接钥匙表现信任与责任转移，而不靠文字解释过去。内部比较 A 全程同一固定双人中景（保持关系，细微道具和表情可能不够清晰）和 B 同侧两镜，由日常行动被打断切到钥匙与两张脸同框（突出关系变化，付出一次剪切）；按当前自拟两镜约束选 B。
+
+阶段一：视听基准见上述；一把黄铜钥匙初置师傅右手旁，徒弟擦拭完毕准备关灯，师傅推钥匙使她停下。灯不熄灭；最后由她右手持钥匙。阶段二逐秒导演稿：
+
+| 时间/镜 | 可见或可听变化 |
+| --- | --- |
+| 0–1 / 1 | 安静修表铺双人中景，钥匙在师傅右手旁，暖灯亮、冷窗光；钟表微响 |
+| 1–2 / 1 | 徒弟放下擦布，短布声 |
+| 2–3 / 1 | 她伸手准备关灯，工作灯仍亮 |
+| 3–4 / 1 | 师傅双指沿柜台推钥匙，短刮木声 |
+| 4–5 / 1 | 徒弟停在开关前，视线落向钥匙 |
+| 5–6 / 1 | 师傅撤手等待，不说话 |
+| 6–7 / 2 | 6 秒硬切同侧较近双人景，钥匙在低前景，两人脸可见；她从钥匙看向师傅 |
+| 7–8 / 2 | 师傅对上她的目光，轻点头 |
+| 8–9 / 2 | 她右手拿起钥匙 |
+| 9–10 / 2 | 手指合拢握钥匙，肩线放松 |
+| 10–11 / 2 | 她回望师傅，保持握持 |
+| 11–12 / 2 | 双方停留，灯亮、零件不动、窗光和钟声保持 |
+
+阶段三中文执行：写实真人宽画幅。镜一从旧木柜台对面固定双人中景，左侧银发、炭灰开衫师傅，右侧束深发、藏蓝工作衫成年女徒弟。黄铜钥匙在师傅右手旁。暖工作灯照亮打开的零件托盘，店窗冷色余光柔和照两人。徒弟放下擦布，伸手向开关；师傅双指推钥匙，她停在开关前、低头看钥匙；师傅撤手静候。镜二在 6 秒同侧切较近双人景，低前景钥匙，两张脸可读。她从钥匙看向师傅，他对视轻点头；她右手拿钥匙、合指、肩线放松并回望，双方末尾静止一拍。工作灯仍亮、托盘不动、窗光不变。安静底声和钟表滴答贯穿，擦布落下的轻响和钥匙划木声对应镜一动作。无对白无配乐。逐秒为导演排期，正文自然语序不承诺固定帧精度；阶段三用于阶段四对照。
+
+阶段四实际测试版完整 1160（含末尾换行）：
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 交班
+**时长**: 12 秒
+**景别**: 双人中景、较近双人景
+**运镜**: 固定机位，同侧硬切
+**角色**: 年长修表师、成年女徒弟
+**场景**: 打烊时的修表铺
+**道具**: 黄铜钥匙、擦拭布、工作灯、零件托盘
+**动作描述**: 师傅把钥匙推给徒弟，徒弟接过。
+**氛围光影**: 工作灯暖光、窗外冷色余光，克制安静
+
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] Naturalistic live-action in a quiet watch repair shop at closing time, widescreen. A static medium two-shot across a worn wooden counter shows an elderly watchmaker with silver hair and a charcoal cardigan on the left and his adult apprentice with tied-back dark hair and a navy work shirt on the right. A small brass key lies beside his right hand. A warm work lamp illuminates the open watch parts tray; the last cool daylight through the storefront window gives soft fill to their faces. The apprentice sets her cleaning cloth on the counter and reaches toward the light switch. The watchmaker slides the key toward her with two fingers. She stops short of the switch and looks down at the key. He quietly removes his hand and waits, without speaking. [Shot 2] At 00:06.000, the camera cuts to a closer two-shot from the same side of the counter, the key in the lower foreground and both faces readable beyond it. She looks from the key to him; he meets her gaze and gives a small nod. She picks up the key with her right hand and closes her fingers around it. Her shoulders soften as she looks back at him. Both remain still for a final beat. The work lamp remains lit, the watch parts tray stays in place, and the cool storefront light is unchanged.
+overall_soundscape: A quiet room tone and a faint ticking clock throughout; a soft cloth sound as she sets it down, then one short scrape of the brass key on wood as he slides it. No speech.
+non_diegetic_music: N/A
+
+===SCENE_INSTRUCTION===
+{"slots":[]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+终审：两个候选的区别是观看关系而非装饰数量。选定方案从日常活动到关系变化，固定暖灯与钥匙的承接、不增加闪回和对白。美术场所、手势、光色、声音均服务同一看点。作为短片，钥匙可被观众理解为授权、信任或交班；不宣称所有观众必然读出同一过去。T2VA 无真实素材、无特效、无音乐，不为十领域研究强行全部加载。12 秒和动作可执行性仍待实际模型；文字并未验证人手接触或眼神。
+
+### 真实程序与可复验范围
+
+Python 3.13.5；本地已存在的 check_h3_prompt.py Blob `70def59d3f54f26ba28796e4e8443038dd0156da` 与本轮远端固定树核对。原始 O01 A 本地 Blob `957065a1bb90120ca0a673bfd714b802cf878159` 与原档一致；B `88ed20b012258b75c077b86578f411a137967ecc`；C `a8becef25ecee91b43fc9f244bd857ee55d07a10`；《交班》`19bc377920736981055f15ec58bb640e7809f5b1`。实际依次执行 `python check_h3_prompt.py <文件> --mode t2va --duration <10或12> --asset-counts '{"Picture":0,"Video":0,"Audio":0}'`，四次均退出 0、1 段 3 字段 2 镜。正文含字段名，以 Python len(strip()) 与 split() 计；《交班》1513 字符、267 个空白分词。未更改程序，不重跑无关 57 项测试。没有独立写词模型、加载路径/实际 token 及视频数据；不把同一执行者手工比较包装成独立实验或生成效果结论。
