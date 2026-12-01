@@ -79,7 +79,26 @@
 
 ## 可执行检查入口
 
-具备本地检出和 Python 环境时，在仓库根目录运行（只需标准库）：
+具备实际 Git 检出、Git 和 Python 3.9+ 时，在仓库根目录运行[仓库维护检查器](scripts/check_repository.py)（仅 Python 标准库）： 
+
+```bash
+python scripts/check_repository.py
+python scripts/check_repository.py --run-tests
+```
+
+默认扫描 Git 已跟踪和未忽略的未跟踪文件中的 Markdown，检查整个候选工作区而非仅新增行，以发现旧文档对删除/移动目标的失效引用；核对五个通用入口、关键文件、三个主要入口的统一路由链接、回归案例重复编号及 S02/F01/V01/V02/V04 哨兵。检查范围以脚本中的 REQUIRED、ROUTED 和 SENTINELS 为准，不固定测试集总数。明确授权并信任检出代码时才使用 --run-tests；静态通过后调用维护测试与原 H3 单元测试，两组分别报告，零测试或超时不算通过。静态失败时仍可按需要单独运行相关测试，不绕过发布门控。
+
+JSON 输出列出计数、问题代码、路径、行号、目标以及测试结果；退出码 0 为已请求的检查通过，1 为检测失败，2 为输入/环境错误。test_status 为 not_requested、blocked_by_static、passed 或 failed，不将未执行当通过。脚本不修改 Git 历史或调用模型。维护记录另保存真实 Git HEAD、工作区状态、检查输出及候选版本；本工具不替代差异范围审查。
+
+Markdown 支持本仓库常用的单行内联链接（含百分号编码和尖括号路径）、ATX 标题、重复标题后缀，忽略围栏、行内代码、缩进代码、HTML 注释和外部 URL。标题 slug 是近似匹配；多行、嵌套括号、引用式链接、Setext 标题、HTML 自定义锚点、非 Markdown 文件内定位等未完整解析，不宣称覆盖整个 Markdown 规范。遇到可疑误报/漏报时先人工核实实际语法，保存最小正反例并修订检查器。已有断链与本轮新增问题通过固定基线报告比较；不为通过而删除有效链接或放宽哨兵。仅连接器环境可检查候选树与内容，但不冒称执行了此 Python 程序。
+
+单独执行新增[维护测试](scripts/test_check_repository.py)或既有 H3 测试：
+
+```bash
+python -B -m unittest discover -s scripts -p 'test_*.py' -v
+```
+
+既有 H3 测试入口保持不变：
 
 ```bash
 python -m unittest discover -s .agents/skills/h3-visual-prompting/scripts -p 'test_*.py' -v
@@ -87,4 +106,4 @@ python -m unittest discover -s .agents/skills/h3-visual-prompting/scripts -p 'te
 
 单段 H3 格式与允许范围按[现有工具说明](.agents/skills/short-video-supervisor/references/review-loop.md#局部修改与版本对照)运行。固定测试按[回归任务](.agents/skills/short-video-supervisor/references/h3-regression-cases.md)选相关案例和一个非目标哨兵；它们是任务/少量固定正文，不是已执行的模型评测。程序只检查其声明的文字结构与差异。测试记录应绑定代码或提交版本，未运行不要填通过。
 
-维护检查器统一化、可执行路由回归、结构化导演状态验证和实际生成记录属于后续工程任务，不能将本页视为已经实现这些程序。
+维护检查器已实现上述静态和测试调度；真实 Agent 路由语义回归、结构化导演状态验证和实际生成记录仍属后续工程任务，不能将静态入口检查当作语义验证。
