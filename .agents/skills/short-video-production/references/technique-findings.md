@@ -187,3 +187,10 @@
 - **E2 专业实践。** Andreas Halskov 2018 年对 Walter Murch 的[访谈](https://16-9.dk/2018/09/interview-with-walter-murch/)中，Murch 说明相对静默、主观声音及 worldizing（通过真实空间的声学特征使声音融入环境，并调整近远感与注意力）的具体电影经验。迁移时区分实际声源、角色听觉和观众混音，允许不移动机位而改变注意焦点；不把心理声处理当成真实空间变化或 H3 已验证接口。
 - **采用。** 在[声音设计](../../video-scene-direction/references/music-and-sound.md#听觉视点与声音叙事)增加客观场面、随人物听觉、注意力、心理隐喻和相对静默的选择依据及一组同画面声景示例，统一计划仅补一个条件专项入口。保留接触拟音、声音桥、锁定对白和素材职责，不新增字段、音频工作流或管理工具。
 - **验证与待测。** 人工反查 E01（铃声起止与手触达）、F01（三次裸足真实接触）、D01（原话一次与闭唇听者）、R02（局部修改范围）及 V04（非目标儿童动画）。本章咖啡店例仅做文字对照。真实测试固定同画面、动作、声源、无对白无配乐和工作流，A 为客观声场、B 为视线触发的主观焦点，记录声音前景变化、源事件和画面是否意外改变；若分别在后期对同一音视频修改，单独记录为混音对照，不当作 H3 原生能力实测。另让不知意图的听者判断何时注意力转移。未执行生成或试听，不宣称成片提升。
+
+## 多人共载与受力反馈（2026-12-01）
+
+- **E1 外部 Skill。** [Summer Engine / Procedural Animation](https://github.com/SummerEngine/summer/blob/main/library/skills/procedural-animation/SKILL.md)（blob 0997345aeeef436ba5074683c7b60e042a253376，MIT）按目标位置维持手与物件的联系，并明确其简单局部 IK 不解决全身重量再分配；[2D Character Rig Animation](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/creative-direction/2d-character-rig-animation/SKILL.md)（blob bfdfefd631f8df393292dd11f1b923663d7d61a2，MIT）区分自由肢体运动与固定接触点，关注可达范围、身体中心及物件附着权威。只迁移接触几何与整体协调原则，不采用引擎代码、固定骨骼角度、IK 参数或必需绑定资产；未运行外部项目。
+- **E2 专业设计。** Animation Mentor 课程文字摘要：[Weight and Force: Lifting a Heavy Object](https://www.animationmentor.com/blog/how-to-animate-weight-and-force-lifting-heavy-object/)（2025-11-14）说明姿势、预备、重量转移及恢复的可读性；[Animating Pushing and Pulling Motions](https://www.animationmentor.com/blog/tutorial-animating-pushing-and-pulling-motions/)（2026-01-05）讨论表面阻力、物体与手保持联系、躯干和支撑姿势。读取文章文字，未观看完整课程视频。多人共载的单一物体轨迹与各方响应是本仓库独立设计应用，不把动画师工作流当成 H3 功能证明。
+- **采用。** 在[动作编排](../../video-scene-direction/references/action-direction.md#多人共载接触约束与受力反馈)新增共载、持续接触、受阻、承重转移及主动/被动响应，统一计划仅补对应条件路由。已有单人速度、惯性、归属和材质规则继续有效。普通轻物、同步舞蹈、指定机械或动画运动不强制夸张用力或失衡。
+- **验证范围及候选试法。** 人工推演同一硬木箱双人搬运的承托→共同握持→移动调整→新承托→松手，核对 O01 单杯交接、M01 单人收势、F02 先接触后松手、A04 对称同步舞台和 V04 儿童风格保护。实际 A/B 候选：两人将同一硬木箱由低台搬至相邻低台，允许一人缩步时另一人协调，固定角色、起终态、镜头、工作流和配对种子，A 为简洁动作描述，B 只增加共享接触/支撑与协调信息；记录共同握点、箱体恒存、承托、步伐反馈、落稳及原风格，不把文字推演当成生成质量。未执行实际模型或媒体测试。

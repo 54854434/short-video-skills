@@ -51,6 +51,7 @@
 | 简单单人、固定机位、写真 | [创意增强](../../video-scene-direction/references/prompt-enhancement.md#一句话创意的自动增强)，按需要补[真人表演](../../video-scene-direction/references/live-action-performance.md)；可见动作和收势 |
 | 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)；关键站位、路径、切点和状态 |
 | 起停、转身、持物、递接、物体状态变化 | [动作速度与惯性](../../video-scene-direction/references/action-direction.md#动作时间速度曲线与惯性)、[道具恒存](../../video-scene-direction/references/performance-and-blocking.md#关键道具的恒存支撑与归属)；支撑、运动阶段、归属与收势 |
+| 多人共同搬运、推拉、扶持或持续承重接触 | [多人共载与受力反馈](../../video-scene-direction/references/action-direction.md#多人共载接触约束与受力反馈)；共享物体轨迹、握点、支撑变化与接触反馈 |
 | 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
 | 舞蹈、持续肢体动作及音乐 | [舞蹈动作](../../video-scene-direction/references/dance-and-skating.md)；脚位、承重、手势及可见重音；精确同步以实际音轨为准 |
 | 鞋袜、接触、材质、重要拟音或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、触发、声音质感 |
