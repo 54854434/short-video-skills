@@ -12,6 +12,7 @@ description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax
 - 从一句话或开放想法开始时用[创意增强](../video-scene-direction/references/prompt-enhancement.md#一句话创意的自动增强)。新写或重写完整 H3 段直接进[四阶段成稿](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)，先写逐秒导演稿和独立的中文模型执行稿，再转成目标语言封装。
 - 交付 T2VA 或 Ref2VA 文件时，可用[格式检查器](scripts/check_h3_prompt.py)核对模型字段、镜头切点以及 1160 分段标记和素材槽。 已知实际输入计数和运行环境正文长度限制时启用[可选检查](references/h3-formats.md#检查器可选参数与回归测试)。去冗余与语义冲突归现有[成稿筛选](../video-scene-direction/references/prompt-enhancement.md)及[终审](../short-video-supervisor/references/review-loop.md)，不另加一轮问答。
 - 原创角色、造型重设计或类别/风格泛化时，读[通用角色视觉设计](../video-scene-direction/references/character-visual-design.md)；巨构机体和非人类生物按需读[专项造型](../video-scene-direction/references/mecha-and-creature-design.md)。保留实际身份参考及用户选择的媒介，纯文字也能直接设计。做设定图、系列人物资产包、面部或场景道具参考前，查阅[参考素材与连续性](references/reference-assets.md)。
+- 原创地点、建筑或世界观美术按需读[生产美术](../video-scene-direction/references/production-design.md)，将必要结构、材料和环境叙事写入实际镜头；复杂构图及光色转折沿导演稿的动态构图和色彩脚本，不新增字段或素材要求。
 - 有台词、需要保持静默、或样片出现额外人声时，用[对白与静默控制](references/h3-formats.md#对白与静默控制)核对原文、发声时点和声景。用[对白时长与切镜](../video-scene-direction/references/music-and-sound.md#对白时长与切镜)检查能否保住自然语速、换气与反应。
 - 镜头中有必须可读的招牌、道具屏幕或标识时，用[画内文字与可读性](references/h3-formats.md#画内文字与可读性)处理原字、载体、取景和失败后的参考或后期。
 - 场景跨镜漂移或损伤复原时，按[场景连续性与破坏](../video-scene-direction/references/action-direction.md#场景连续性与破坏)把地标、受影响部位和残留写进实际镜头。

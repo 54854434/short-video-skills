@@ -15,6 +15,7 @@ description: 将一句话创意增强为视频分镜，设计人物站位与走�
 - 用户给了详细样稿，或需要从首帧到收尾的长镜头设计、多空间动作、复杂转场时，读[电影镜头设计与提示词交付](references/cinematic-shot-plan.md)。用其画面、空间、轨迹和声音六部分组织导演稿；多镜或注意力变化明显时按[镜头观察任务](references/cinematic-shot-plan.md#镜头的观察任务与注意力交接)确定机位和切点，并按实际工作流输出。
 - 高速交锋、攻守换位和多段接镜用[高速动作与场面升级](references/action-direction.md#高速动作与场面升级)。需要冲击分级、分层特效或遮挡接剪时，读[高密度动作与特效分镜](references/cinematic-shot-plan.md#高密度动作与特效分镜)。
 - 原创人物、动物、动漫角色、机器人、怪兽、吉祥物或造型重设计、类型泛化时，读[通用角色视觉设计](references/character-visual-design.md)，先解决身份、整体形体、结构和材质，再设计动作；已锁定的参考身份不擅自重画。巨型机体、巨兽及非人类生物按需读[巨构机体与非人类生物设计](references/mecha-and-creature-design.md)，不将某一题材的造型变成通用默认。
+- 原创地点、建筑、世界观、场景与服化道关系或环境美术泛化时，读[场景概念设计与生产美术](references/production-design.md)，先定用途、空间、材料与实际摄影机会；简单背景不扩写世界观。
 - 美术风格、材质塑料感、灯光、视觉主次，或半写实 3DCG、三渲二与真人媒介混用时，读[画面美术与角色渲染](references/look-design.md)。画面有可见冲击、水浪、气流、崩落或光效时，按[特效、材质与环境响应](references/vfx-design.md)落实主形、受力、声响和残留。
 - 遇到鞋袜与地面声错配、衣料/道具/接触拟音、声音修复或精确声画同步时，读[拟音与声学设计](references/foley-and-acoustic-design.md)。当前状态改变时同步更新依赖音效，普通镜头按需取关键声音，不另加输出字段。
 - 对白原文需要排进固定时长时，读[对白时长与切镜](references/music-and-sound.md#对白时长与切镜)。卡拍、动作拟音和跨镜声场也在同一文档。连续多段或系列作品需要一致风格时，合用[全片视听签名](references/look-design.md#全片视听签名与跨段状态)与[跨段声音事件](references/music-and-sound.md#跨段声音事件与静默)，沿用同一导演稿，不新增模型字段。

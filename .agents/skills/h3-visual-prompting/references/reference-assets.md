@@ -89,6 +89,8 @@ Waist-up character reference of the exact person in the approved image, in a {fr
 Head-and-shoulders identity reference of the same character, {front or three-quarter} angle. Frame the full hairline, ears if normally visible, and chin. Preserve {eyes, nose, lips, jaw, skin texture and the exact side of distinctive marks}. Eyes relaxed and mouth naturally closed. Neutral white background, soft balanced light, clear focus across the face, natural texture.
 ```
 
+原创场景和服化道共享世界观时，先按[场景概念设计与生产美术](../../video-scene-direction/references/production-design.md)确定用途、固定空间、材料和角色活动关系，再决定是否需要实际主参考。已有场景资产仅补获准的未知角度；没有参考图时直接完成纯文字方案。用户指定素材与服装版式保持，材质底色和光照状态分开。
+
 ## 场景和道具的参考包
 
 | 素材 | 先规定什么 | 可复制的图像提示词 |
