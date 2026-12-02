@@ -10,7 +10,7 @@ description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax
 设计或修改镜头时先读或复用[统一导演执行计划](../short-video-supervisor/references/execution-plan.md)，沿用同一等级、专项和共享状态，不另分派。按[统一终审](../short-video-supervisor/references/review-loop.md#第二轮只从实际生效的正文重建画面)核对实际正文及已绑素材；原样排版只检查原文与格式，局部改动检查必要接点。
 
 - 从一句话或开放想法开始时按已选等级执行[成稿流程](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)，L1 合并简明设计与执行记录，L2/L3 保持完整四阶段，L0 不重写无关部分。
-- 交付 T2VA 或 Ref2VA 文件时，可用[格式检查器](scripts/check_h3_prompt.py)核对模型字段、镜头切点以及 1160 分段标记和素材槽。 已知实际输入计数和运行环境正文长度限制时启用[可选检查](references/h3-formats.md#检查器可选参数与回归测试)。去冗余与语义冲突归现有[成稿筛选](../video-scene-direction/references/prompt-enhancement.md)及[终审](../short-video-supervisor/references/review-loop.md)，不另加一轮问答。
+- 交付 T2VA 或 Ref2VA 文件时，可用[格式检查器](scripts/check_h3_prompt.py)核对模型字段、镜头切点以及 1160 分段标记和素材槽。Ref2VA 正文定稿后可额外启用 `--strict-reference-coverage` 检查定义、保留行与跨字段引用是否闭合；已知实际输入计数和运行环境正文长度限制时启用[其他可选检查](references/h3-formats.md#检查器可选参数与回归测试)。去冗余与语义冲突归现有[成稿筛选](../video-scene-direction/references/prompt-enhancement.md)及[终审](../short-video-supervisor/references/review-loop.md)，不另加一轮问答。
 - 做设定图、系列人物资产包、面部或场景道具参考前，查阅[参考素材与连续性](references/reference-assets.md)。具体造型设计由统一导演路由选择，保留实际身份参考及用户选择的媒介。
 - 有台词、需要保持静默、或样片出现额外人声时，用[对白与静默控制](references/h3-formats.md#对白与静默控制)核对原文、发声时点和声景。用[对白时长与切镜](../video-scene-direction/references/music-and-sound.md#对白时长与切镜)检查能否保住自然语速、换气与反应。
 - 镜头中有必须可读的招牌、道具屏幕或标识时，用[画内文字与可读性](references/h3-formats.md#画内文字与可读性)处理原字、载体、取景和失败后的参考或后期。

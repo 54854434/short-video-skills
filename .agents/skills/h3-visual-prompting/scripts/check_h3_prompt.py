@@ -39,6 +39,9 @@ RETENTION_ROW = re.compile(
     r"\s*(?:\([^\n]*?\))?\s*:\s*(?P<marker>\S*)"
 )
 
+DEFINITION_ROW = re.compile(r"^\s*<(Subject|Picture|Video|Audio) (\d+)>")
+REFERENCE_TAG = re.compile(r"<(Subject|Picture|Video|Audio) (\d+)>")
+
 
 def check_retention_markers(analysis):
     """Check explicit rows only, not reference coverage or semantic fidelity."""
@@ -53,6 +56,79 @@ def check_retention_markers(analysis):
                 f"retention_analysis: <{kind} {index}> has invalid marker {marker!r}; "
                 f"expected one of {', '.join(allowed)}."
             )
+
+
+
+def check_reference_coverage(fields):
+    """Check Ref2VA label declarations and cross-field references, not their meaning."""
+    declared = []
+    definition_lines = fields["subject_definitions"].splitlines()
+    for line in definition_lines:
+        match = DEFINITION_ROW.match(line)
+        if match:
+            declared.append((match.group(1), int(match.group(2))))
+
+    if not declared:
+        raise ValueError("subject_definitions must define tracked reference labels on separate lines.")
+
+    declared_set = set(declared)
+    duplicates = sorted(
+        (label for label in declared_set if declared.count(label) > 1),
+        key=lambda label: (label[0], label[1]),
+    )
+    if duplicates:
+        label = duplicates[0]
+        raise ValueError(f"subject_definitions defines {format_reference_label(label)} more than once.")
+
+    # Picture/Video tags may appear only as source provenance inside a Subject
+    # definition. Subject and Audio tags must themselves have definitions.
+    for line in definition_lines:
+        row = DEFINITION_ROW.match(line)
+        row_label = (row.group(1), int(row.group(2))) if row else None
+        for match in REFERENCE_TAG.finditer(line):
+            label = (match.group(1), int(match.group(2)))
+            if label == row_label:
+                continue
+            if label[0] in ("Subject", "Audio") and label not in declared_set:
+                raise ValueError(
+                    f"subject_definitions references undefined {format_reference_label(label)}."
+                )
+
+    retained = []
+    for line in fields["retention_analysis"].splitlines():
+        match = RETENTION_ROW.match(line)
+        if match:
+            retained.append((match.group("kind"), int(match.group("index"))))
+    retained_set = set(retained)
+    duplicate_rows = sorted(
+        (label for label in retained_set if retained.count(label) > 1),
+        key=lambda label: (label[0], label[1]),
+    )
+    if duplicate_rows:
+        label = duplicate_rows[0]
+        raise ValueError(f"retention_analysis repeats {format_reference_label(label)}.")
+    missing_rows = sorted(declared_set - retained_set, key=lambda label: (label[0], label[1]))
+    if missing_rows:
+        label = missing_rows[0]
+        raise ValueError(f"retention_analysis is missing a row for {format_reference_label(label)}.")
+    extra_rows = sorted(retained_set - declared_set, key=lambda label: (label[0], label[1]))
+    if extra_rows:
+        label = extra_rows[0]
+        raise ValueError(f"retention_analysis contains undefined {format_reference_label(label)}.")
+
+    for field, value in fields.items():
+        if field in ("subject_definitions", "retention_analysis"):
+            continue
+        for match in REFERENCE_TAG.finditer(value):
+            label = (match.group(1), int(match.group(2)))
+            if label not in declared_set:
+                raise ValueError(
+                    f"{field} references undefined {format_reference_label(label)}."
+                )
+
+
+def format_reference_label(label):
+    return f"<{label[0]} {label[1]}>"
 
 
 def parse_fields(prompt, mode):
@@ -132,10 +208,14 @@ def parse_1160_bodies(prompt, mode, duration):
     return bodies
 
 
-def check_body(prompt, mode, duration):
+def check_body(prompt, mode, duration, strict_reference_coverage=False):
     fields = parse_fields(prompt, mode)
+    if strict_reference_coverage and mode != "ref2va":
+        raise ValueError("--strict-reference-coverage applies only to Ref2VA.")
     if mode == "ref2va":
         check_retention_markers(fields["retention_analysis"])
+        if strict_reference_coverage:
+            check_reference_coverage(fields)
     if mode == "t2va" and re.search(r"<(?:Picture|Video|Audio) \d+>", prompt):
         raise ValueError("T2VA uses a text-only body. Choose a reference mode for asset tags.")
     return check_shots(fields[DESCRIPTION_FIELDS[mode]], mode, duration)
@@ -170,6 +250,8 @@ def main():
     parser.add_argument("--duration", type=float)
     parser.add_argument("--asset-counts", help='Actual inputs for one segment, e.g. {"Picture":1,"Video":0,"Audio":0}')
     parser.add_argument("--max-body-chars", type=int, help="Explicit runtime-specific model-body character limit")
+    parser.add_argument("--strict-reference-coverage", action="store_true",
+                        help="For Ref2VA, require defined labels, matching retention rows, and declared cross-field references")
     args = parser.parse_args()
     if args.max_body_chars is not None and args.max_body_chars <= 0:
         parser.error("--max-body-chars must be positive.")
@@ -184,7 +266,8 @@ def main():
             raise ValueError("--asset-counts applies to one segment; check segments separately.")
         shot_count = 0
         for body in bodies:
-            shot_count += check_body(body, args.mode, args.duration)
+            shot_count += check_body(body, args.mode, args.duration,
+                                      strict_reference_coverage=args.strict_reference_coverage)
             check_input_limits(body, asset_counts, args.max_body_chars)
     except (OSError, ValueError) as error:
         parser.error(str(error))

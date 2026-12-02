@@ -35,6 +35,56 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(check_body(T2VA, "t2va", 10), 1)
         self.assertEqual(check_body(REF2VA, "ref2va", 10), 1)
 
+
+    def test_strict_reference_coverage_accepts_source_only_picture(self):
+        self.assertEqual(check_body(REF2VA, "ref2va", 10, strict_reference_coverage=True), 1)
+
+    def test_strict_reference_coverage_rejects_undefined_body_label(self):
+        prompt = REF2VA.replace("<Subject 1> sits.", "<Subject 2> sits.")
+        with self.assertRaisesRegex(ValueError, "detailed_description references undefined <Subject 2>"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_requires_retention_row(self):
+        prompt = REF2VA.replace("<Subject 1>: fully_preserved - appearance.\n", "")
+        with self.assertRaisesRegex(ValueError, "missing a row for <Subject 1>"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_rejects_duplicate_definition(self):
+        prompt = REF2VA.replace("summary:\n", "<Subject 1> is another cat.\nsummary:\n")
+        with self.assertRaisesRegex(ValueError, "defines <Subject 1> more than once"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_rejects_duplicate_retention_row(self):
+        prompt = REF2VA.replace("detailed_description:\n",
+                                "<Subject 1>: fully_preserved - repeated.\ndetailed_description:\n")
+        with self.assertRaisesRegex(ValueError, "retention_analysis repeats <Subject 1>"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_rejects_undeclared_picture_in_summary(self):
+        prompt = REF2VA.replace("[reference generation] The cat sits.",
+                                "[reference generation] <Picture 1> defines the cat.")
+        with self.assertRaisesRegex(ValueError, "summary references undefined <Picture 1>"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_allows_declared_picture_anchor(self):
+        prompt = REF2VA.replace("summary:\n",
+                                "<Picture 1> is a storyboard anchor for [Shot 1].\nsummary:\n")
+        prompt = prompt.replace("retention_analysis:\n",
+                                "retention_analysis:\n<Picture 1> ([Shot 1] storyboard): fully_preserved - composition.\n")
+        prompt = prompt.replace("[Shot 1] <Subject 1> sits.",
+                                "[Shot 1] <Picture 1> anchors the composition; <Subject 1> sits.")
+        self.assertEqual(check_body(prompt, "ref2va", 10, strict_reference_coverage=True), 1)
+
+    def test_strict_reference_coverage_rejects_undefined_retention_row(self):
+        prompt = REF2VA.replace("detailed_description:\n",
+                                "<Picture 2>: fully_preserved - composition.\ndetailed_description:\n")
+        with self.assertRaisesRegex(ValueError, "contains undefined <Picture 2>"):
+            check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
+
+    def test_strict_reference_coverage_is_ref2va_only(self):
+        with self.assertRaisesRegex(ValueError, "applies only to Ref2VA"):
+            check_body(T2VA, "t2va", 10, strict_reference_coverage=True)
+
     def test_retention_visual_markers(self):
         for kind in ("Subject", "Picture", "Video"):
             for marker in ("fully_preserved", "partially_preserved", "attribute_transfer", "weak_reference"):
@@ -114,6 +164,10 @@ class CheckerTests(unittest.TestCase):
             return subprocess.run([sys.executable, str(Path(__file__).with_name("check_h3_prompt.py")),
                                    str(path), "--mode", "ref2va", "--duration", "10", *args],
                                   capture_output=True, text=True, encoding="utf-8")
+
+    def test_cli_strict_reference_coverage(self):
+        result = self.run_cli(wrap(REF2VA), "--strict-reference-coverage")
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_cli_wrapped_body_excludes_metadata(self):
         result = self.run_cli(wrap(REF2VA), "--asset-counts", COUNTS,
