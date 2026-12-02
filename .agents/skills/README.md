@@ -4,17 +4,17 @@
 
 | 想做什么 | 调用名称 | 入口 |
 | --- | --- | --- |
-| 从一句创意到模型定稿、跨岗位终审，或从样片定位问题 | `$short-video-supervisor` | [视频提示词制作调度台](short-video-supervisor/SKILL.md) |
+| 从创意到导演方案、分镜与制作决策，或从样片审片并持续学习 | `$short-video-supervisor` | [AI 视频导演](short-video-supervisor/SKILL.md) |
 | 选题、编剧、漫剧与单元剧、平台复盘 | `$short-video-production` | [原创短视频制作](short-video-production/SKILL.md) |
 | 运镜切镜、人物调度、真人表演、奇幻场面、声音 | `$video-scene-direction` | [动作与视听调度](video-scene-direction/SKILL.md) |
 | H3 1160 提示词、角色三视图和资产包、参考绑定 | `$h3-visual-prompting` | [H3 视觉提示词](h3-visual-prompting/SKILL.md) |
 | 白模工程、预演视频与 H3 视频参考接入 | `$directordesk-h3-previs` | [DirectorDesk 白模预演](directordesk-h3-previs/SKILL.md) |
 
-可直接发送 `$short-video-supervisor 把下面的创意做成完整的 MiniMax H3／ComfyUI 1160 提示词。`
+可直接发送 `$short-video-supervisor 根据下面的创意，作出导演判断并设计一段完整的视听方案；暂不编写模型提示词。`
 
-制作调度台会先看题材、要求和素材，再从摄影、剪辑、动作、表演、美术、特效、声音与 H3 格式逐项检查需要用到的技法。终审只依据模型实际收到的文字和引用。若需要看到采用情况，可加「附终审摘要」，查看哪一镜采用了什么、修了什么。见[两轮调度与终审](short-video-supervisor/references/review-loop.md#两轮调度与终审)。
+AI 导演先确定作品意图、观众体验和戏剧变化，再选择摄影、剪辑、动作、表演、美术、特效与声音方案；只有需要模型交付时才转入 H3 等工具。审片先判断作品是否成立，再诊断导演设计、模型转译、生成执行或后期问题。见[统一导演执行计划](short-video-supervisor/references/execution-plan.md)与[两轮调度与终审](short-video-supervisor/references/review-loop.md#两轮调度与终审)。
 
-要让调度台维护技法，可以发送 `$short-video-supervisor 学习一轮，找国内外原作者的实测，优先补最近反复出错的 H3 运镜。` 找到的写法、适用入口和复验结果保存在[研究记录](short-video-production/references/technique-findings.md)。以后遇到同类问题，调度台从这份记录接着研究。
+要让 AI 导演主动研究某项能力，可以发送 `$short-video-supervisor 针对最近作品中的某个问题，研究可迁移的导演方法并设计验证方案。` 研究会从实际创作问题出发，记录证据、适用条件、复验结果和未验证边界，沉淀到[研究记录](short-video-production/references/technique-findings.md)，而不是只收集提示词写法。
 
 ## 五个技能如何协作
 
@@ -26,13 +26,13 @@
 | [场面导演](video-scene-direction/SKILL.md) | 地标和站位、表演触发、镜头路径、背景变化、声场与切点 | [H3](h3-visual-prompting/SKILL.md)转成实际输入，需白模时同稿交预演 |
 | [DirectorDesk](directordesk-h3-previs/SKILL.md) | 按请求制作的机位、走位、动作时序或实播参考；标出有效段和承担的控制 | [H3 参考接入](directordesk-h3-previs/references/h3-handoff.md)，用真实素材和支持的入口绑定 |
 | [H3 视觉提示词](h3-visual-prompting/SKILL.md) | 对应模式的正文、实际调度槽、原文与可检验的镜头证据 | [调度台终审](short-video-supervisor/references/review-loop.md#两轮调度与终审)检查正片需要能看见或听见什么 |
-| [制作调度台](short-video-supervisor/SKILL.md) | 统一设计与终审，发现偏差时给对应专长、镜号、修订和复验条件 | 按用户所需交付 1160、双版本或预演，样片比对回到对应环节 |
+| [AI 导演核心](short-video-supervisor/SKILL.md) | 统一创作判断、专业设计、制作决策和作品审查；发现偏差时定位导演、模型或后期环节 | 按用户所需交付导演方案、分镜、H3/1160、双版本或预演；样片证据回到对应知识模块 |
 
 参考即梦效果时，用[同条件样片方法](short-video-supervisor/references/review-loop.md#比较一句话增强的收益)比较具体看点、节奏、运镜、表演与声画。新构思按场面补叙事和视听细节，已有样片按出现时间做局部校正。
 
 ## H3 与预演如何交接
 
-H3 提示词从 `$short-video-supervisor` 进入，按[官方正文与本机交付](h3-visual-prompting/references/h3-formats.md#从官方正文到本机交付)统一读取 MiniMax 官方指南并适配 1160。涉及切镜或跨段时，按[易穿帮状态](video-scene-direction/references/performance-and-blocking.md#逐项核对容易穿帮的状态)核对前后镜头。需要两项交付时，可在指令末尾加上「并附 DirectorDesk 分镜清单」，按 [预演交接](directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)处理。
+需要 H3 生成交付时，由 `$short-video-supervisor` 完成导演设计，再调用 H3 Skill 按[官方正文与本机交付](h3-visual-prompting/references/h3-formats.md#从官方正文到本机交付)读取 MiniMax 官方指南并适配 1160。涉及切镜或跨段时，按[易穿帮状态](video-scene-direction/references/performance-and-blocking.md#逐项核对容易穿帮的状态)核对前后镜头。需要两项交付时，可在指令末尾加上「并附 DirectorDesk 分镜清单」，按 [预演交接](directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)处理。
 
 普通文生视频及同场多镜先由导演完成[纯文字空间推演](video-scene-direction/references/spatial-continuity.md)，不需要学习 DirectorDesk 或制作白模。按[统一导演执行计划](short-video-supervisor/references/execution-plan.md)选择任务等级、维护共享状态并加载必要专题，普通提示词只输出实际模型正文及所需封装。维护或比较技能版本时可用[固定回归任务与 A/B 正文](short-video-supervisor/references/h3-regression-cases.md)，它是待实测的测试集，不是生成质量报告。
 
