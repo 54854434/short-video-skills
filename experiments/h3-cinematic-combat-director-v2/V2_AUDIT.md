@@ -75,3 +75,26 @@
 **新增的预检风险：** 编译后的 `detailed_description` 为 767–1,106 个英文词，超过 MiniMax 官方 Ref2VA 指南对生成任务通常建议的 350–500 词范围。检查器不执行词数限制，因此结构通过不等于提示词密度通过。应在真实生成前进行独立压缩审阅，或明确接受长稿风险；不得静默删除动作、换手、镜头或声音约束。
 
 **仍然阻止实机提交的事项：** 未取得实际 1160 API JSON、真实 Picture 文件/槽位、节点连接与 common-prompt 拼接证据；未确认 22 帧/12 帧在当前工作流中的实际含义和输出裁切。故本轮只产出七段 Ref2VA 正文草稿与预检报告，没有提交 1160 队列，也没有生成视频、Foley 或混音。V2 仍为实验分支，`main` 未修改。
+
+
+## Prompt ownership and technical workflow audit boundary（2026-12-02）
+
+User direction: the user writes all creative prompts. The assistant's default scope is technical validation only; do not author, expand, rewrite, translate, compress, reorder or polish prompt text. Existing V2 prompt drafts remain experiment artifacts, not user-approved production inputs. For future user-supplied text, report exact-field/line PASS, WARN or BLOCK findings and keep the original unchanged unless the user explicitly authorizes a minimal edit.
+
+Technical QA scope (no creative copywriting):
+- Ref2VA six-field order and syntax; Subject, Picture, Video and Audio definitions and first-use/continuity references; relationship markers; speaker IDs and dialogue tags.
+- Actual reference file count, type, role, slot index and mapping; compare against both official H3 model limits and any stricter limits imposed by the installed 1160 wrapper.
+- Shot marker order, timecodes, requested duration, integer-frame alignment and actual output FPS; distinguish 10-second new action from any context/tail frames and from the final decoded/exported duration.
+- Trace every text input node and concatenation edge; establish whether a global prompt is actually injected, in what order, and whether H3 Context-IR rewrites/expands the user text. If Context-IR is present, preserve the original input and expose the expanded result for user review; do not silently substitute it.
+- Trace native H3 audio output, external Foley input/output, mute/replace/mix nodes, sample rate, channel layout and final mux path to detect missing or duplicated sound.
+- Trace image loaders, filenames, batch order, node IDs, model/LoRA/conditioning, sampler or generation settings, VAE/decode, frame trim/crop and save/export path. Report only fields present in the actual workflow JSON; never infer a node ID from a template.
+
+### Official H3 constraints consulted
+
+Read MiniMax-AI/MiniMax-H3 README.md (blob e4d2f4351b1ed64f14c6249d71393ac69a47abdf) and skills/h3-prompt-writing/references/ref-en.txt (blob 7ae1b2d07d743fd2392258a96449be9e9e322d35) on 2026-12-02:
+- H3 system overview states output duration 4–15 seconds, output frame rate 24 FPS, native audio 32 kHz stereo.
+- H3-Base-Ref2VA states up to 9 images, up to 3 reference video clips (each 2–15 seconds, total ≤15 seconds), up to 3 reference audio clips (each 2–15 seconds, total ≤15 seconds), and no more than 12 files total across input modalities.
+- The official Ref2VA writing guide says generation-task detailed_description is normally 350–500 English words; it is guidance, not a hard schema limit or a guarantee of quality.
+- The official README describes H3-Context-IR as a preprocessing/orchestration stage that converts multimodal instructions into an intermediate representation and may supplement missing or underspecified semantic details. Therefore, if the user wants their exact prompt retained, the 1160 audit must establish whether this stage is used and how its expanded output is handled.
+
+These are model-level public specifications, not proof that a particular ComfyUI/1160 wrapper exposes all inputs or uses identical limits. The current actual 1160 API JSON, enabled reference slots, and runtime logs are still absent. No node graph, prompt injection, frame trim, audio routing or real asset mapping has been verified. No queue or generation was started.
