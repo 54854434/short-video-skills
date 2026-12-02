@@ -229,7 +229,7 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 
 ## H3 电影级打斗导演 V2 实验分支（2026-12-02）
 
-基线 `main`：`f030b40dac0a3b746aebdd0fe4f6f5d2e29ea58f`。独立分支：`experiment/h3-cinematic-combat-director-v2`；实验提交：`7659684d3933c7f974812b7fdb4c9fb71d616b5d`。未修改 `main`、现有 `.agents/skills/`、原始四份用户资料或生产路由。
+基线 `main`：`f030b40dac0a3b746aebdd0fe4f6f5d2e29ea58f`。独立分支：`experiment/h3-cinematic-combat-director-v2`；实验分支当前状态以 `experiment/h3-cinematic-combat-director-v2` 的实际 Git HEAD 为准；不要依赖聊天摘要中的旧提交号。未修改 `main`、现有 `.agents/skills/`、原始四份用户资料或生产路由。
 
 实验分支新增 `experiments/h3-cinematic-combat-director-v2/`：导演 Skill、全局视觉 brief、Segment 1 的六字段 Ref2VA 编译示例、审计和 README。七段十四镜的完整导演稿、修订后的 common prompt、编译示例及审计已组成独立 ZIP 交付；完整七段导演稿暂未作为 GitHub 分支文件提交，避免把尚未核实真实 Picture 槽位及 1160 接线的项目稿误认为可直接送模的仓库 Skill。
 
@@ -240,10 +240,14 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 下一步：确认本机 common-prompt 是否实际注入、22 帧上下文/240 帧新增表演/12 帧尾部的解码与保留区间，以及 Picture 1/2 的真实绑定；随后运行仓库检查器和 H3 检查器，先只生成 Segment 1，核对身份、手部、镜头路径、雾响应与音画。只有实际样片支持时才编译/测试其余六段，并决定是否合并任何通用改进；实验分支不自动合并到 main。
 
 
-## H3 打斗导演 V2 第二轮格式与音频编译校验（2026-12-02）
+## H3 打斗导演 V2 第三轮全段编译预检（2026-12-02）
 
-基线实验分支 HEAD：`0f500f05c67629d11d7ef76320baf60d4f666837`；正式 main 仍为 `f030b40dac0a3b746aebdd0fe4f6f5d2e29ea58f`，未修改。按 MiniMax 官方 Ref2VA 指南和仓库原版检查器复核 Segment 1，发现并修复关系标记句号导致的无效值、summary/镜头缺少 Subject 标签、动作同步 Foley 误放在整体声景字段三项问题。同步更新 V2 Skill 模板与声音编译规则。
+正式 main 基线仍为 `f030b40dac0a3b746aebdd0fe4f6f5d2e29ea58f`，未修改。实验分支 `experiment/h3-cinematic-combat-director-v2` 保持独立；本轮更新 V2_AUDIT 并核对实际分支引用。分支当前 SHA 以读取时 Git ref 为准。
 
-Segment 1 通过仓库原版 `check_h3_prompt.py`：6 字段、2 镜、10 秒；H3 检查器和提示词对照离线回归共 36 项通过。七段十四镜导演稿另做一次性静态校验，时间码、镜头时长、Subject 保留行和逐镜声音提示通过。合成 1160 包装体使用占位 slots 通过结构解析，但不是真实工作流验证。可选素材数量检查使用假设的 Picture=1，不代表实机槽位已确认。
+将七段导演稿分别编译为独立 Ref2VA 六字段正文草稿，导演稿原文保持不变。所有七段通过仓库原版 `check_h3_prompt.py` 的结构检查（7/7，六字段、两镜、10 秒）；H3 格式和提示词比较单测 36/36 通过。三个 Observer 日语对白段落改为官方 `<d>[Japanese] ...</d>` 及同一说话者 `(S1)` 标记，原台词文字未改。共 14 镜；段 2–7 的 22 + 240 + 12 帧仅是 24fps 项目算术假设，未在实机确认。
 
-没有实际 Picture 文件、1160 JSON/节点图、common-prompt 注入日志或本机 ComfyUI；本地 Git 克隆因 DNS 无法解析 github.com，未运行全仓 `check_repository.py`。未执行 H3、HunyuanVideo-Foley、DAW、实际音画、盲听或 A/B。完整七段导演稿仍只在独立实验下载包，不进入生产 Skill 树。下一步等待实际参考图槽位和 1160 导出，先核对真实注入与帧区间，再决定是否生成 Segment 1；main 保持稳定，不自动合并。
+七段正文的 `detailed_description` 为 767–1,106 英文词，超过 MiniMax 官方 Ref2VA 指南对生成任务通常建议的 350–500 词。检查器不执行该建议，结构通过不代表提示词密度已优化；压缩前应保留动作因果、换手、镜头、可见性与声音约束并做独立审阅。文本中的 Picture 1/2 仅表示角色设计参考；实际槽位数量、顺序和文件均未确认。
+
+已交付独立七段编译包和预检报告；这些编译正文没有作为生产 Skill 或 1160 载荷合入 main。仍未取得真实 1160 API JSON、节点图、实际 Picture 素材/槽位、common-prompt 注入顺序或帧区间运行日志。未提交 1160 队列，未执行 H3/ComfyUI、Foley、DAW、成片检查或 A/B；未运行全仓 `check_repository.py`。因此只证明文本格式和离线测试通过，不证明生成质量、真实接线或上下文帧行为。
+
+下一步需取得实际 1160 API JSON 与 Warrior/Observer 参考图，核对节点连接、全局提示词拼接、图片绑定和解码/裁切区间；再决定是否压缩长正文并只运行 Segment 1。main 保持稳定，不自动合并。
