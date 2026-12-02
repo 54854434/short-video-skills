@@ -5,7 +5,7 @@ description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax
 
 # MiniMax H3 视觉提示词
 
-按实际模型、LoRA、时长、画幅与已绑定素材执行。走[官方正文与本机交付](references/h3-formats.md#从官方正文到本机交付)，按参考类型读取 MiniMax 官方指南，再按实际节点与用户用途决定交付正文或完整 1160 封装。已确认的角色、场景、对白和镜头意图作为改写约束。只有用户选择预演且有可用环境时走 [预演交接](../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)。
+本入口面向 H3 视频生成，默认最终交付可直接使用的 H3 提示词；在本项目常规本机路径中，按实际模式和素材完成官方正文，并封装为完整 1160 分段块。用户明确指定原生节点或只要正文时按实际入口输出，不附不需要的封装；用户明确只要导演方案或自行编写提示词时不代写。按实际模型、LoRA、时长、画幅与已绑定素材执行。走[官方正文与本机交付](references/h3-formats.md#从官方正文到本机交付)，按参考类型读取 MiniMax 官方指南，再按实际节点与用户用途决定正文和封装。已确认的角色、场景、对白和镜头意图作为改写约束。只有用户选择预演且有可用环境时走 [预演交接](../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)。
 
 设计或修改镜头时先读或复用[统一导演执行计划](../short-video-supervisor/references/execution-plan.md)，沿用同一等级、专项和共享状态，不另分派。按[统一终审](../short-video-supervisor/references/review-loop.md#第二轮只从实际生效的正文重建画面)核对实际正文及已绑素材；原样排版只检查原文与格式，局部改动检查必要接点。
 
