@@ -378,3 +378,13 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 原创对照《我没事》：10秒 T2VA、两个镜头，5.000秒切点。深夜公寓厨房，Lin（成年女性，低中音区、温暖略沙哑、自然普通话）坐桌左侧，右手有白色绷带并藏在杯后；弟弟坐对面安静看她。她说原句“我没事。” A 仅写 sad/emotional/shaky；B 写“想安抚弟弟但不承认疼痛”，声音保持平稳、在短暂换气后让句尾软下来。其余画面、声景、对白和无配乐字段完全相同。实际本地文件 A 1000字符、B 1099字符；限定结构检查确认两份均为三个原生字段、连续双镜、5秒切点、对白原文不变、无素材引用；将声音方向替换为同一占位符后全文逐字符相同。该检查只证明提示词对照隔离和结构，不证明模型表演差异。
 
 没有运行 H3、TTS、ADR、真实录音、配音员盲听或混音，未检验音色跨独立生成段的一致性。不得声称 B 已有更好出片效果；后续应在相同画面、种子和设置下做 A/B，分别听表演意图可读性、自然度、口型/时长、声音身份及全混音可懂度。
+
+## 声音透视、原创音效与混音（2026-12-02）
+
+基线 `e76832400ac14721e4087066222ba6ff001aa670`。定向读取 [calesthio/generative-media-skills: sound-design-foley](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/sound-design-foley/SKILL.md)（main Blob `390889a9e9a977639409baf0c4c5a4995c7af63a`，完整366行，E1）：spotting 不等于每个画面动作都加声；声音层可按起音/主体/尾音/可选重量与细节设计；区分近/中/远/遮挡透视；长场景分开环境、拟音、冲击和设计音色，便于同步、授权与修复；响度按交付规范而非通用数值；小扬声器、耳机和对白遮蔽需实际检查。读取该仓库 [video-to-audio-foley](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/video-to-audio-foley/SKILL.md)（Blob `988502db49097275279d64b2a0d5096896e9767b`，E1）相关段落：V2A 是首轮拟音而非最终混音；先做事件 spotting，重要瞬态按画面接触帧在时间线上对齐；分离环境与拟音；模型、时长、格式、价格和商业许可须按当期官方文档复核，不将波动的供应商参数写入通用 Skill。
+
+实际阅读 [AES TD1009.0.0.1 Improving Dialogue Intelligibility in Media](https://aes.org/wp-content/uploads/2026/07/AESTD1009_0_0_1.pdf) v1.0（2025-11-25，§3.3.3、§4.2.4、§5.4，E2 技术文件而非强制交付标准）：竞争声的频谱重叠会掩蔽语音，低频也可能遮蔽辅音线索；早期反射与晚期衰减对可懂度作用不同；过度降噪、去混响、压缩/限幅可能抹去较轻的语音成分或损害自然动态。另读 [HSM University FILM-310 Lesson 11](https://www.hsmuniversity.org/ca/course/film-310-sound-for-film/lesson-11-mixing-and-re-recording) 的 premix/final mix、对白/音乐/效果平衡、DME stems、QC 与常见错误（E1 教学资料），以及 [FILM-220 Lesson 9](https://www.hsmuniversity.org/us/course/film-220-film-editing/lesson-9-sound-editing-for-picture-editors) 声桥、静默与声音交接段落（E1）。[IRPR Sound Design Guide: spotting](https://sounddesign.irpr.agency/guides/how-to-spot-a-film-for-sound/) 的工作室流程补充 hero moment、对白修复候选、音乐入出与有意静默的导演 spotting（E1）。专业来源支持的是声音设计与监听方法，不证明 H3 会遵循这些指令。
+
+现有[拟音与声学设计](../../video-scene-direction/references/foley-and-acoustic-design.md)已覆盖物理声源、接触材质、事件 spotting 和声音验收；[音乐与音效指导](../../video-scene-direction/references/music-and-sound.md)已有听觉视点、声桥、对白与跨段声音。本轮只补缺失的声学透视/空间连续/对白混音原则，以及原创设计音效的分层、重复声音身份与分轨思路；不复制 spotting 表、不新增强制字段、响度数字、DAW 步骤或供应商参数。原创《雨廊入石厅》示例用于区分摄影机景别与听觉位置、门槛前后环境与脚步透视；原创《符文解锁》示例用于区分起音、主体、尾音与复现状态。均为导演设计样本，非模型生成样片。
+
+限定文字核对：新段落只落在两份既有专项；交叉链接指向既有角色配音/拟音章节；无 H3 官方字段、1160 封装、调度、代码和固定回归案例变更。未运行 H3、V2A、DAW、实际录音/混音或手机监听，未测量 LUFS/true peak，也未执行旧全套单元测试；无生成效果、对白清晰度或空间一致性提升的实测结论。
