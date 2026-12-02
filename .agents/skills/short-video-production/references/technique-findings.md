@@ -451,3 +451,29 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 - 夸张卡通：允许更强动作线和姿态，但不把夸张程度强加给写实媒介。
 
 **验证边界。** 本轮修改两份既有生产文件（表演专项、统一执行计划）及研究/状态记录；未新增字段、模板、脚本、检查器或固定测试。手工检查章节位置、路由目标和上述反例的适用边界；未运行 H3、ComfyUI、动画软件、独立 Agent、真人拍摄或盲评，没有实际生成质量提升数据。下一步若取得用户样片，优先对照「只有情绪词/动作堆叠」与「主姿态+一个策略转折+必要次级动作」在同一工作流、参考和种子下的结果；没有样片时不把该方法升级为已验证的 H3 控制技巧。
+
+
+## 衣发、饰品与服饰附属物的重叠运动及接触（2026-12-02）
+
+**定向专业资料：**
+- **E2 — Animation Mentor，Nathaniel Seymour，`Tutorial: How to Animate Secondary Motion`（2026-03-23）。** 明确次级运动是主驱动开始或停止后仍在发生的附属运动；先建立头部/身体主动作，再分层处理头发、软组织和耳朵；不同发束可以沿弧线、以错开的时序响应；附属部分在主体收势后继续运动，再逐渐稳定。文章还明确举出耳环、眼镜、帽子和装甲板可用小幅延迟及收势增强动作重量。https://www.animationmentor.com/blog/tutorial-how-to-animate-secondary-motion/
+- **E2 — Animation Mentor，Nathaniel Seymour，`Tutorial: How to Animate Overlap and Follow-Through`（2025-10-10）。** 区分 overlap（各部分以不同时间响应领动部分）与 follow-through（主动作停止后附属部分继续运动）；建议先建立主体的时序、弧线和意图，再叠加尾巴/附属物运动；过量会显得漂浮，过少会僵硬；剪影和负空间需保持清晰。https://www.animationmentor.com/blog/tutorial-animate-overlap-and-follow-through/
+- **E2 — Autodesk Maya 2026，`Constraining Nucleus objects`。** 官方 nConstraint 说明可限制或固定 nCloth/nHair 等对象的运动，例如把衣物肩带固定在肩部、把头发约束成马尾。它支持「固定佩戴点与自由运动部分分开」的结构判断；这是 DCC 仿真工具能力，不代表 H3 有同类约束接口。https://help.autodesk.com/cloudhelp/2026/ENU/Maya-SimulationEffects/files/GUID-FAD8F763-5E3D-4872-8773-CE095E3BDFD6.htm
+- **E2 — Autodesk Maya 2024，`Set nCloth properties`。** 官方工作流将碰撞、摩擦、拉伸/弯曲阻力、质量、空气阻力、重力和风作为不同影响因素；本仓库只把它们转译成材料差异、固定点、接触、外力和响应，不写入未经验证的 H3 数值或求解参数。https://help.autodesk.com/cloudhelp/2024/ENU/Maya-CharEffEnvBuild/files/GUID-B037004E-0DD5-4231-8958-AA67A08E51E5.htm
+- **E2 — Blender 5.1 Manual（开发版页面，需注意并非稳定发行文档），`Collisions`。** 页面说明衣料与角色/环境碰撞、自碰撞和摩擦的职责；仅增大碰撞距离虽然可能减轻穿插，却可能让衣料看起来悬浮。该点作为 DCC 诊断提醒，不作为 H3 参数建议。https://docs.blender.org/UATEST/manual/en/dev/physics/cloth/settings/collisions.html
+- **既有 E1 资料复核范围。** 本仓库此前记录过 Scenario Blender Hair、Blender Clothing、Maya FX 的专业 Skill，分别涉及发束大形、衣物结构/碰撞及尺度/输入验证。本轮不重复抄录其工作流或引入 DCC 脚本，重点补充导演层的时序、佩戴点与跨镜状态。
+
+**现有规则与具体缺口。** `material-and-surface-behavior.md` 已有发根/主发束、衣料固定点、自由边、材料挺度、风雨状态与起中收轮廓；`action-direction.md` 已有主动作惯性、受力和余势；`performance-and-blocking.md` 已有关键道具归属与佩戴点；拟音专项已覆盖衣料和接触声。缺口不是再写一次「有惯性」，而是没有明确区分 overlap 与 follow-through，也没有把饰品分成固定佩戴、铰接活动、悬挂摆动及剧情允许脱落；衣料与身体/道具/自身的穿插和接触验收也未形成直接操作段落。
+
+**采用与边界。** 在既有材质动态章节补充主动作先行、不同附属部分错峰响应、余势逐渐收稳；增加固定/铰接/悬挂/脱落四种连接状态及项链链条与吊坠的不同运动；区分贴身层、外层、硬挺件与自由边，补充外力、接触、穿插和跨镜摆动阶段继承。按远/中/近景安排验收。角色设计页仅增加指向材质动态的交叉链接；统一执行计划原有「表面质感、衣发动态、天气及特效融合」路由已足够，不重复增加路由。H3 正文仍只写可见的驱动、固定点、接触、响应与收势，不增加模型字段、不写 DCC 求解参数、不声称 H3 在运行布料/毛发模拟。
+
+**反例审查（文字层面）：**
+- 短发、紧束发、发夹固定的发型：保留发根与固定点，不强加大幅摆动。
+- 牢固眼镜、耳钉、帽子、固定扣件：随佩戴部位整体移动，不当作悬挂件。
+- 耳坠、长链、流苏：只在真实连接点摆动；遮挡后仍保持佩戴侧和归属。
+- 贴身制服、硬挺皮革/护甲：不套用宽松披风的飘动幅度。
+- 无风静态镜头：不添加持续风动；风、头转和身体运动分别有来源。
+- 雨湿头发或衣物：延续既有湿润状态，不随切镜自动恢复干燥。
+- 夸张卡通、舞蹈、动作片：可按风格强化或简化，但主动作清晰且附属运动有原因。
+
+**验证边界。** 仅做来源阅读、既有规则差异分析、文本修改与反例审查；没有运行 Blender/Maya、布料/毛发仿真、H3/ComfyUI 生成、独立 Agent 或盲评。没有成片证据、穿插率、模型遵循率或质量提升数字。下一步只有在获得实际样片/可用 DCC 时，才按相同主体动作对照不同附属运动写法，并检查固定点、方向、接触、余势和收势；否则不把导演原则升级成已验证的 H3 控制技巧。
