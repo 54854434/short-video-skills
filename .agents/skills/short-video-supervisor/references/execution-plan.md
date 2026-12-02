@@ -54,7 +54,7 @@
 | 多人共同搬运、推拉、扶持或持续承重接触 | [多人共载与受力反馈](../../video-scene-direction/references/action-direction.md#多人共载接触约束与受力反馈)；共享物体轨迹、握点、支撑变化与接触反馈 |
 | 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
 | 舞蹈、持续肢体动作及音乐 | [舞蹈动作](../../video-scene-direction/references/dance-and-skating.md)；脚位、承重、手势及可见重音；精确同步以实际音轨为准 |
-| 鞋袜、接触、材质、重要拟音或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、触发、声音质感 |
+| 鞋袜、接触、材质、重要拟音、原创生物/机械声源或声音故障 | [拟音设计](../../video-scene-direction/references/foley-and-acoustic-design.md)；当前状态、发声/驱动机制、触发与声音身份 |
 | 听觉主观性、声音主导的悬念/情绪/空间揭示 | [听觉视点与声音叙事](../../video-scene-direction/references/music-and-sound.md#听觉视点与声音叙事)；听觉基准、叙事触发、声场变化及声源真实状态 |
 | 特定对白、口型及画内原字 | [H3 格式](../../h3-visual-prompting/references/h3-formats.md)与按需[声音设计](../../video-scene-direction/references/music-and-sound.md#对白时长与切镜)；原文、说话人和停点 |
 | 真实参考输入或外部视频拆解 | [素材职责](../../h3-visual-prompting/references/reference-assets.md)，需要逆向时读[视频重建](../../video-scene-direction/references/video-to-prompt.md)；实际绑定和证据范围 |
