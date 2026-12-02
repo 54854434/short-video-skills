@@ -477,3 +477,28 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 - 夸张卡通、舞蹈、动作片：可按风格强化或简化，但主动作清晰且附属运动有原因。
 
 **验证边界。** 仅做来源阅读、既有规则差异分析、文本修改与反例审查；没有运行 Blender/Maya、布料/毛发仿真、H3/ComfyUI 生成、独立 Agent 或盲评。没有成片证据、穿插率、模型遵循率或质量提升数字。下一步只有在获得实际样片/可用 DCC 时，才按相同主体动作对照不同附属运动写法，并检查固定点、方向、接触、余势和收势；否则不把导演原则升级成已验证的 H3 控制技巧。
+
+
+## 场景纵深分层、摄影路径与焦点交接（2026-12-02）
+
+**定向专业资料：**
+- **E1 — Jay Holben，American Society of Cinematographers，`Where Do You Put the Camera?`（2020-01-26）。** 文章把机位、画框和入画对象视为叙事语言；实际走位决定摄影机位置，摄影运动应受人物动作/感受和场景地理关系驱动；广景与过肩镜头可建立地理关系，跟随人物穿越空间的运动镜头也能建立地理，而不必一律使用大全景。https://theasc.com/post/shot-craft/where-do-you-put-the-camera/
+- **E1 — Gregg Toland, ASC，`Realism for Citizen Kane`（原刊 1941-02，American Cinematographer 于 2023-09-01 重刊）。** 摄影师回顾《公民凯恩》时说明，场景被设计成叙事组成部分而非纯背景；预先规划机位和构图，使本可分切的动作在同一长镜中分别发生于极近前景和远处背景；布景、摄影机高度/角度、灯光与深焦需要一起设计。该案例是特定制作方案，不把深焦或实体天花板当作所有作品的必选规则。https://theasc.com/article/realism-for-citizen-kane/
+- **E1 — Jennifer Van Sijll，`Cinematic Storytelling: The 100 Most Powerful Film Conventions`，可访问样章第 14–15 页（Rack Focus / The Graduate）。** 样章把拉焦定义为清晰面从一个纵深平面转至另一个平面，并以《毕业生》示例说明焦点变化可以揭示画面中已存在但暂时不清晰的人物，并延迟/强调角色的认知反应；作者提醒该手法对揭示强调很强，应谨慎使用。本轮仅读到样章相关页，不声称通读全书。https://www.cinematicstorytelling.com/uploads/3/5/1/5/3515140/cinematic-storytelling-sample.pdf
+- **E1 — David Bordwell、Kristin Thompson、Jeff Smith，`Film Art: An Introduction` 第五章可访问 PDF 节选。** 节选区分选择性对焦对注意力的集中与深焦允许多个平面同时可读，并说明拉焦可把注意力从前景转至背景。只使用可访问章节节选，不扩展为对全书的通读声明。https://files.commons.gc.cuny.edu/wp-content/blogs.dir/8374/files/2019/08/David-Bordwell-Kristin-Thompson-Jeff-Smith-Film-Art_-An-Introduction-Chapter-5-ok.pdf
+- **E1 — HSM University，CINE-301 Lesson 5 `Depth staging and composition in motion` 与 CINE-101 Lesson 3 `Lenses, focus and focus pulling`。** 检索可见课程内容将遮挡、相对尺寸、线性/大气透视、焦点、明暗与运动视差列为深度线索，并强调拉焦需由叙事触发、与动作/对白对时。页面正文抓取不可用，故只将检索可见内容作为辅助线索，不把它列为唯一依据。https://www.hsmuniversity.org/us/course/cine-301-shot-design-and-coverage/lesson-5-depth-staging-and-composition-in-motion ；https://www.hsmuniversity.org/us/course/cine-101-moving-image-production-i/lesson-3-lenses-focus-and-focus-pulling
+
+**与现有规则的关系及具体缺口。** `production-design.md` 已要求前景物件可承担遮挡、揭示、视差或尺度，`spatial-continuity.md` 已建立共同场景、地标、机位路径和真实平移视差，`camera-and-cutting.md` 已区分位移/转动/变焦并讨论景深、视场和焦点，`cinematic-shot-plan.md` 已有动态构图、观察任务和注意力交接，`look-design.md` 已覆盖前中后景、光色与视觉主次。缺口不是再列一遍深度线索，而是缺少两项可执行交接：场景设计时分别明确前景/中景/背景在当前镜头的任务；焦点变化时明确起始平面、事件触发、目标平面和辨认停留。另缺少将这些联合风险集中路由到已有责任文件的入口。
+
+**采用与边界。** 在 `production-design.md` 新增「前景、中景与背景的叙事分工」：前景按需承担框景/尺度/遮挡/视差，中景承载主要表演和接触，背景建立地理、入口出口、光源及必要次级行动；用起幅、转折、落幅检查遮挡和信息揭示，不强制每镜填满三层。在 `camera-and-cutting.md` 新增「景深选择与焦点交接」：按同时可读的信息选择深焦或选择性对焦；拉焦写清起始平面、触发、目标平面和停留；区分跟焦与叙事性移焦，避免用焦点变化代替解除遮挡。只在 `execution-plan.md` 增加一条联合风险路由，指向上述既有专项、空间推演与动态构图。H3 仍只描述可见结果，不新增字段、镜头表、数值控制或模型能力承诺；既有平面动画、纯背景、产品展示和固定机位不强制三层或拉焦。
+
+**反例审查（文字层面）：**
+- 纯色/抽象背景、二维平面动画：不强加真实纵深、视差或虚构布景。
+- 对称产品台、舞台正面或刻意扁平构图：允许中景主体与干净背景，不为层次加入无关前景。
+- 前景遮挡关键动作/面部/道具：移动遮挡或改机位，不让「有前景」优先于信息可读。
+- 前景和背景两处动作同时重要：优先深焦或调整场面调度，不用拉焦隐藏其中一项。
+- 对话或静态写真没有注意力转移：保持原焦点，不为炫技移焦。
+- 目标被实体完全遮住：先让人物/摄影机移动或遮挡解除；拉焦不能穿透实体。
+- 主体沿纵深移动：持续跟焦不误写成叙事性焦点交接；摄影机平移与焦点变化分别判断。
+
+**验证边界。** 本轮完成外部专业资料定向阅读、现有规则差异审计、文本补充、路由及反例检查；未执行 H3/ComfyUI、实体摄影、镜头测试、独立 Agent 或观众盲评。没有实际生成质量、空间一致性、焦点遵循率或观众注意力数据。下一步有样片时固定场景/人物/动作/机位路径和生成设置，对照「只写电影感/三层形容词」与「分层职责+可见遮挡/视差+必要焦点交接」；逐帧记录近远地标相对运动、首次揭示、清晰面变化和主动作可读性。若无样片，不把导演原则宣称为 H3 已验证控制能力。
