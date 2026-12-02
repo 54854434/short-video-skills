@@ -238,3 +238,12 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 未运行仓库 `check_repository.py`、官方 `check_h3_prompt.py` 或仓库完整单元测试；未取得实际参考素材槽位、1160 节点图或运行日志；未执行 H3/ComfyUI 生成、HunyuanVideo-Foley、DAW 混音、盲听或成片 A/B。以上是导演稿和局部结构验证，不代表生成质量提升。
 
 下一步：确认本机 common-prompt 是否实际注入、22 帧上下文/240 帧新增表演/12 帧尾部的解码与保留区间，以及 Picture 1/2 的真实绑定；随后运行仓库检查器和 H3 检查器，先只生成 Segment 1，核对身份、手部、镜头路径、雾响应与音画。只有实际样片支持时才编译/测试其余六段，并决定是否合并任何通用改进；实验分支不自动合并到 main。
+
+
+## H3 打斗导演 V2 第二轮格式与音频编译校验（2026-12-02）
+
+基线实验分支 HEAD：`0f500f05c67629d11d7ef76320baf60d4f666837`；正式 main 仍为 `f030b40dac0a3b746aebdd0fe4f6f5d2e29ea58f`，未修改。按 MiniMax 官方 Ref2VA 指南和仓库原版检查器复核 Segment 1，发现并修复关系标记句号导致的无效值、summary/镜头缺少 Subject 标签、动作同步 Foley 误放在整体声景字段三项问题。同步更新 V2 Skill 模板与声音编译规则。
+
+Segment 1 通过仓库原版 `check_h3_prompt.py`：6 字段、2 镜、10 秒；H3 检查器和提示词对照离线回归共 36 项通过。七段十四镜导演稿另做一次性静态校验，时间码、镜头时长、Subject 保留行和逐镜声音提示通过。合成 1160 包装体使用占位 slots 通过结构解析，但不是真实工作流验证。可选素材数量检查使用假设的 Picture=1，不代表实机槽位已确认。
+
+没有实际 Picture 文件、1160 JSON/节点图、common-prompt 注入日志或本机 ComfyUI；本地 Git 克隆因 DNS 无法解析 github.com，未运行全仓 `check_repository.py`。未执行 H3、HunyuanVideo-Foley、DAW、实际音画、盲听或 A/B。完整七段导演稿仍只在独立实验下载包，不进入生产 Skill 树。下一步等待实际参考图槽位和 1160 导出，先核对真实注入与帧区间，再决定是否生成 Segment 1；main 保持稳定，不自动合并。

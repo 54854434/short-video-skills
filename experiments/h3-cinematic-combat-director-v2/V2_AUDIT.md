@@ -41,3 +41,20 @@
 3. Run the compiled Segment 1 Ref2VA example through `check_h3_prompt.py` and the actual workflow.
 4. Generate only Segment 1 first; inspect character identity, camera path, hand state, fog response and dialogue silence before compiling/testing all seven segments.
 5. Promote only after rendered evidence supports the changes; keep `main` untouched until then.
+
+## Second-pass official Ref2VA and sound-field validation（2026-12-02）
+
+本轮依据 MiniMax 官方 [Ref2VA full-reference guide](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt)（Blob `7ae1b2d07d743fd2392258a96449be9e9e322d35`）复核仓库格式规则，并从本分支读取官方检查器 `check_h3_prompt.py`（Blob `70def59d3f54f26ba28796e4e8443038dd0156da`）及 `compare_h3_prompts.py`（Blob `f8e5527089f5f3ef7f5aa358570f5f809af3fe50`）。本地检查器文件的 Git Blob SHA 与仓库文件一致。
+
+首次实际运行检查器发现 Segment 1 的 `<Subject 1>: fully_preserved.` 无效：句号紧跟关系标记，检查器读到 `fully_preserved.` 而非允许值。同步发现 summary 和镜头正文缺少已定义 Subject 标签，且动作同步的爪步、武器、冲击声只写在 `overall_soundscape`。已修正示例：保留分析改为带出现镜号和 `fully_preserved - ...` 的结构行；summary 与首个可见镜头引用 `<Subject 1>`；动作同步声音移入对应 shot 的 `detailed_description`，`overall_soundscape` 只保留持续环境底声。V2 Skill 模板及声音路由同步更新。
+
+**实际验证：**
+- Segment 1 官方检查器：`H3 ref2va: 1 segment(s), 6 fields per segment, 2 shot(s).`，退出成功。
+- 可选 `--asset-counts` 条件测试使用假设数量 Picture=1、Video=0、Audio=0，通过；该数量不是实机槽位证据。
+- H3 检查器单测 16 项、提示词比较单测 20 项，共 36 项本地离线测试通过；无模型生成。
+- 另用占位 slots 的合成包装体测试 1160 wrapper parser，通过。它只证明包装标记/JSON 结构可解析，不证明真实节点、素材或 common-prompt 接线。
+- 七段导演稿的一次性静态复核通过：7 段、14 镜、每段 10 秒新增表演、镜头时长 4.5–5.5 秒、24fps 时间码在 0.51ms 显示误差内对齐整数帧；Subject 保留行、summary/镜头引用和 14 条逐镜声音提示齐全。
+
+本轮没有可用的真实 Picture 素材、启用槽位计数、1160 JSON/节点图、运行日志或本机 ComfyUI 环境。尝试 Git 克隆时运行环境无法解析 github.com，因此没有执行全仓 `scripts/check_repository.py`；这不影响 GitHub 连接器读取固定提交，但不能冒称本地全仓维护检查通过。没有 H3/ComfyUI 实际生成、HunyuanVideo-Foley、DAW、盲评或成片 A/B。
+
+完整七段导演稿继续作为独立实验下载包，不进入生产入口或 main；分支只保存导演 Skill、全局 brief、Segment 1 编译示例、审计和状态。下一步必须取得用户实际 Warrior/Observer 图片槽位及 1160 工作流导出，核对 common-prompt 注入、解码/保留帧区间与真实输入数量后，才可授权运行 Segment 1。不得把占位包装测试或静态稿件当作真实生成证据。

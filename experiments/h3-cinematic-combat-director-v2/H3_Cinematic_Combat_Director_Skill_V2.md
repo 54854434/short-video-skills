@@ -56,7 +56,7 @@ V2 是提示词与制作流程规范，不保证任何单一模型必然遵循�
 | 单手剑、双手重刃、剑柄攻击和空手施法的手部状态不清 | 每个动作阶段写明左手、右手、握柄位置、空手用途、武器数量；发生换手必须写出完整交接过程 |
 | `<Picture 1>` 既像角色参考图又像首帧 | 改用语义名称：`Warrior_Design_Ref`、`Observer_Design_Ref`、`Opening_Keyframe`、`Previous_Segment_Context`。角色设计图只锁外貌/装备，不自动成为中段姿势或首帧 |
 | 可见性、参考用途和连续性被写成额外顶层字段 | Ref2VA 正文保持官方六字段；可见性写进 `detailed_description`，参考来源写进 `subject_definitions` 与 `retention_analysis`，前后状态写进 `detailed_description`，不得新增 `visibility_gate`、`reference_usage`、`continuity_state` 等模型字段 |
-| 对白和 Foley 可能混入同一声音描述 | 对白只写在对应 `[Shot]` 正文；`overall_soundscape` 只写物理环境声，不写人声；`non_diegetic_music: N/A` 保持不变 |
+| 对白和 Foley 可能混入同一声音描述 | 对白和与动作同步的 Foley 只写在对应 `[Shot]` 正文；`overall_soundscape` 只保留跨镜持续的环境底声；`non_diegetic_music: N/A` 保持不变 |
 
 ---
 
@@ -319,10 +319,10 @@ Camera handoff:
 - 对白期间禁止近景爆炸、火花嘶声或高密度武器音效覆盖。
 - Warrior 默认全片静默；Observer 只在指定镜头说日语。
 
-**Foley/环境轨：**
-- `overall_soundscape` 只写物理声音：脚步、金属摩擦、武器接触、碎石、雨、风、雷、电、爆压和环境回响。
-- 禁止写入 speech、voice、shout、yell、grunt、groan 等人声描述。
-- 角色对白不应在 `overall_soundscape` 中重复。
+**环境底声与同步 Foley：**
+- `overall_soundscape` 只总结跨镜持续的环境底声，如风、雨、远雷、空间底噪与持续回响。
+- 脚步、金属摩擦、武器接触、碎石、爆压等与具体动作同步的声音，写在对应 `[Shot]` 的 `detailed_description`。
+- 禁止在 `overall_soundscape` 写入 speech、voice、shout、yell、grunt、groan 等人声；角色对白只在实际发声镜头出现。
 
 **音乐：**
 - `non_diegetic_music: N/A`。
@@ -378,6 +378,14 @@ human voice, speech, talking, dialogue, shouting, yelling, screaming, grunting, 
 
 ---
 
+### Ref2VA 编译细则（按官方指南）
+
+- `subject_definitions` 中的 `<Subject N>` 是可复用的被引用内容；身份图只作为来源时，在 Subject 定义中引用 `<Picture N>`，不要额外创建独立 Picture 条目。
+- `summary` 必须使用已定义的 Subject 标签概括主要引用主体；`detailed_description` 在主体首次清晰出现的镜头引用同一标签，后续镜头继续沿用，不另起新身份。
+- `retention_analysis` 仅写已定义标签的结构化保留行，标记值后用 ` - ` 接说明；不要写成 `fully_preserved.`，也不要把导演意图段落混入此字段。
+- `overall_soundscape` 只总结跨镜持续的环境底声。具体同步的脚步、武器、碰撞、材质、冲击与物件声写在对应镜头的 `detailed_description`；对白也只在实际发声镜头出现。
+- 格式检查器只验证声明的结构，不会推断真实素材绑定、角色语义或声音同步。实际 Picture/Video/Audio 数量必须来自当前段真实启用的输入。
+
 ## 11. 每段可复用提示词模板 V2
 
 下面是 Ref2VA 的六字段模型正文骨架。`visibility_gate`、`reference_usage`、`continuity_state` 只作为导演设计概念，不得作为额外顶层字段输出；分别并入 `detailed_description`、`subject_definitions` / `retention_analysis`。本项目 `& 10 &`、带起止时间的 `[Shot N: ...]` 是导演/1160 工作流记录，不是 MiniMax 官方正文的镜号语法。最终送模前须按[H3 官方六字段与切点](../../.agents/skills/h3-visual-prompting/references/h3-formats.md#ref2va-六字段分别负责什么)编译成 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape`、`non_diegetic_music` 六字段，并使用真实素材槽位；不要把本导演稿直接冒充已通过格式检查的模型正文。
@@ -393,8 +401,8 @@ summary:
 [reference generation] [One short paragraph stating the dramatic purpose and final visual result.]
 
 retention_analysis:
-<Subject 1>: fully_preserved. [What the identity reference preserves; what action/pose may change.]
-<Subject 2>: fully_preserved. [Include only if Subject 2 is defined and actually bound.]
+<Subject 1> (appears in [Shot 1], [Shot 2]): fully_preserved - [Stable identity/weapon traits preserved; segment-specific action and pose may change.]
+<Subject 2> (appears in [Shot 2]): fully_preserved - [Include only if Subject 2 is defined and actually referenced.]
 
 
 detailed_description:
@@ -405,7 +413,7 @@ Continuity: Previous ended with [exact state]. Pick up from [exact action]. Pres
 [Shot 2] At 00:XX.XXX, [actual hard cut; one camera platform/lens per shot.]
 
 overall_soundscape:
-[Physical sounds only; dialogue is described once at the speaking shot in detailed_description.]
+[Continuous ambience across the segment only; shot-synchronous Foley and dialogue stay in the corresponding detailed_description shot.]
 
 non_diegetic_music:
 N/A
