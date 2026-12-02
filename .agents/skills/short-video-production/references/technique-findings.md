@@ -398,3 +398,12 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 对照现有 `directing.md`、`camera-and-editing.md` 与 `postproduction-and-review.md`：镜头功能、正反打、动作匹配、J/L 切、声桥、观众知情顺序和审片时间码已覆盖；后期入口的缺口是缺少一个把整条剪辑承诺转成镜头去留、蒙太奇关系及分轨复核的简短决策入口。故只在既有[后期交付与平台复盘](../../short-video-production/references/postproduction-and-review.md#先定剪辑承诺再决定镜头去留)补一节，不复制外部模板/评分表，不加字段、工具、固定镜数、统一镜长或强制四轮流程。将剪辑优先级落到观众理解与情绪，漂亮镜头需证明功能；节奏按信息、表演、声画与阅读共同判断。
 
 本轮为文档设计更新和入口交叉核对；没有源片、时间线或用户授权素材，未执行实际粗剪、盲评、独立 Agent、H3 生成或平台留存验证。未宣称剪辑质量提升。下一步在真实成片上选一个叙事明确的 15–30 秒片段，先记录剪辑承诺与每镜功能，再用静音、纯音及完整声画复核，保留一处反例检查是否误删必要呼吸/反应；以观众是否看懂、情绪是否落地及时间码证据决定是否继续调整。
+
+
+## 拟音表演与角色身体（2026-12-02）
+
+基线 `277f3dbdc6b2d580cfcfa46b0fb615626648afdc`。定向读取 [Edinburgh Napier University Sound Design: Jason Swanscott on Foley](https://blogs.napier.ac.uk/sounddesign/2026/06/22/foley-sound-performance/)（E1，2026-06-22）及 [HSM University FILM-310 Lesson 8: Sound Effects Editing and Sound Design](https://www.hsmuniversity.org/us/course/film-310-sound-for-film/lesson-8-sound-effects-editing-and-sound-design)（E1 教学资料）。前者强调 Foley 是表演：动作、角色、材料和空间的物理行为由声音诠释，而非逐动作贴音效；身体移动、脚步、物件点音效可分开观察，衣料声须随实际动作和服装材质变化。后者补充效果层的起音/主体/低频重量/尾音与角色性细节分工，以及音乐、对白与效果之间的频率/注意力空间竞争。已有本仓库专项已覆盖声音分层、材质、接触因果和混音，因此本轮不重复添加这些技术条目。
+
+现有拟音专项缺口较窄：已能从声源、材质和接触事件推导声音，但没有把 Foley 明确写成角色动作表演的导演原则。故只在既有[拟音与声学设计](../../video-scene-direction/references/foley-and-acoustic-design.md#拟音是动作表演不是动作标签)新增一节：由动作意图与身体状态推导步态、衣料、身体/环境接触和道具操作；将身体移动、脚步、动作点音效分开观察但不强制分轨；以原创杯子轻放桌面示例说明表演差异；保留静默和选择性拟音，避免每个动作自动配音。未新增路由、模板、字段、检查器或模型控制承诺。
+
+这是基于专业 Foley 实践的导演方法整合，不是本仓库生成效果证据。本轮没有用户视频、实际音轨或可授权素材，未进行录音、H3/V2A 生成、DAW 混音、盲听或 A/B；不声称角色表现或音效质量已提升。下一步若用户提供一段动作素材，选 5–10 秒同画面做「通用动作标签」与「角色意图驱动拟音」配对，单独试听身体移动、脚步和物件点声，再做完整混音对比，确认是否更真实且不更嘈杂。
