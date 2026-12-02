@@ -426,3 +426,28 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 - **采用。** 在既有动作指导中增加[单次冲击、反作用与受力链](../../video-scene-direction/references/action-direction.md#单次冲击反作用与受力链)：先识别动力来源/方向、目标自由或锚定状态、受力链与支撑链、可见结果；区分自由目标、主动格挡/稳固支撑、固定结构、柔性目标及带支点长武器；说明接触阻力与释放后的速度变化，区分主动预备和意外反应，并要求镜头能证明接触点及支撑。新增的是导演推演与审片依据，不是新字段、提示词模板、物理模拟器或模型控制保证。
 - **静态反例审查。** 手工核对五类情形：稳固持盾者受重击（力量传到手臂/躯干/脚下，不默认整个人飞退）；未预料的肩撞（目标反应从接触后开始，可转体或补步）；固定墙面受击（墙体不当作自由目标，反馈落在局部结构与施力者）；刀刃受阻后脱离（接触期间阻力改变运动，退出后才恢复动势）；软垫/弹性表面受压（压缩后按材料恢复或阻尼）。并反查原共载木箱、轻物递接、对称舞蹈、儿童动画与奇幻夸张不被新规则强制改成写实或失衡。以上是人工逻辑审查，不是独立 Agent 盲测或生成验证。
 - **验证边界。** 仅修改动作指导正文和本研究记录；未改 H3 格式、提示词、声音、剪辑、路由、脚本或固定回归。未取得用户动作片段，未运行 H3、动画软件、碰撞/动力学仿真或实际摄影/动作捕捉；没有成片质量、模型遵循率或动作成功率数据。下一步若有实际打斗/推撞样片，按首次接触、最大受阻、力量传递、支撑响应和恢复五个阶段记录时间码，优先定位最早失配，而不是重写整场。
+
+
+## 角色表演的主姿态、节奏层次与可读性（2026-12-02）
+
+**本轮问题定位。** 原有 `performance-and-blocking.md` 已有表演触发、可见反应、身体受力、听者反应和连续状态；`live-action-performance.md` 已覆盖写实近景、潜台词、微表情、配音意图。真正缺口较窄：跨媒介角色（尤其动画/CG、吉祥物、受限面部或非人角色）缺少「主姿态变化—身体连接—次级动作—微停顿」的节奏层级，以及按目标机位检查姿态剪影/负空间的通用方法。不能再重复写一套情绪词或微表情词库。
+
+**外部专业资料（E1/E2，实际读取页面正文/可见摘要）：**
+- Animation Mentor，Natasha Krinsky，`Tutorial: Animating Emotion Through Body Language`（2026-06-30）：身体语言不只靠脸，肩、脊柱、手、脚和整体剪影都能传达表演；不同情绪的步态需要同时改变姿态、时序、节奏和承重，而不是只换表情。页面还说明简单面部 rig 更需要身体姿态承担叙事。https://www.animationmentor.com/blog/tutorial-animating-emotion-through-body-language/
+- Animation Mentor，Anthony Wong，`Building Appealing Character Poses for Animation`（2026-04-07）：姿态评估关注意义、剪影、动作线和反向平衡；检查肢体负空间、视觉焦点、承重及目标摄影机角度；姿态须在三维上仍成立，不能为单一视角过度作弊。https://www.animationmentor.com/blog/tutorial-building-appealing-character-poses-for-animation/
+- Animation Mentor，Dana Boadway-Masson，`10 Advanced Acting Performance Tips for Animators`（2021-03-09）：减少无意义姿态切换；主要情绪/思想状态决定主姿态，次级动作在主姿态内服务表演；动作与静止对比，避免每个对白重音都换 pose。https://www.animationmentor.com/blog/10-advanced-acting-performance-tips-for-animators/
+- Animation Mentor，Dana Boadway-Masson，`Choosing the Best Poses for Your Acting Shot`（2017-10-11）：次级手势、肩/头动作与身体重量转移相连；微停顿可表现思考、反应和注意转移；身体参与及动作节奏层次让表演更可信。https://www.animationmentor.com/blog/choosing-the-best-poses-for-your-acting-shot/
+- Ed Hooks，`Acting for Animators` 第五版 Routledge 页面/可见预览：可核对其表演结构 `Action → Conflict/Obstacle → Objective` 及「行动而非只描述情绪」的主张；本轮只核对了出版页面与可见预览/目录，没有声称通读全书。https://www.routledge.com/Acting-for-Animators/Hooks/p/book/9781032266473
+- 外部 Skill：实际读取 `calesthio/generative-media-skills/skills/production/creative-direction/performance-direction/SKILL.md`（Blob `a865954eed5210609dbe263e16c26087aa888fdb`）。可迁移部分是 playable action、objective/obstacle/beat turn、按景别匹配手势尺度、区分真人/头像/电影角色/绑定动画的控制差异，以及 sound-on/sound-off/continuity QA。其 0–5 情绪强度、固定语速/手势数量等数值属于该 Skill 的工作启发式，未作为本仓库通用规则；特定 avatar/voice 平台控制也不迁移到 H3。
+
+**与本仓库的关系及决策。** 现有真人专项已覆盖微表情和配音，舞蹈专项已有拍组与身体节奏，角色视觉设计已有运动中身份锚点；不重复增加这些内容。仅在通用 `performance-and-blocking.md` 新增「表演主姿态、次级动作与静止节拍」：内部先找角色当前行动/阻力/策略变化，再选关键主姿态；以身体连接和重心承接次级动作；仅在思考/注意转移处使用可选微停顿；按远/中/近景、非人身体和目标机位检查剪影、动作线、负空间与信息可读性。H3 编译时只保留镜头能看见的动作和必要反应，不把内部表演分析术语变成新模型字段。通过 `execution-plan.md` 增加跨媒介表演风险路由，使 H3 提示词流程在需要时加载此专项，而不是默认读取整份研究档案。
+
+**反例审查（人工逻辑审查，不是模型生成测试）：**
+- 写实对话近景：主姿态可保持，变化落在视线/呼吸/唇颌，不强制扩大肢体动作。
+- 动画/CG 中景：身体剪影、重心和一个清楚手势先表达意图，微表情只作补充。
+- 非人/受限面部角色：用其真实可动器官、身体朝向和运动节奏表达，不套人类眉眼。
+- 舞蹈/高速打斗：动作连续性和节拍优先，不机械插入微停顿。
+- 固定机位产品展示/静态写真：不为「角色表演」强加心理冲突或额外手势。
+- 夸张卡通：允许更强动作线和姿态，但不把夸张程度强加给写实媒介。
+
+**验证边界。** 本轮修改两份既有生产文件（表演专项、统一执行计划）及研究/状态记录；未新增字段、模板、脚本、检查器或固定测试。手工检查章节位置、路由目标和上述反例的适用边界；未运行 H3、ComfyUI、动画软件、独立 Agent、真人拍摄或盲评，没有实际生成质量提升数据。下一步若取得用户样片，优先对照「只有情绪词/动作堆叠」与「主姿态+一个策略转折+必要次级动作」在同一工作流、参考和种子下的结果；没有样片时不把该方法升级为已验证的 H3 控制技巧。
