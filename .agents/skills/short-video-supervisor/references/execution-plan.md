@@ -62,6 +62,7 @@
 | 环境冲击、破坏、水浪、气流、魔法效果 | [特效与环境响应](../../video-scene-direction/references/vfx-design.md)；触发、主形、受力、声响及残留 |
 | 场景损伤、破坏残留或布景跨镜漂移 | [场景连续性与破坏](../../video-scene-direction/references/action-direction.md#场景连续性与破坏)；同一地标、受影响范围及持续状态 |
 | 复杂长镜、详细分镜或连续揭示 | [电影镜头设计](../../video-scene-direction/references/cinematic-shot-plan.md)、[镜头观察任务](../../video-scene-direction/references/cinematic-shot-plan.md#镜头的观察任务与注意力交接)；起幅、阶段、落幅及信息交接 |
+| 角色表演、动作性格、姿态与节奏（动画/CG/真人） | [人物走位与表演](../../video-scene-direction/references/performance-and-blocking.md#表演主姿态次级动作与静止节拍)；主姿态、策略变化、次级动作、微停顿及机位可读性；写实近景再读[真人表演](../../video-scene-direction/references/live-action-performance.md) |
 | 真人表演、自拍写真、情绪与潜台词 | [真人表演](../../video-scene-direction/references/live-action-performance.md)；可见触发、反应及余波 |
 | 系列或连续多段视听一致性 | [全片视听签名](../../video-scene-direction/references/look-design.md#全片视听签名与跨段状态)、[跨段声音](../../video-scene-direction/references/music-and-sound.md#跨段声音事件与静默)；固定基准与动态状态 |
 | 其他模型样片或结构化提示词迁移 | [样片拆解与风格迁移](../../video-scene-direction/references/visual-style-transfer.md)；证据与目标入口可用表达 |
