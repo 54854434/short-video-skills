@@ -19,6 +19,15 @@ V2 不推翻原有七段故事、人物造型、场景气质和招式库。它�
 
 V2 是提示词与制作流程规范，不保证任何单一模型必然遵循全部指令。实际输出仍需通过生成结果检查、剪辑和必要的局部重生成验证。
 
+### 提示词作者权与技术验收边界
+
+本项目所有创意提示词正文由用户本人撰写并决定，包括全局风格、角色/主体定义、summary、镜头动作、摄影、对白、Foley、声景和负向约束。助手不得主动代写、续写、扩写、改写、翻译、压缩、重排或润色这些内容，也不得把本文件中的示例或实验分镜自动当成用户的正式提示词。
+
+用户提供提示词后，默认只做技术验收：Ref2VA 六字段及顺序、官方标签/关系标记语法、引用标签闭合、素材数量和引用角色、说话者 ID、镜号与切点、时间码和实际帧率、段长、字段长度建议、声音字段归属，以及 1160 工作流中实际文本输入与拼接路径。报告应指出原文位置、实际值、规范依据和 PASS / WARN / BLOCK；不直接改原文。如发现建议修正，先单独列出原因，只有用户明确授权后才实施最小差异，并保留原文对照。
+
+本节的结构骨架只说明技术字段位置，不构成替用户填充创意内容的授权。现有 V2 示例提示词和编译稿是实验档案，不是用户已批准的最终提示词，也不得自动送入生产工作流。
+
+
 ---
 
 ## 1. 四份原始资料的职责分工
@@ -386,9 +395,9 @@ human voice, speech, talking, dialogue, shouting, yelling, screaming, grunting, 
 - `overall_soundscape` 只总结跨镜持续的环境底声。具体同步的脚步、武器、碰撞、材质、冲击与物件声写在对应镜头的 `detailed_description`；对白也只在实际发声镜头出现。
 - 格式检查器只验证声明的结构，不会推断真实素材绑定、角色语义或声音同步。实际 Picture/Video/Audio 数量必须来自当前段真实启用的输入。
 
-## 11. 每段可复用提示词模板 V2
+## 11. Ref2VA 结构验收骨架（创意正文由用户撰写）
 
-下面是 Ref2VA 的六字段模型正文骨架。`visibility_gate`、`reference_usage`、`continuity_state` 只作为导演设计概念，不得作为额外顶层字段输出；分别并入 `detailed_description`、`subject_definitions` / `retention_analysis`。本项目 `& 10 &`、带起止时间的 `[Shot N: ...]` 是导演/1160 工作流记录，不是 MiniMax 官方正文的镜号语法。最终送模前须按[H3 官方六字段与切点](../../.agents/skills/h3-visual-prompting/references/h3-formats.md#ref2va-六字段分别负责什么)编译成 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape`、`non_diegetic_music` 六字段，并使用真实素材槽位；不要把本导演稿直接冒充已通过格式检查的模型正文。
+下面仅提供 Ref2VA 六字段的技术结构骨架。所有方括号占位内容均由用户自行撰写；助手只检查字段结构、标签和引用关系，不代填、改写或压缩创意正文。`visibility_gate`、`reference_usage`、`continuity_state` 只作为导演设计概念，不得作为额外顶层字段输出；分别并入 `detailed_description`、`subject_definitions` / `retention_analysis`。本项目 `& 10 &`、带起止时间的 `[Shot N: ...]` 是导演/1160 工作流记录，不是 MiniMax 官方正文的镜号语法。最终送模前须按[H3 官方六字段与切点](../../.agents/skills/h3-visual-prompting/references/h3-formats.md#ref2va-六字段分别负责什么)编译成 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape`、`non_diegetic_music` 六字段，并使用真实素材槽位；不要把本导演稿直接冒充已通过格式检查的模型正文。
 
 ```text
 subject_definitions:
