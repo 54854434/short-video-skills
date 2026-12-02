@@ -166,6 +166,13 @@
 - **已采用制作方法，本机出片待复验。** ComfyTV 的作者把段间连续性审查和单变量修复纳入导演流程。Comfy-H3-Director 给出轴线、持物状态与动作阶段共同对齐的写法，其指定的固定秒数、动作百分比与多镜生成效果依案例判断。comfy-h3-mcp 的作者报告了独立切分与连续底声的本机实践，适用其测试环境。吸收可复用的流程，按本机工作流容量和样片验证决定每次生成镜数。 [ComfyTV 制作审查](https://github.com/jtydhr88/ComfyTV/blob/main/skills/h3-cinematic-director/SKILL.md#8-audit-before-delivery) · [Comfy-H3-Director 连续性](https://github.com/MIKA6941/Comfy-H3-Director/blob/main/.agents/skills/ai-video-continuity-director/SKILL.md) · [comfy-h3-mcp 剪接实践](https://github.com/jonpojonpo/comfy-h3-mcp/blob/main/skills/minimax-h3-prompting/SKILL.md#6-assembling-clips-into-a-cut)
 - **本机试法。** 对相邻段保留同一故事事件和资产，分别核对硬切与实际首帧续接这两种交付路径。模式与输入不同的结果各按自身目的验收。对硬切按关键帧检查方向、持物手、接触和现场变化。对同机位续接看实际接点两侧的构图、光比、地标、运动方向和是否有重复帧。两组都试听底声和一次性声响是否接得上。方法归[段间剪接](../../video-scene-direction/references/camera-and-cutting.md#让独立生成的片段能接起来)。
 
+## 跨段接点的状态来源（2026-12-02）
+
+- **E1 空间与锚点。** OmniAiLab v2.4.0（MIT）的 GEO 空间图将场地、眼线及起幅位置写为不同制作要素。本仓库的空间推演已分开世界实位、人物左右与画面投影，并允许用机位运动或中性镜头重建方向。保留现有布局与地标方法，固定宽景开场、绝对禁止跨轴及 16 段提示词格式不适用于所有作品。 [OmniAiLab 导演资料](https://github.com/tomatoparkdao/omniailab-ai-director)
+- **E1 连续性状态。** tuoxie0102 的 Storyboard Continuity（MIT）从镜头状态台账向下游传递位置、物件及时间。共享导演状态已覆盖这些职责。保留一份状态及按实际机位投影，避免新增一份台账或将草稿态当作素材实测。 [Storyboard Continuity](https://github.com/tuoxie0102/ai-director-skill/blob/main/references/storyboard-continuity.md#state-ledger)
+- **E2 剪辑时间。** OpenTimelineIO 区分可用素材与实际选择范围。Epic Sequencer 的相邻镜头预览也区分素材全长与剪辑后实际播放的范围。从两者推导：生成段改出点后，用保留画面重核后段动作和参考，尤其当出点跨过一次性接触时。只采用剪辑判断，不引入时间线库、固定剪辑余量、比例或模型参数。 [OpenTimelineIO Time Ranges](https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html) · [Epic Sequencer Sequence Context](https://dev.epicgames.com/documentation/en-us/unreal-engine/sequences-shots-and-takes-in-unreal-engine#sequence-context)
+- **本轮采用与待验。** 更新[段间剪接](../../video-scene-direction/references/camera-and-cutting.md#从成片保留的动作阶段起镜)。制作设计只补选片后接点的动作阶段及实际机位职责。原生首帧、普通提示词和 Ref2VA 参考仍按已有模式适配。[文字对照](../../short-video-supervisor/references/h3-regression-cases.md#重剪后跨段接点文字对照)用于检查落杯前后的状态和换机位时的首帧用途，待拿到两段真实样片再判断动作与声音能否剪接。未移植来源文本或程序。
+
 ## 镜头可生成性与重剪后的接点复查
 
 - **已采用审查方法，2026-11-28。** Director Agent 分别评估镜头叙事价值和单次生成负荷。Diffusers MiniMax H3 项目报告了 15 次提示词生成对照，时间分配是此样本中可检测的主要错误，其中一部分来自原台词本来就超出给定镜头时长。实验评估的是提示词助手，视频质量需另验。把并发动作和台词可用窗口写进[生成前审查](../../short-video-supervisor/references/event-validation.md#生成前检查提示词)。 [Director Agent 可生成性](https://github.com/SHIFT-R/director-agent/blob/main/references/generation-feasibility.md) · [Diffusers MiniMax H3 技术报告](https://github.com/animede/Diffusers_minimax-h3/blob/main/docs/internal/TECHNICAL_REPORT.en.md#10-llm-prompt-enhancement-and-its-quality-assurance)

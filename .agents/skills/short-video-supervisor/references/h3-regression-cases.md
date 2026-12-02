@@ -304,6 +304,48 @@ N/A
 
 **本轮另发现的格式边界：** 初稿误将 Audio 的关系标记写作 partially_preserved，原版格式程序仍退出 0；对照官方指南后改为 reference，同时将未发生任何已定义属性损失的 B 标为 fully_preserved，并重新运行上述全部十次检查。原工具未声称检查关系枚举，文档已写明正确枚举；本轮不仓促扩展检查器，下一轮以该可复现反例为起点评估 Ref2VA 关系标记的精确校验，兼顾合法音频 reference、视觉 fully_preserved 和旧案例。未见需要改变现有导演决策或额外管理规范的证据。实际资产职责、独立 Agent 与 H3 生成仍未测试。
 
+## 重剪后跨段接点文字对照
+
+《留一张椅子》沿用现有的走位与同场切镜检查思路。桌边的访客犹豫是否坐下。陶艺师从红门沿桌南侧通道走来，把一只白杯放在靠空椅的桌角。访客等杯子摆稳才意识到自己可以留下，视线从杯子抬到陶艺师脸上。两人无对白。两次独立生成均为 6 秒候选，剪辑后时长由实际出入点决定。第一个机位含空椅及走位，第二个机位从同侧拍桌角、杯与访客反应。
+
+```text
+[SHOT_START]
+### Video_001
+**标题**: 留一张椅子·来客
+**时长**: 6 秒
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] From the south aisle of a small ceramics studio, a medium-wide shot frames the red door at the west end, the long oak table and the empty chair by its east corner. Soft daylight enters through the north window. An adult potter in a blue apron walks east from the red door along the south side of the table, holding one white ceramic cup in his right hand. A visitor in a gray cardigan stays standing just beyond the empty chair and watches the cup. The potter stops beside the chair, plants both feet and lowers the cup over the east corner. The cup lands flat with one soft tap. Only then does he release it and withdraw his right hand. The visitor is still looking at the cup at the end.
+overall_soundscape: Quiet indoor room tone, the potter's footsteps and one light ceramic tap at the instant the cup lands.
+non_diegetic_music: N/A
+===SCENE_INSTRUCTION===
+{"slots":[]}
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+
+[SHOT_START]
+### Video_002
+**标题**: 留一张椅子·落杯前接入
+**时长**: 6 秒
+===H3_PROMPT===
+integrated_multimodal_description: [Shot 1] A closer view from the south side of the oak table in the ceramics studio shows the table's east corner, the empty chair and the visitor in a gray cardigan standing just beyond it. Daylight from the north window lights the table. The adult potter in a blue apron is already standing with both feet planted beside the chair. His right hand is lowering a single white ceramic cup a finger's width above that corner. The cup continues downward, lands flat with one soft tap and stays on the table. The potter releases it and draws back his right hand. The visitor's shoulders ease; her gaze lifts from the cup to the potter's face.
+overall_soundscape: Quiet indoor room tone and one light ceramic tap as the cup touches the wood.
+non_diegetic_music: N/A
+===SCENE_INSTRUCTION===
+{"slots":[]}
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+===AUDIO_INSTRUCTION===
+{"slots":[]}
+[SHOT_END]
+```
+
+- **落杯前出点。** 第一段保留到杯底悬空一指，两脚着地、右手承重。剪除该段素材其后的落杯与声响，按上面第二段开镜。唯一一次落杯、松手、拟音应发生在保留的后段。室内底声连续。
+- **落杯后出点。** 第一段保留到右手收开。第二段将 `His right hand is lowering ... draws back his right hand.` 这三句替换为 `The single white ceramic cup already rests flat on the east corner of the table. The potter's right hand is clear of the cup and relaxed at his side.` 声景仅保留 `Quiet indoor room tone.`。保留访客抬眼和反应。把这版接在落杯前出点，动作结果会跳过；把原第二段接在落杯后出点，会重复动作与声响。两种错误均应在人工反查中拒绝。
+- **参考和省略对照。** 若选原机位连续续拍，用对应出点的实际画面起镜。现方案有意切近，原广景帧不能作为新机位的硬首帧。此处为纯文字两段，没有实际参考绑定。如果剧本明确切到稍后，允许杯已在桌上，以光线或人物新状态交代时间；这个例外不用于修补连续动作漏拍。
+
 ## 版本差异检查（可选）
 
 将 A/B 正文保存为本地 UTF-8 文件，用[版本对照脚本](../../h3-visual-prompting/scripts/compare_h3_prompts.py)核对改动范围。F01 只允许 overall_soundscape；S02 允许镜号 1 2 3，不允许其他字段和默认保护项改变。使用 --mode t2va --duration 10，按[局部修改与版本对照](review-loop.md#局部修改与版本对照)指定范围。文字差异检查不等于语义一致或样片改善；继续按实际事件验收。单元测试使用合成文字，不运行 H3。
