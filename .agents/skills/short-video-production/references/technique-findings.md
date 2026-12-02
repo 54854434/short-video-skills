@@ -389,3 +389,12 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 现有[拟音与声学设计](../../video-scene-direction/references/foley-and-acoustic-design.md)已覆盖物理声源、接触材质、事件 spotting 和声音验收；[音乐与音效指导](../../video-scene-direction/references/music-and-sound.md)已有听觉视点、声桥、对白与跨段声音。本轮只补缺失的声学透视/空间连续/对白混音原则，以及原创设计音效的分层、重复声音身份与分轨思路；不复制 spotting 表、不新增强制字段、响度数字、DAW 步骤或供应商参数。原创《雨廊入石厅》示例用于区分摄影机景别与听觉位置、门槛前后环境与脚步透视；原创《符文解锁》示例用于区分起音、主体、尾音与复现状态。均为导演设计样本，非模型生成样片。
 
 限定文字核对：新段落只落在两份既有专项；交叉链接指向既有角色配音/拟音章节；无 H3 官方字段、1160 封装、调度、代码和固定回归案例变更。未运行 H3、V2A、DAW、实际录音/混音或手机监听，未测量 LUFS/true peak，也未执行旧全套单元测试；无生成效果、对白清晰度或空间一致性提升的实测结论。
+
+
+## 剪辑承诺、镜头功能与蒙太奇论证（2026-12-02）
+
+基线 `44f5a49dff8cacc684f26056c5d74fc8277e5419`。定向读取 [calesthio/generative-media-skills 的 editing-montage](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/post-production/editing-montage/SKILL.md)（Blob `eaaa3ffd5409d9ee2c2e37f4b57063f3d62fcf89`，E1），重点核对 edit promise、剪辑决策优先级、按功能选镜、生成片段连续性修复、蒙太奇关系、节奏多变量及静音/纯音/字幕/完整声画分轮复核；其配套 EVAL（Blob `10990cb0d5b825f04157ea9a7f40a9aa7c3c0ac4`）明确把叙事结构、镜头选择、连续性和节奏作为实际应用评价维度，而不是只检查术语。该 Skill 的工作流建议属于 E1，不是本仓库 Agent 或 H3 的效果证据。
+
+对照现有 `directing.md`、`camera-and-editing.md` 与 `postproduction-and-review.md`：镜头功能、正反打、动作匹配、J/L 切、声桥、观众知情顺序和审片时间码已覆盖；后期入口的缺口是缺少一个把整条剪辑承诺转成镜头去留、蒙太奇关系及分轨复核的简短决策入口。故只在既有[后期交付与平台复盘](../../short-video-production/references/postproduction-and-review.md#先定剪辑承诺再决定镜头去留)补一节，不复制外部模板/评分表，不加字段、工具、固定镜数、统一镜长或强制四轮流程。将剪辑优先级落到观众理解与情绪，漂亮镜头需证明功能；节奏按信息、表演、声画与阅读共同判断。
+
+本轮为文档设计更新和入口交叉核对；没有源片、时间线或用户授权素材，未执行实际粗剪、盲评、独立 Agent、H3 生成或平台留存验证。未宣称剪辑质量提升。下一步在真实成片上选一个叙事明确的 15–30 秒片段，先记录剪辑承诺与每镜功能，再用静音、纯音及完整声画复核，保留一处反例检查是否误删必要呼吸/反应；以观众是否看懂、情绪是否落地及时间码证据决定是否继续调整。
