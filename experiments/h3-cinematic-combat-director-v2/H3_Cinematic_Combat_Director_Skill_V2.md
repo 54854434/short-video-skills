@@ -380,7 +380,7 @@ human voice, speech, talking, dialogue, shouting, yelling, screaming, grunting, 
 
 ## 11. 每段可复用提示词模板 V2
 
-下面是 Ref2VA 的六字段模型正文骨架。`visibility_gate`、`reference_usage`、`continuity_state` 只作为导演设计概念，不得作为额外顶层字段输出；分别并入 `detailed_description`、`subject_definitions` / `retention_analysis`。本项目 `& 10 &`、带起止时间的 `[Shot N: ...]` 是导演/1160 工作流记录，不是 MiniMax 官方正文的镜号语法。最终送模前须按[H3 官方六字段与切点](../../h3-visual-prompting/references/h3-formats.md#ref2va-六字段分别负责什么)编译成 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape`、`non_diegetic_music` 六字段，并使用真实素材槽位；不要把本导演稿直接冒充已通过格式检查的模型正文。
+下面是 Ref2VA 的六字段模型正文骨架。`visibility_gate`、`reference_usage`、`continuity_state` 只作为导演设计概念，不得作为额外顶层字段输出；分别并入 `detailed_description`、`subject_definitions` / `retention_analysis`。本项目 `& 10 &`、带起止时间的 `[Shot N: ...]` 是导演/1160 工作流记录，不是 MiniMax 官方正文的镜号语法。最终送模前须按[H3 官方六字段与切点](../../.agents/skills/h3-visual-prompting/references/h3-formats.md#ref2va-六字段分别负责什么)编译成 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape`、`non_diegetic_music` 六字段，并使用真实素材槽位；不要把本导演稿直接冒充已通过格式检查的模型正文。
 
 ```text
 subject_definitions:
