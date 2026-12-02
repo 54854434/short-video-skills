@@ -416,3 +416,13 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 核对本仓库既有原创音效分层、声音身份和状态变化后，发现通用原则已有，但生物的发声器官/行为谱与机械的驱动/负荷因果尚未具体化。故只在[拟音与声学设计](../../video-scene-direction/references/foley-and-acoustic-design.md#生物与机械角色声音设计)补入生物呼吸、警告、用力、恢复的有限行为谱及机械待机、启动、负荷、故障、停机的状态音；稳定身份线索随行为/负荷自然变化，禁止持续通用咆哮和无因金属/电子声。用《潮穴守卫》和《闸门守卫》两个原创短例展示声音如何反映身体/机构状态，并在[统一路由](../../short-video-supervisor/references/execution-plan.md)补足原创生物/机械声源的专项入口。没有复制音效分层、空间透视或混音规则。
 
 这是导演设计和声学推理的文字整合，不是音频生成结果。未进行录音、合成、DAW、盲听、H3/V2A 或独立 Agent 测试；未证明听众能仅凭声音识别角色，也未证明模型会按提示执行。后续可用同一短场景分别制作通用咆哮/通用金属声版本与机制驱动版本，响度匹配后盲听角色身份、状态可读性、动作因果及重复变化；有真实音轨前不报告效果提升。
+
+
+## 单次冲击、反作用与受力链（2026-12-02）
+
+- **E1 外部 Skill 对照。** 实际读取 [dylantarre/animation-principles 的 physics-intuition](https://github.com/dylantarre/animation-principles/blob/main/docs/02-by-thinking-style/physics-intuition.md)（Blob `b1a2ff248bf8fec0208a45a70a08df17987a0a7f`）。它用力、重量、惯性、弧线和跟随运动串联动画原则，优点是先问动作由什么力量造成；但「重物慢起慢停」「动作都要预备」「重力让一切走弧线」若当成普遍规则会过度简化。保留 force-first 思考，不照搬绝对化口诀、UI 动效内容或其示例文本；没有执行外部代码。
+- **E2 专业动画资料。** Wayne Gilbert 的 Animation Mentor《Weight in Animation》章节（[Animation Tips & Tricks Vol. II PDF](https://content.animationmentor.com/pdfs/TipsAndTricks_Volume2.pdf)，2009，PDF pp.34–35）把重量表现归结为姿态、动作路径、平衡、时序和身体部位的先后响应，并强调重心与支撑；其 [2014 Body Mechanics 文章](https://www.animationmentor.com/blog/animation-tips-tricks-what-makes-or-breaks-a-good-body-mechanics-shot/)进一步把动作拆成由身体不同部位先后传递的可见力量链。另读 [Joseph White 推拉动作教程](https://www.animationmentor.com/blog/tutorial-animating-pushing-and-pulling-motions/)（2026-01-05，文字说明）：参考分析需考虑物件质量、表面摩擦、轮/滑动条件、杠杆、身体重心和手部接触持续；以及 [Natasha Krinsky 剑斗/战斗教程](https://www.animationmentor.com/blog/tutorial-animate-sword-fights-battle-sequences/)（2026-01-08，文字说明）：武器质量、接触阻力、刃口进入/退出时的速度变化、目标反应、接触穿插与摄影机可读性共同决定打击可信度。已读取公开页面正文/课程摘要，未观看完整教学视频，也未复制其动画工程流程。
+- **现有内容差异。** 本仓库原[动作指导](../../video-scene-direction/references/action-direction.md)已有单人动作时间/惯性、双人共载、握点/支撑、接触反馈和高速战斗；缺口不是再讲一次重心或共同搬运，而是没有独立说明单次冲击时，接触点、目标约束、力量沿身体/结构的传递、反作用差异和受阻运动如何共同决定结果。
+- **采用。** 在既有动作指导中增加[单次冲击、反作用与受力链](../../video-scene-direction/references/action-direction.md#单次冲击反作用与受力链)：先识别动力来源/方向、目标自由或锚定状态、受力链与支撑链、可见结果；区分自由目标、主动格挡/稳固支撑、固定结构、柔性目标及带支点长武器；说明接触阻力与释放后的速度变化，区分主动预备和意外反应，并要求镜头能证明接触点及支撑。新增的是导演推演与审片依据，不是新字段、提示词模板、物理模拟器或模型控制保证。
+- **静态反例审查。** 手工核对五类情形：稳固持盾者受重击（力量传到手臂/躯干/脚下，不默认整个人飞退）；未预料的肩撞（目标反应从接触后开始，可转体或补步）；固定墙面受击（墙体不当作自由目标，反馈落在局部结构与施力者）；刀刃受阻后脱离（接触期间阻力改变运动，退出后才恢复动势）；软垫/弹性表面受压（压缩后按材料恢复或阻尼）。并反查原共载木箱、轻物递接、对称舞蹈、儿童动画与奇幻夸张不被新规则强制改成写实或失衡。以上是人工逻辑审查，不是独立 Agent 盲测或生成验证。
+- **验证边界。** 仅修改动作指导正文和本研究记录；未改 H3 格式、提示词、声音、剪辑、路由、脚本或固定回归。未取得用户动作片段，未运行 H3、动画软件、碰撞/动力学仿真或实际摄影/动作捕捉；没有成片质量、模型遵循率或动作成功率数据。下一步若有实际打斗/推撞样片，按首次接触、最大受阻、力量传递、支撑响应和恢复五个阶段记录时间码，优先定位最早失配，而不是重写整场。
