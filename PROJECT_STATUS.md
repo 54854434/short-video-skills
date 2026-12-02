@@ -244,3 +244,12 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 本轮研究 Animation Mentor 关于身体语言、姿态可读性、主姿态简化、次级动作节奏和微停顿的资料，以及 calesthio/generative-media-skills 的 performance-direction Skill（Blob `a865954eed5210609dbe263e16c26087aa888fdb`）。在 `video-scene-direction/references/performance-and-blocking.md` 增加「表演主姿态、次级动作与静止节拍」，将角色目标/阻力/策略变化转为可见表演，区分主姿态、身体连接、次级动作和可选微停顿，按景别、非人形体与目标机位检查剪影/动作线/负空间。通过 `short-video-supervisor/references/execution-plan.md` 加入跨媒介表演路由，供 H3 提示词流程按需调用；不新增 H3 字段或默认加载全部研究资料。证据与来源边界见[技法记录](.agents/skills/short-video-production/references/technique-findings.md#角色表演的主姿态次级动作与可读性2026-12-02)。
 
 手工反例审查写实对话近景、动画/CG 中景、非人/受限面部角色、舞蹈/高速动作、固定机位产品展示和夸张卡通；没有强制所有媒介增加表演动作或插入静止。未执行 H3/ComfyUI、动画软件、独立 Agent、真人拍摄或盲评，没有实际成片质量提升数据。下一步有真实样片时，按同一工作流、参考和种子，对照「情绪词/动作堆叠」与「主姿态+策略转折+必要次级动作」；没有样片不声称 H3 遵循率提升。仅修改既有表演专项、执行路由、技法记录及本状态，不改用户提示词、H3 格式、素材槽位、检查器或固定回归。
+
+
+## 衣发、饰品与服饰附属物的动态响应优化（2026-12-02）
+
+本轮沿既定下一优先项研究衣服、头发及饰品在动作中的物理响应。定向阅读 Animation Mentor 的 secondary motion / overlap & follow-through 教程，以及 Autodesk Maya 2026 的 nConstraint、Maya nCloth 属性和 Blender 5.1 Manual 开发版碰撞说明；证据、版本和未验证边界见[技法记录](.agents/skills/short-video-production/references/technique-findings.md#衣发饰品与服饰附属物的重叠运动及接触2026-12-02)。
+
+在既有 `material-and-surface-behavior.md` 的「毛发、织物和柔性结构的动态」中补充 overlap 与 follow-through 的区别、主动作先行、柔性部分错峰与收势；增加固定佩戴/铰接/悬挂/可脱落饰品的连接规则、衣料分层与接触穿插、外力来源、跨镜运动阶段继承及远中近景验收。仅在 `character-visual-design.md` 服装段增加材质动态交叉链接。统一执行计划已有衣发动态路由，不重复新增；H3 官方格式、字段、素材槽位、检查器、固定回归及用户提示词均未改。
+
+手工反查短发/紧束发、固定眼镜耳钉、耳坠长链、贴身制服/硬挺护甲、无风静态、湿润延续、卡通夸张等反例，避免把所有附属物写成松散摆动。未运行 DCC 仿真、H3/ComfyUI、独立 Agent 或盲评；没有成片质量、穿插率或模型遵循率数据。下一阶段需优先使用实际样片/工具做受控对照，若没有则不宣称生成能力提升。
