@@ -59,20 +59,21 @@
 ## Prompt Workbench 属性覆盖与 Foley 视听因果
 
 - **来源核对，2026-12-01。** [Prompt Workbench v1.5.3](https://github.com/Overstar66/prompt-workbench/releases/tag/v1.5.3)（2026-11-12）及 [gen_mod.py](https://github.com/Overstar66/prompt-workbench/blob/v1.5.3/gen_mod.py)，blob 194a2908a56d209b8d3b9cac2e1cb1a6e744eb7c。_own_kinds 识别角色及全局已选外观类别以阻止旧默认值补全，但不保证显式的同类冲突标签互相消解。其多模型输出适配、WD14 置信阈值和属性锁定值得借鉴，不导入整套动漫标签、成人词库或安装脚本。
-- **拟音来源。** [Sound Design and Foley Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/sound-design-foley/SKILL.md)（blob 390889a9e9a977639409baf0c4c5a4995c7af63a）支持 spotting、脚部/鞋履、地面、步态、距离与声音优先级；[Video-to-Audio Foley](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/video-to-audio-foley/SKILL.md)（blob 988502db49097275279d64b2a0d5096896e9767b）支持视频音效候选、关键瞬态单独对帧及局部修复；[H3 官方参考格式](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt)（blob 7ae1b2d07d743fd2392258a96449be9e9e322d35）支持同步声音写镜头、声景总结及配乐分离。阅读的是规则和源码，未执行外部工具。
+- **拟音与参考音轨依据。** [Sound Design and Foley Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/sound-design-foley/SKILL.md)（blob 390889a9e9a977639409baf0c4c5a4995c7af63a）支持按脚部/鞋履、地面、步态和声音优先级做 spotting；[Video-to-Audio Foley](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/audio-craft/video-to-audio-foley/SKILL.md)（blob 988502db49097275279d64b2a0d5096896e9767b）支持视频音效候选、关键瞬态单独对帧及局部修复。MiniMax 官方 [Ref2VA 全参考格式](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt)（blob 7ae1b2d07d743fd2392258a96449be9e9e322d35，§2.4–2.5、§4.2）明确区分 *fully_copy*、*partially_copy*、*reference*、*weak_reference*，且视频文件含声音本身不会自动创建 Audio；只有实际使用的音轨才应绑定。已读取规则，未执行外部音频工具。
 - **已采用设计流程，效果待复验。** [当前状态覆盖](../../h3-visual-prompting/references/reference-assets.md#当前状态覆盖与依赖更新)按角色/属性/时段避免旧设定回填，重新检查视觉接触、材质反馈和声音；[拟音与声学设计](../../video-scene-direction/references/foley-and-acoustic-design.md)包含声源、接触、声学、视点、混音及成片验收；在现有终审和逐事件审片中区分画面与声音，原有 H3 字段和 1160 封装不变。接触材质表为专业设计假设，并非测得的固定音色或声学参数。
-- **用户报告的故障。** 裸足踩地却听到鞋声；目前无源片、实际音轨、工作流日志或原提示词。地面材质、声响确切来源、是否继承参考原声及根因均未知，不能直接判定 H3 模型故障。先排查实际状态、提示词、声音输入及生成声，再做最小变量测试。
+- **用户报告的具体故障。** 玉足写真中人物赤足走在石板地上，却听到类似穿鞋的脚步声。当前仍无源片、实际音轨、完整送模文本、节点接线或参考音频，不能判断听到的是硬鞋跟、硬鞋底、旧音轨复用还是其他声层，也不能直接判定为 H3 模型故障。已在[拟音专项](../../video-scene-direction/references/foley-and-acoustic-design.md#赤足与石板脚步防止鞋声回填)补入石板正向声型、当前赤足状态、短促针对性排除项及音频引用检查。
 - **候选后期。** [生产接入](h3-batch-production.md#可选的原生声音修复与独立拟音)记录画面锁定、局部音频替换及独立 V2A 预检。未安装音频模型，未验证显存、节点接线、时长、模型许可及分离质量。暂不创建结构化材质库程序，先用可复验事件积累数据。
 
 | 试验 | 对照变化 | 主要判定 |
 | --- | --- | --- |
-| A/B1：声源明确化 | 同一裸足步行画面任务，A 为泛称 footsteps，B 只补足当前裸足与实际地面、接触声质感；保留相同正向动作、机位、音乐与绑定 | 有无错误鞋声，目标足音的语义及接触时序 |
-| A/B2：针对性排除 | 在相同 B 正文上仅增加排除无来源硬鞋跟/硬底声的一句；不改变其他内容 | 错误声音是否减少、正确足音是否被误消除 |
-| A/B3：属性覆盖 | 同一身份参考、当前要求为赤脚，A 使用未清理旧鞋属性的既有稿（若确有），B 只修正旧状态及直接依赖的声响；若旧稿无冲突，不人为制造错误 | 当前外观、接触及声音是否一致；其他角色和时间段不受影响 |
+| A/B1：石板声源明确化 | 同一赤足走石板画面任务，A 仅写泛称 footsteps on stone；B 明确当前赤足、干燥石板、skin-on-stone 轻拍/闷响及自然承重；固定视觉动作、机位、音乐和实际音频输入 | 是否仍出现鞋跟/鞋底声；正确足音是否保留，接触时序与次数是否相符 |
+| A/B2：针对性排除 | 在 B 正文上只增加一句排除无来源硬鞋跟、硬鞋底咔嗒及橡胶吱声；不改其他内容 | 鞋声是否减少，是否错误地把正确足音一并消除 |
+| A/B3：属性覆盖 | 同一身份参考，当前镜头明确赤足；A 保留确实存在的旧鞋属性，B 只修正该主体/时段的鞋袜状态及直接依赖声响。若旧稿无冲突，不人为制造错误 | 当前外观、接触及声音是否一致；其他角色和时间段不受影响 |
+| A/B4：参考音轨继承 | 固定同一画面和正文，核对并分别比较未接入原音轨、实际 fully_copy，以及仅在确有需要时使用 reference 的条件；逐项记录真实节点接线 | 是否由复制/引用的旧鞋声造成；正文修改能否影响实际生成声，避免把音轨继承误判为提示词问题 |
 | 泛化 | 分别测试赤脚/袜子/鞋与硬地/软地，另测试杯子落桌、衣料或门声；各任务单独建立配对基线 | 声音材质、时序、距离和数量；保留原有通过项 |
 | 后期修复 | 固定同一实际已通过画面，比较原声与修复声；必要时保留同一对白和音乐 | 鞋声残留、接触瞬态、底声接缝、对白/音乐损伤及编辑成本 |
 
-建议先选一个可复现的全身或足部可辨步行片段，采用至少三组配对种子作为小规模探索，记录真实送模文本、工作流、输入音轨、模型/LoRA、设置及实际输出；原生音频条件必须一致。必要事件逐项填通过/失败/无法判断，标注真实接触帧及听到的瞬态。再对同类场面复验；混合音轨的修复和原生生成是两个实验，不混同。尚无实片数据，不报告成功率或提升幅度。
+先用同一段可辨认的赤足石板步行画面建立配对样本，至少三组配对种子；A/B1、A/B2 分别只改变声源描述或排除句，A/B3 只修正确有的旧鞋状态，A/B4 只改变实际音轨接入方式。记录真实送模文本、参考素材、Audio 绑定/节点接线、模型/LoRA、设置和每次输出；标注每个落脚的画面接触帧、声响次数、瞬态及是否仍被听成鞋跟/鞋底。原生音频生成与后期替换分开测试。当前无源片和音轨，以上仍是可复验方案，不报告成功率或提升幅度。
 
 ## 文生视频空间连续性与摄影因果调度
 
