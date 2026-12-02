@@ -328,3 +328,15 @@ E3：从远端取得原检查器，手工恢复文件并实际用 git hash-objec
 三个实际正文长度 1764/2003/2125 字符，总 5892，不是 Token 计数；完整样本 Git blob 1f8115a23a4947dc69e6afcae366211872f94f3d。故意破坏的第三段（blob 15504d3d858780baa040035bbe0815422fefdf44）将柏树移到步道南侧、把湿石重置为干燥、人物复位至拱门西侧且雨伞重新打开，后续动作仍写持闭伞；格式仍合法但人工语义审查拒绝。原检查器本地实际 git hash-object 对齐 70def59d3f54f26ba28796e4e8443038dd0156da；三段及负例分别以 --mode t2va --duration 10 --asset-counts '{"Picture":0,"Video":0,"Audio":0}' 执行，全部退出 0；完整三段再以 --mode t2va --duration 10 执行，输出 3 segments / 3 fields per segment / 3 shots。总计五次有效 CLI 检查；编写临时测试脚本时曾误写文件索引而找不到 ridge_4，已修正并重跑，不属于样本或检查器缺陷。成稿文件在本次会话交付；档案只保留设计、正文哈希和可复验条件。
 
 反查：世界布局不随摄影机变化，近远视差用于检查摄影位移而非替代真实几何控制；已知状态随真实事件变化，重新出现的地标/人物应能对照原有身份。画外、遮挡或不具备足够图像证据时记未知。实际可用时间、角色面孔、视差、雨停和手部操作均仍待 H3 样片。只在原空间参考和原角色参考分别补充条件性指导，不改字段、运行代码、调度或固定案例。未重跑旧 57 项单测、未生成视频/图像、未独立 Agent 或测 Token。没有证据支持固定种子能保证不同提示词里的同脸同景。
+
+## 无图多人交互：相似制服、身份归属与重入画（2026-12-02）
+
+定向读取 [T2V-CompBench 项目页](https://t2v-compbench-2025.github.io/) 的 Overview、Evaluation Metrics（E1）及[论文摘要](https://arxiv.org/abs/2407.14505)，其多物体组合能力分七类，分别评价属性、动态属性、空间关系、运动、动作、交互、数量；不等于本机 H3 实测或提示词改进证明。[MiniMax 官方基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) §2.2、4.1–4.4、4.6（E2）明确三字段、自然语言的可见可听事件、切镜、实际发声者编号及对白语法。另读社区 [H3 Center Prompting Guide](https://huggingface.co/datasets/malcolmrey/various/blob/main/h3-center/docs/MINIMAX_H3_PROMPTING_GUIDE.md) v2.10.0 Issue 1–3（E1，作者自述经验，未复现），单人覆盖、画外人物、具体外观定位作为候选；其 T2VA 增加 subject_definitions、引用演员或剧集作身份及声音硬锁等不采用，不以单人镜头替换用户指定的同框表演，不把声源 ID 当视觉身份 ID。
+
+现有角色设计、空间推演、道具恒存、接触可见性和对白规则已覆盖大部分问题。只在[关键接触](../../video-scene-direction/references/performance-and-blocking.md#让关键接触在画面里可见)补充易混的多主体动作句、相似制服保护与重入画的归属。不是新流程或必填字段。
+
+原创《交接记录》：两段各10秒 T2VA、各2镜、段内6秒切镜；共三名成人。矩形铁路档案室，中央东西向橡木柜台、北墙三格窗、南通路东端方柱。Lina（圆脸、齐下巴黑发、银圆眼镜）站柜台西南角；Mei（窄脸、低黑马尾、无眼镜）站东南角；两人同款藏蓝围裙和乳白衬衫。Chen（灰短胡须、橄榄绿开衫）站西北角。保持服装相似，通过已定身份特征、动作和空间区分。唯一红文件夹由 Lina 右手交给 Mei，Mei 左掌托底、右手稳住顶部，承重建立后 Lina 才撤手；Mei 回东南角。南侧机位东移，方柱短暂遮挡 Mei，再露出她持同一文件夹。独立后段重新建立三人身份及布局，北侧反向观察时 Mei 在画面左、Lina 在右，Mei 将文件夹放到东南桌角，桌面承托后双手撤开；切回南侧原站位，三人确认。无音乐。第一段 Chen 首次发声 S1 “先给她。”，Mei S2 “我来登记。”；独立第二段只有 Mei 发声 S1 “放好了。”，项目身份不变，编号按每次实际送模正文而非共享场景 ID；不宣称声音相同。非发声者不分配编号，原台词与音色描述在实际镜头内。
+
+原稿可见控制示例：`Lina extends the folder toward Mei as Mei steps one pace toward Lina. Mei slides her left palm under the folder and steadies its top with her right hand. Only after Mei supports its weight does Lina withdraw her right hand.` 反例仅改第二段开头文件夹归属为 Lina（与后续 Mei 放置冲突），回南侧镜头交换圆眼镜/马尾对应的姓名（与前段及实位冲突），其余格式不变。两者均为原创非公开来源的独立设计，不使用原作者案例。
+
+本地实际生成并执行四次限定结构检查（完整双段、两个单段及故意错误的第二段），均通过三字段、连续镜号、6秒切点、空 slots、无素材标签及对白标签数量核对；另外实际断言验证指定的两项文字变异存在，非通用语义检查器。正文字符 2382+2357=4739，非 token；完整样本 Git blob 0fbde8489741bb271f1e778aa2d7c07c3dd257ac，错误第二段 1bfca59c278eab5f22f6361b131e83e8dae98ab2。原版 H3 检查器未运行（raw.githubusercontent.com DNS 解析失败，本地未找到该文件），未重跑旧单测，未运行模型、独立 Agent 或图像生成。人工文字反查以身份、站位、遮挡重现、道具数量/归属、承重及发声者逐项区分；错误反例不接受为可送模候选。实际串脸、角色数量、位置、口型、声音与遮挡仍待真实样片；不存在成功率实测。用户的外部资料不上传。
