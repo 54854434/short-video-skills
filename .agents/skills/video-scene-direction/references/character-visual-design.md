@@ -57,7 +57,7 @@
 
 ## 从设计到 H3 成片
 
-T2VA 把必要造型在首次入画的 integrated_multimodal_description 建立，风险切点只重申需继承的锚点。Ref2VA 在 subject_definitions 说明实际参考承担的身份和造型，retention_analysis 按真实职责，detailed_description 写拍摄状态、动作和可见变化。用实际场景光线揭示形体，动作沿[动作编排](action-direction.md)，接触与拟音沿[拟音设计](foley-and-acoustic-design.md)。不把角色设计卡、固定字段列表、长负向附录送模；仅在已知偏差或关键目标需要时在相关句子内排除错误类别。
+T2VA 把必要造型在首次入画的 integrated_multimodal_description 建立，风险切点只重申需继承的锚点。无图且独立生成时，每段实际正文在角色首次入画处重建必要的稳定脸/头、体型、发型、服装剪裁/色块及有辨识力的非对称特征，优先复用已定的具体描述，不靠姓名、角色 ID 或 same character 假定模型记忆；按景别取舍并继承当前湿损、持物等变化，不把暂时不可见的细节强制入画。保持视觉描述相容并不保证生成同一张脸。Ref2VA 在 subject_definitions 说明实际参考承担的身份和造型，retention_analysis 按真实职责，detailed_description 写拍摄状态、动作和可见变化。用实际场景光线揭示形体，动作沿[动作编排](action-direction.md)，接触与拟音沿[拟音设计](foley-and-acoustic-design.md)。不把角色设计卡、固定字段列表、长负向附录送模；仅在已知偏差或关键目标需要时在相关句子内排除错误类别。
 
 例（非默认角色）：一位现代花店店主，短卷发、深绿色围裙、袖口卷到前臂，围裙口袋中有一把剪枝剪；主角近景依靠眉眼与短发识别，中景依靠围裙和手部动作，剪刀只在需要时出现。另一个儿童向拟人水滴吉祥物则由透明蓝色滴状大形与小短肢辨认，柔和圆润是正确目标，不应被机甲规则改成尖锐装甲。设计例均是原创示意，不是固定词汇。
 
