@@ -45,6 +45,7 @@
 | --- | --- |
 | 原创角色、造型重设计、类型或审美泛化 | [通用角色视觉设计](../../video-scene-direction/references/character-visual-design.md)，巨构/非人类按需读[专项设计](../../video-scene-direction/references/mecha-and-creature-design.md)；先造型后渲染，不重画锁定身份 |
 | 原创地点、建筑美术、服化道与世界观 | [生产美术](../../video-scene-direction/references/production-design.md)，必要时结合[服装设计](../../video-scene-direction/references/character-visual-design.md#服装设计与文化逻辑)；用途、共同设计关系、可拍摄空间 |
+| 前中后景、遮挡揭示、视差与焦点交接共同承担叙事 | 按需结合[生产美术](../../video-scene-direction/references/production-design.md#前景中景与背景的叙事分工)、[空间推演](../../video-scene-direction/references/spatial-continuity.md)、[摄影与切镜](../../video-scene-direction/references/camera-and-cutting.md#景深选择与焦点交接)及[动态构图](../../video-scene-direction/references/cinematic-shot-plan.md#动态构图与视线流)；交付各层职责、起中末可见/遮挡状态、可达机位路径及焦点起点/触发/目标/停留，不强制填满三层或使用拉焦 |
 | 动态构图或跨镜注意力 | [动态构图与视线流](../../video-scene-direction/references/cinematic-shot-plan.md#动态构图与视线流)；起幅、转折、落幅及注意力接点 |
 | 表面质感、衣发动态、天气及特效融合 | [材质与动态表面](../../video-scene-direction/references/material-and-surface-behavior.md)，必要时结合[特效融合](../../video-scene-direction/references/vfx-design.md#特效与镜头的融合检查)；区域表面、附着、接触、深度及实际状态 |
 | 材质、光色、风格或视觉主次 | [画面美术与渲染](../../video-scene-direction/references/look-design.md)；实际光源、色值、表面响应和观看重点 |
