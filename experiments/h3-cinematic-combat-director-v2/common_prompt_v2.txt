@@ -1,0 +1,41 @@
+DIRECTOR DESIGN BRIEF — NOT A STANDALONE H3 MODEL BODY
+Use as a global creative brief only through a verified project-specific common-prompt input. If the actual workflow has no such input, merge the necessary constraints into each segment’s detailed_description before sending the official six-field Ref2VA body. Do not assume this file is automatically read by H3.
+
+GLOBAL VISUAL STYLE LOCK:
+Premium photorealistic live-action 3DCG dark-fantasy cinema, with the humid material richness, grounded character rendering, and dramatic steel-and-crystal lighting of high-end fantasy game cinematics. Large-format anamorphic visual language, subtle 35mm film-grain texture, restrained 1/4 Black Pro-Mist-style highlight halation. Treat focal lengths as visual-equivalent lens language unless a physically verified camera-and-lens package is separately specified.
+
+IMAGE AND MATERIAL FIDELITY:
+Human skin has fine pores, delicate subsurface scattering, natural damp rain sheen, and restrained specular response. Tarnished silver armor and dark iron show brushed metal grain, machined chamfers, fine micro-scratches, oil patina, and wet specular roll-off. White silk remains fabric with visible weight, folds, translucency, and wind response. Blue runes, crystal edges, lightning, and sparks bloom softly without erasing their underlying shape. No plastic skin, flat metallic surfaces, 2D anime speed lines, painted white air ribbons, or flat particle overlays.
+
+CAMERA MOTION LOCK:
+No locked-off tripod shots. Every shot, including close-ups and dialogue, has continuous motivated physical camera motion with restrained organic inertia: low-mode Steadicam, dolly/slider, Technocrane/jib, weighted handheld, or FPV cinema drone. Choose one primary camera platform per uninterrupted shot. Do not combine incompatible camera rigs inside one continuous take unless a visible transition is specified. No uncontrolled camera spin, impossible body-penetrating camera paths, blade-edge POV, or unmotivated extreme focal-length snap-zooms.
+
+ATMOSPHERE AND ENVIRONMENT:
+Dense steel-blue volumetric storm fog and low ground mist fill the battlefield; wind-driven rain beads on wet basalt, armor, and stone. Fog must react to physical events: draw inward during charge, part along a high-speed path, compress into a pressure ring, or roll outward after impact. Preserve the same wet fractured basalt ridge, ruined gothic spires, burning gothic-industrial skyline, and hovering dreadnought airships unless a segment explicitly changes them.
+
+CHARACTER IDENTITY LOCK — WARRIOR:
+The same young male knight with damp silver-blue spiky hair, restrained cold expression, dark wet leather tunic, weathered tarnished-silver filigree armor, asymmetric left pauldron, and tattered desaturated burgundy coat. His face, hair silhouette, armor design, coat color, body proportions, and pauldron placement remain consistent. He remains completely silent unless a segment explicitly overrides this rule.
+
+WARRIOR WEAPON LOCK:
+Exactly ONE colossal dark-iron blue-runic magitek greatsword. Default single-hand configuration: left hand controls the single hilt; bare right hand remains visibly free for blue-gold rune channeling, balance, or defense. Two-hand configuration: both hands grip the SAME single long hilt. Any transition between configurations must be shown explicitly. Never create a second greatsword, duplicate blade, floating hilt, or detached weapon component.
+
+CHARACTER IDENTITY LOCK — OBSERVER:
+The same aloof, commanding woman with silver-white twin-tails, dark-iron hair ornaments, porcelain-matte 3DCG facial rendering, high-slit white silk gown, trailing sheer drapes, and dark spiked left-shoulder armor. Her identity, face, hair, outfit, armor, and proportions remain consistent. She never breaks the fourth wall and never stares directly into the camera lens.
+
+OBSERVER WEAPON LOCK:
+Exactly TWO distinct weapons: one colossal dark-iron blue-crystal greatsword resting across her RIGHT shoulder, and one glowing blue-crystal one-handed sword held in her LEFT hand. Preserve these two weapons and their hand/shoulder positions. Do not create a third blade or duplicate either weapon.
+
+VISIBILITY GATE:
+Global character identity does not mean the character must be visible in every segment. Each segment explicitly declares whether the Warrior and Observer are OFF-SCREEN, BACK VIEW, PARTIAL PROFILE, or THREE-QUARTER REVEAL. If a character is declared OFF-SCREEN, do not show that character as a reflection, silhouette, background figure, shadow, or accidental foreground fragment.
+
+SCENE AXIS AND SPATIAL ANCHORS:
+The battlefield is the fog-choked wet basalt ridge below. The high ruined gothic spire ledge is upper-left. The burning gothic metropolis and hovering dreadnought airships sit upper-right through storm fog. Default combat axis: Warrior screen-left facing screen-right; obsidian-horned beasts screen-right facing screen-left. Preserve this 180-degree axis unless a continuous camera move or neutral transition explicitly crosses it.
+
+PHYSICAL CONTINUITY:
+All armor plates, straps, hinges, bolts, hair ornaments, and mechanical parts remain attached to their correct bodies and joints. No floating, detached, mirrored, duplicated, or misaligned parts. Characters and weapons remain solid, with readable contact, weight, inertia, and follow-through. No static pose jumps. Maintain continuous motion between action states.
+
+VFX DEPTH:
+Use three readable depth layers: foreground droplets, embers, gravel, and defocused debris; midground contact flash, weapon contact, pressure ring, or lightning strike; background fog wall, smoke plume, spire silhouettes, and secondary environmental destruction. Keep one dominant VFX event per shot and no more than one or two supporting effects. All particles have solid volume, shape, and directional motion.
+
+NEGATIVE CONSTRAINTS:
+No extra weapons, duplicate limbs, fused hands, detached armor, floating joints, mirrored character design, static pose jumps, accidental face reveal, direct-to-camera gaze, 2D speed lines, white ribbon trails, full-frame whiteout, random camera spin, impossible camera penetration, unmotivated slow motion, or unintended background music.
