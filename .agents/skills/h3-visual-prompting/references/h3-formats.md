@@ -113,7 +113,7 @@ python -m unittest discover -s scripts -p 'test_check_h3_prompt.py' -v
 
 此项目默认只给可直接粘贴的完整分段块，从 `[SHOT_START]` 到 `[SHOT_END]`。外层标题与元数据值保留中文，`===H3_PROMPT===` 里的生成描述默认用英文。用户要求中文正文或中英对照时依要求交付。字段、标记、台词、画内文字和实际素材槽名按原文保留。纯文生用三字段，三组 `slots` 留空；带参考用六字段并填实际槽位。用户明确需要时间表或 [DirectorDesk 预演清单](../../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)时再附。英文封装见下文参考示例。指定中文正文时可参考[最后一块饼干](examples/biscuit-1160.txt)。
 
-本地检查时，现用 1160 为 **Ref2VA INT8 主模型 + Ref2V Turbo v0.1 4 步 LoRA**，穿透生成模式，4 步、CFG 1，默认 10 秒。INT8 表示主模型量化，4 步来自所用的加速方案。参考图通过实际素材调度绑定；1160 中的身份参考图仍按 Ref2VA 输入。需要原生首帧或首尾帧的精确接线时，选相应的原生节点和模型路径。 [ComfyUI 原生 R2V 与 Turbo 说明](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native)
+1160 是外层封装与调度，不绑定固定采样步数。旧的 **Ref2VA INT8 + Ref2V Turbo v0.1 四步**是可选预设；实际走 **Pika H3 Flex Ref2VA** 时，按已接入的适配器及其六步 LCM 调度核对，不照搬旧四步、也不叠第二个加速 LoRA。以工作流及日志确认实际模型、LoRA、时长、采样和素材，不从 INT8 精度或提示词推断步数。两类预设使用同一套外层标记与实际模式对应的 H3 正文字段。身份参考按实际 Ref2VA 槽绑定；需要原生首帧或首尾帧精确接线时，选相应原生节点和模型路径。 [ComfyUI 原生 R2V 与 Turbo](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native) · [ComfyUI Pika H3 Flex](https://docs.comfy.org/tutorials/video/pika/pika-h3-flex)
 
 - 原生节点粘贴模型正文。下面的 `[SHOT_START]`、`[SHOT_END]`、`===H3_PROMPT===` 与调度行是 1160 管理器读的外层。用户贴出的片段末尾有结束标记；整理成完整分段时补齐开头，使用真实换行。
 - 1160 穿透模式成功提取 `===H3_PROMPT===` 时，用提取出的正文生成。外层的标题、动作描述和画面说明用于标记分镜，逐秒设计里的关键动作、等待、连续状态和接触条件须落实到模型正文。

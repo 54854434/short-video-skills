@@ -1,6 +1,6 @@
 ---
 name: h3-visual-prompting
-description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax 官方正文与本机 1160 封装，排查运镜、站位、动作和道具连续性。适用于 1160 四步 Turbo、Ref2VA、原生首尾帧及白底人物三视图、半身和面部细节参考。
+description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax 官方正文与本机 1160 封装，排查运镜、站位、动作和道具连续性。适用于 1160、H3 采样预设核对、Ref2VA、原生首尾帧及白底人物三视图、半身和面部细节参考。
 ---
 
 # MiniMax H3 视觉提示词
@@ -19,7 +19,7 @@ description: 为 ComfyUI MiniMax H3 自动增强视频提示词，结合 MiniMax
 - 连续时空换镜、换角度或分段时，按[易穿帮状态](../video-scene-direction/references/performance-and-blocking.md#逐项核对容易穿帮的状态)核对人物站位、实际朝向、承重、持物、佩戴或挂置位置以及布景状态。关键接点写入前镜落幅和后镜起幅。
 - 排查成片或跟踪多轮调整时，直接读[样片反馈](../short-video-supervisor/references/review-loop.md#拿到样片后)记录时间码、证据和下轮变量。
 - 动作先后、接触或运镜反复跑偏时，用[逐事件验收](../short-video-supervisor/references/event-validation.md)定义通过证据，再选择改正文、做关键帧预演或测试实际运动参考。
-- 用户同时要 H3 和 Seedance 时，用[提示词双版本交付](../short-video-supervisor/references/prompt-pair.md)复用同一分镜，按实际模型分别交付可粘贴正文。验证 H3 的提示词增强时，使用同一 H3 工作流进行对照。
+- 用户同时要 H3 和 Seedance 时，用[提示词双版本交付](../short-video-supervisor/references/prompt-pair.md)复用同一分镜，按实际模型分别交付可粘贴正文。用户只要 H3 但希望接近 Seedance 观感时，按[只出 H3 的观感对照](../short-video-supervisor/references/prompt-pair.md#只出-h3但以-seedance-观感为目标)落实少量本场可见、可听的目标，不附第二份正文。验证 H3 的提示词增强时，使用同一 H3 工作流进行对照。
 - 做主体外观、运镜、切镜、表演或四步提示词增强时，查阅[镜头设计与提示词增强](references/shot-enhancement.md)。角色或动物缺少辨识度时，按[主体外形写法](references/shot-enhancement.md#让主体外形在画面里可辨认)挑选能在目标景别看见的特征。道具交互和背景响应按[场景交互写法](references/shot-enhancement.md#把场景交互写进镜头正文)明确触发、运动与结果。
 - 有原稿和改稿、需要保护非目标镜头时，按[局部修改与版本对照](../short-video-supervisor/references/review-loop.md#局部修改与版本对照)核对受影响范围。有可用 Python 时使用[版本对照脚本](scripts/compare_h3_prompts.py)，否则人工核对并注明。脚本只检查文字，不代替语义和成片验收。
 - 用户只要修背景、动作或运镜时，优先改镜头正文，保持素材映射、说话人和不相关字段。新增内容同时影响声景或引用关系时，再同步相应字段。区分官方结构、工作流接线要求和经验性改写。
