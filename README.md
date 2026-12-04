@@ -1,17 +1,11 @@
 # 短视频制作技能
 
-这套 Codex 技能用于原创短片、单元剧和连载的剧本、角色与场景资产、分镜、MiniMax H3／ComfyUI 1160 提示词以及样片复盘。
+为 MiniMax H3 写提示词、做完整视听设计或复盘样片。在此仓库的 Codex 对话中发送技能名与任务。
 
-在此仓库的 Codex 对话中发送 `$short-video-supervisor` 加上具体任务，就能从调度台开始。只做某项工作时，可以直接用对应技能。
-
-| 技能 | 用途 |
+| 想做什么 | 从这里开始 |
 | --- | --- |
-| [short-video-supervisor](.agents/skills/short-video-supervisor/SKILL.md) | 从创意到提示词，调度编剧、摄影、表演和声音，按成片证据终审 |
-| [short-video-production](.agents/skills/short-video-production/SKILL.md) | 选题、故事大纲、剧本压力测试、分场和运营 |
-| [video-scene-direction](.agents/skills/video-scene-direction/SKILL.md) | 人物站位、动作、运镜、剪辑、表演与声画 |
-| [h3-visual-prompting](.agents/skills/h3-visual-prompting/SKILL.md) | H3 格式、1160 素材绑定、参考图设计和提示词排查 |
-| [directordesk-h3-previs](.agents/skills/directordesk-h3-previs/SKILL.md) | DirectorDesk 白模预演与视频参考交接 |
+| 写、改或转换可以粘贴的 MiniMax H3 提示词 | [`$h3-visual-prompting`](.agents/skills/h3-visual-prompting/SKILL.md) |
+| 从创意、剧本到完整导演分镜，或根据样片找问题 | [`$short-video-supervisor`](.agents/skills/short-video-supervisor/SKILL.md) |
+| 检查、维护或发布这套技能 | [维护规范](MAINTENANCE.md)与[项目状态](PROJECT_STATUS.md) |
 
-具体调用示例和协作关系见[技能入口与使用说明](.agents/skills/README.md)。
-
-日常视频任务按[统一导演执行计划](.agents/skills/short-video-supervisor/references/execution-plan.md)自动选择深度并共享导演状态，无需另行准备白模。维护仓库时先读[维护规范](MAINTENANCE.md)及[项目状态与路线图](PROJECT_STATUS.md)；它们不进入普通提示词创作。
+[全部技能与协作入口](.agents/skills/README.md)涵盖编剧、场面调度和可选的 DirectorDesk 预演。已有 H3 样片或准备试拍时，可用[首次 H3 配对试拍](.agents/skills/short-video-supervisor/references/review-loop.md#首次-h3-配对试拍)复验纸袋交接镜头。

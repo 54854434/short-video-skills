@@ -1,14 +1,11 @@
 # 统一导演执行计划
 
-本页是新写、重写、局部修改和转换的唯一专项路由与复杂度判断入口，由 short-video-supervisor 负责。直接调用场面导演或 H3 时复用同一计划，不另启动第二套总导演流程。下述为 Agent 工作约定，不是已部署的自动调度器。
+本页由 short-video-supervisor 维护，负责任务分级、专项路由和共享状态。场面导演及复杂 H3 任务复用本计划。直接调用 [H3](../../h3-visual-prompting/SKILL.md) 时，纯排版和明确的简单单镜可按 L0/L1 原则直接完成；出现多镜、复杂动作、素材职责冲突或逐秒交付要求再打开本页。
 
 ## 先完成导演设计，再交付 H3 提示词
 
-本计划默认面向 MiniMax H3 视频生成，最终交付高质量、可直接用于实际工作流的 H3 提示词；导演先确定观众体验、戏剧变化和视听表达，再把决定转成 H3 官方正文，并按本项目真实接入方式封装 1160。提示词格式不能反向决定故事和导演意图，但流程也不能停留在内部导演设计。只有用户明确要求导演方案-only、剧本/研究/审片，或指定其他模型时，才改变最终交付。
+先定观众体验、戏剧变化和视听方案，再按下方交接门控转成实际交付。简单场面可把观众要看懂的变化、用户锁定项和实际制作风险压成一句导演判断。遇到会实质影响创意或交付的未知条件时再核对。
 
-复杂度允许合并思考，不允许跳过导演判断。内部判断至少能回答：观众此刻需要看懂/感受什么；人物或局势发生什么变化；哪一个视听选择最能表达它；用户锁定了什么；当前制作条件下有什么风险。L1 可将这些压成一条导演命题，L2/L3 再按需要展开，不要求每次填写表格。
-
-在用户授权范围内，导演应作出明确的首选决定，而不是把所有方案都推给用户。只有不同选择会实质改变故事、角色、风格、成本或交付，且无法从委托合理推断时才提问。评判优先看作品是否成立：叙事信息是否清楚、情绪和节奏是否有效、表演与镜头是否表达同一意图、空间/动作/声音/剪辑是否形成因果、制作路径是否可行；不以提示词长度、术语数量或检查项数量代替质量。
 ## 先分任务，再选择执行深度
 
 | 级别 | 典型任务 | 内部产物与验收 |
@@ -40,7 +37,7 @@
 
 1. 调度者只做一次意图分类、等级选择和专项路由。实际打开所需资料或其相关章节，记录采用的具体设计决定，而非仅列技能名。
 2. 在共享状态中做专业设计及冲突检查，再按[成稿流程](../../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)选择对应深度。复杂任务保持逐拍对应；简单任务允许合并中间稿，不省掉用户要求及可见因果。
-3. 面向视频生成的任务默认由 H3 Skill 负责最终适配，交付[官方正文与本机交付](../../h3-visual-prompting/references/h3-formats.md#从官方正文到本机交付)规定的 H3 正文及实际需要的 1160 封装；用户明确指定其他模型时按其真实格式处理，不把 H3 标签和槽位套到其他模型。真实引用才绑定。只有用户明确只要导演方案或自行编写 H3 提示词时，才不做模型编译。
+3. 视频生成默认由 [H3 提示词技能](../../h3-visual-prompting/SKILL.md)按实际入口交付；用户指定其他模型时依其格式。用户只要导演方案、剧本、研究或审片，或明确自己写词时，交付相应成果。
 4. 调度者对实际交付正文做[统一终审](review-loop.md#第二轮只从实际生效的正文重建画面)，对局部任务做范围/差异核对。发现失败先回负责状态或具体句子修复，再检查受影响项；不重复启动整套流程。具备工具时运行对应结构或差异检查，不声称语义和成片已经由程序验证。
 5. 交付用户要的结果，内部记录仅在用户要求时展示。研究日志、测试集、预演及维护规范不进入普通创作，除非实际任务触发。对话内无执行工具时如实标注检查范围。
 
@@ -57,7 +54,7 @@
 | 表面质感、衣发动态、天气及特效融合 | [材质与动态表面](../../video-scene-direction/references/material-and-surface-behavior.md)，必要时结合[特效融合](../../video-scene-direction/references/vfx-design.md#特效与镜头的融合检查)；区域表面、附着、接触、深度及实际状态 |
 | 材质、光色、风格或视觉主次 | [画面美术与渲染](../../video-scene-direction/references/look-design.md)；实际光源、色值、表面响应和观看重点 |
 | 简单单人、固定机位、写真 | [创意增强](../../video-scene-direction/references/prompt-enhancement.md#一句话创意的自动增强)，按需要补[真人表演](../../video-scene-direction/references/live-action-performance.md)；可见动作和收势 |
-| 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)；关键站位、路径、切点和状态 |
+| 多人、同场多镜、走位或复杂运镜，即使还未出错 | [空间推演](../../video-scene-direction/references/spatial-continuity.md)先建立共同空间，再按需打开[人物走位](../../video-scene-direction/references/performance-and-blocking.md)与[摄影切镜](../../video-scene-direction/references/camera-and-cutting.md)核对站位、路径、切点和状态。特殊机位、运动与时间效果见[拍摄技法速查](../../short-video-production/references/camera-and-editing.md#特殊机位运动与时间效果) |
 | 起停、转身、持物、递接、物体状态变化 | [动作速度与惯性](../../video-scene-direction/references/action-direction.md#动作时间速度曲线与惯性)、[道具恒存](../../video-scene-direction/references/performance-and-blocking.md#关键道具的恒存支撑与归属)；支撑、运动阶段、归属与收势 |
 | 多人共同搬运、推拉、扶持或持续承重接触 | [多人共载与受力反馈](../../video-scene-direction/references/action-direction.md#多人共载接触约束与受力反馈)；共享物体轨迹、握点、支撑变化与接触反馈 |
 | 第一人称、手机实拍、自拍或固定摄录 | [真实摄录行为](../../video-scene-direction/references/camera-and-cutting.md#第一人称视角与真实摄录行为)；操作者、设备、手、实际视点与必要光学响应 |
