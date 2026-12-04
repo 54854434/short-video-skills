@@ -11,7 +11,7 @@ description: 专门编写、保真转换和局部修订 MiniMax H3 视频提示�
 2. **从实际输入选模式。** 先打开[模式表](references/h3-formats.md#选择提示词模式)。纯文字走 T2VA；实际接入开场、首尾、结尾帧时分别走 I2VA、FL2VA、L2VA；需要从素材借身份、场景、表演、构图或声音时走入口支持的 Ref2VA。按[官方正文与本机交付](references/h3-formats.md#从官方正文到本机交付)打开相应 MiniMax 指南。素材编号按实际输入填，语义构图参考和节点帧约束按[素材职责与运行环境预检](references/h3-formats.md#素材职责与运行环境预检)核对。锁定素材缺失或组合未经确认时，说明哪项待接入或待确认。
 3. **按目标入口输出。** 用户只要正文或指定原生节点时，交付可直接粘贴的模型正文。本项目常规生成默认交付[完整 1160 分段块](references/h3-formats.md#适配本机-1160)。正文承载实际声画，外层供调度。以实际工作流核对时长、画幅、模型预设与槽位。
 
-明确的原样排版和单场简单单镜可直接处理，按 L0/L1 原则保护原文或用简明的起中收。复杂接触、多镜、参考职责冲突或明确要求逐秒稿时，用[统一导演执行计划](../short-video-supervisor/references/execution-plan.md)选择专项和深度。已有导演方案时复用同一份安排，L2/L3 用[四阶段成稿](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)。
+纯排版和低风险的简单场面可按 L0/L1 直达。单镜只确定镜数，深度按[统一导演执行计划](../short-video-supervisor/references/execution-plan.md#先分任务再选择执行深度)判断。用户明确要细写，或镜内有相互依赖、容易漏掉的关键要求，即使一镜到底也按 L2 处理；局部修改只升级受影响的事件及接点。已有导演方案时复用同一份安排，详细设计沿用[四阶段成稿](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)。
 
 ## 把导演意图写进实际镜头
 
@@ -34,4 +34,4 @@ description: 专门编写、保真转换和局部修订 MiniMax H3 视频提示�
 | 接触声、材质或声源错配 | [拟音与声学设计](../video-scene-direction/references/foley-and-acoustic-design.md) |
 | 样片问题或试拍对照 | [样片反馈](../short-video-supervisor/references/review-loop.md#拿到样片后) · [首次 H3 配对试拍](../short-video-supervisor/references/review-loop.md#首次-h3-配对试拍) |
 
-按[成稿倒查](../short-video-supervisor/references/review-loop.md#从成稿倒查镜头)核对实际送模正文。T2VA 和 Ref2VA 可用[格式检查器](references/h3-formats.md#检查器可选参数与回归测试)，有改前改后两版时按[局部修改与版本对照](../short-video-supervisor/references/review-loop.md#局部修改与版本对照)。交付以用户要的成稿为主，按需要另列待确认的接入条件。
+按[成稿倒查](../short-video-supervisor/references/review-loop.md#从成稿倒查镜头)逐项把锁定要求对回实际镜头句或声音字段。摄影、表演、画内内容、材质、参照、状态继承或声画触发只在与本场相关时展开，以生效句齐全为准。逐秒表和中间稿按任务需要使用，最终交付以用户要求为准。T2VA 和 Ref2VA 可用[格式检查器](references/h3-formats.md#检查器可选参数与回归测试)，有两版时按[局部修改与版本对照](../short-video-supervisor/references/review-loop.md#局部修改与版本对照)。

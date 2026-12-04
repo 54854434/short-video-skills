@@ -155,6 +155,27 @@ non_diegetic_music: N/A
 - **B** 将声景行替换为 `overall_soundscape: Continuous rain against the window, softer beneath A's line and back to its prior level after the line ends.`
 - **试听** 听清 A 只说一次完整原句，句中仍能听到低层雨声，句后雨声恢复；切点不变，B 听完才抬眼，闭唇且无发声。若只能看画面，声音记为无法判断。
 
+## 单镜细节覆盖
+
+固定输入（纯文本 T2VA，10 秒，竖屏，只交模型正文）：细写连续近景跟拍递杯。跟住唯一的琥珀釉陶瓷杯，镜头从浅色白蜡木桌高度观察。递杯者右手与接杯者左手在交接时都要清晰可见，左手承担杯子重量后右手才放。接杯者把杯降到裸木面，触桌只响一次，杯站稳后左手才松。随后才回抬转焦到接杯者的闭唇微笑，杯留在画面下沿，直立静止到结尾。全程无对白、无配乐。
+
+人工静态对照：`6614987` 先读执行计划，按重要接触及触发关系选 L2。按 `d7f6404` 完整读也能选 L2，但入口未明示单镜内其他细节的升级条件。为检验误走简写的风险，另手写「递杯、放稳、抬镜见笑」的缩写稿，两稿均过格式检查。缩写保住单镜、材质、一次触桌声和静默，却无法从正文确认下表中四组时序或持续状态。这里比较的是人工走查和故意压缩的反例。
+
+```text
+integrated_multimodal_description: [Shot 1] In one continuous vertical close shot at table height, the camera follows a single amber-glazed ceramic cup over a pale ash-wood table. The giver extends it in her right hand. The recipient reaches for it with his left hand. Keep both hands and the cup clearly in frame and in focus as his left hand takes its full weight. Only then does her right hand let go. The camera follows the cup down to the bare wood. Its base makes one soft ceramic-on-wood tap at contact. He keeps his left hand on the cup until it stands upright and steady, then releases it. Only after release does the camera tilt up and shift focus to his closed-mouth smile. The same cup remains upright and motionless at the lower edge of the frame through the end. Both stay silent.
+overall_soundscape: Quiet room tone with the single soft cup-to-wood tap at contact.
+non_diegetic_music: N/A
+```
+
+| 逐项倒查 | 简写反例漏掉的内容 | 上方正文的生效位置 |
+| --- | --- | --- |
+| 左右手、清晰入画和接稳再放 | 只写有人把杯递给另一个人 | 第一镜交接句标明右手递、左手承重、双手清晰，承重后右手才放 |
+| 杯站稳才松左手 | 只写把杯放直 | 第一镜落杯后仍扶着，直立稳定后才松手 |
+| 回抬和转焦触发 | 只写抬镜看见笑容 | 第一镜在松手后才抬镜及转焦，落到闭唇笑 |
+| 同杯尾态 | 只写放桌 | 第一镜同一杯留在画面下沿，直立、静止至结尾 |
+
+交付范围哨兵沿用固定调度 R03（猫看雨可简明直达）和 R01（纯排版逐字保留）。P01 继续用原配对及记录卡。格式程序只验证结构，这些生效句的覆盖由人工倒查，模型是否执行仍待样片。
+
 ## 纵向成稿验收：O01 与 V04（2026-12-01）
 
 基线 `d7a3c7a76ea0e546227fdd30b6a53a76c22cfb93`。本次从统一入口走至 T2VA/1160 完整交付，人工执行一次 L2 设计及正文反查；不是独立 Agent 自动路由、实际节点穿透或成片验证。固定输入仍见原 O01、V04，10 秒、9:16、纯文字、无画外音乐；素材槽皆为空。选择具体外观、场景、光线与拍法属于测试导演新设计，不是用户锁定项。下述代码块是可复验的独立候选，不取代原固定输入，也不是成片最优模板。
