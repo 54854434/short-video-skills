@@ -258,7 +258,7 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 
 用户澄清：「提示词我自己写」指用户本人使用仓库的 H3 视觉提示词 Skill 来制作 H3 视频生成提示词；不是要停用、排除或停止维护 H3 Skill。故 H3 Skill 仍是本项目视频生成工作流的核心入口：负责用户创作过程中的模型格式、素材职责与实际 1160 交付；专业导演、角色设计、摄影、动作、声音和剪辑 Skill 为其提供可用的创作知识。后续维护继续优化 H3 及其上游专业 Skill，但不把用户这句理解为要求助手代写某条具体成片提示词，也不将 H3 Skill 从维护范围剔除。上一条「不再改 H3 提示词 Skill」仅描述当时那一轮的修改范围，不是长期项目禁令。
 
-本轮研究 Animation Mentor 关于身体语言、姿态可读性、主姿态简化、次级动作节奏和微停顿的资料，以及 calesthio/generative-media-skills 的 performance-direction Skill（Blob `a865954eed5210609dbe263e16c26087aa888fdb`）。在 `video-scene-direction/references/performance-and-blocking.md` 增加「表演主姿态、次级动作与静止节拍」，将角色目标/阻力/策略变化转为可见表演，区分主姿态、身体连接、次级动作和可选微停顿，按景别、非人形体与目标机位检查剪影/动作线/负空间。通过 `short-video-supervisor/references/execution-plan.md` 加入跨媒介表演路由，供 H3 提示词流程按需调用；不新增 H3 字段或默认加载全部研究资料。证据与来源边界见[技法记录](.agents/skills/short-video-production/references/technique-findings.md#角色表演的主姿态次级动作与可读性2026-12-02)。
+本轮研究 Animation Mentor 关于身体语言、姿态可读性、主姿态简化、次级动作节奏和微停顿的资料，以及 calesthio/generative-media-skills 的 performance-direction Skill（Blob `a865954eed5210609dbe263e16c26087aa888fdb`）。在 `video-scene-direction/references/performance-and-blocking.md` 增加「表演主姿态、次级动作与静止节拍」，将角色目标/阻力/策略变化转为可见表演，区分主姿态、身体连接、次级动作和可选微停顿，按景别、非人形体与目标机位检查剪影/动作线/负空间。通过 `short-video-supervisor/references/execution-plan.md` 加入跨媒介表演路由，供 H3 提示词流程按需调用；不新增 H3 字段或默认加载全部研究资料。证据与来源边界见[技法记录](.agents/skills/short-video-production/references/technique-findings.md#角色表演的主姿态节奏层次与可读性2026-12-02)。
 
 手工反例审查写实对话近景、动画/CG 中景、非人/受限面部角色、舞蹈/高速动作、固定机位产品展示和夸张卡通；没有强制所有媒介增加表演动作或插入静止。未执行 H3/ComfyUI、动画软件、独立 Agent、真人拍摄或盲评，没有实际成片质量提升数据。下一步有真实样片时，按同一工作流、参考和种子，对照「情绪词/动作堆叠」与「主姿态+策略转折+必要次级动作」；没有样片不声称 H3 遵循率提升。仅修改既有表演专项、执行路由、技法记录及本状态，不改用户提示词、H3 格式、素材槽位、检查器或固定回归。
 

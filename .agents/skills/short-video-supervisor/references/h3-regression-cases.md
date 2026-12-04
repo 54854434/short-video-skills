@@ -21,7 +21,7 @@ S01/S02/C01/C02/E01 重点回归空间与摄影；F01/F02 回归上轮声学；D
 
 ## 第二批专项任务
 
-沿用第一批的测试入口、时长及无参考输入条件，另记以下三个任务，不覆盖原 8 个案例。以下为固定用户输入及验收项；O01 完整文字候选见本页纵向成稿验收，其余 A/B 正文及实际样片仍待建立。均为纯文字方案，不要求白模。
+沿用第一批的测试入口、时长及无参考输入条件，另记以下三个任务，不覆盖原 8 个案例。O01 完整文字候选见本页纵向成稿验收，M01 和 P01 正文见[单变量诊断与回归样例](#单变量诊断与回归样例)。均为纯文字候选，实际样片待验证。
 
 | ID / 能力 | 固定用户输入 | 必须保留及检查证据 | 常见失败 |
 | --- | --- | --- | --- |
@@ -111,6 +111,49 @@ non_diegetic_music: N/A
 ```
 
 观察回广景时窗、沙发、茶几及人物位置是否恢复正确关系，杯子是否仅放下一次。若特写看不到整个空间，不视为场景失败。B 将杯子落点及同侧接镜明确为控制信息；这是空间交接组合写法测试，不证明单独某个词有效。若需要隔离落点和机位两个因素，再分别试。
+
+## 单变量诊断与回归样例
+
+用第一处可见或可听的偏差选题。画框先遮住了接触，就先核对取景，动作是否完成暂记为无法判断。正文已经写清、但成片仍偏离时，把下列改法当作待验证的写法。三组沿用原案例的纯文本 T2VA、10 秒、9:16。A 是合成基线，B 只替换指定的整句或整行。对照条件沿用[同一 H3 工作流的约定](prompt-pair.md#标清反馈要回答的问题)。静态复验可分别保存 A、B，用[格式检查器](../../h3-visual-prompting/scripts/check_h3_prompt.py)核对两版，再按[版本对照](review-loop.md#局部修改与版本对照)确认改动范围。M01、P01 只放行第一镜，D01 只放行 `overall_soundscape`。以下通过条件供审片使用，目前均无生成结果。
+
+### M01 动作没收完
+
+若两步和停步已经拍到，袋子却摆到切黑，先查镜尾是否写了可见的静止状态。只改收势句。
+
+```text
+integrated_multimodal_description: [Shot 1] A vertical locked-off full-body shot in an open room. An adult woman holds a cloth bag in her right hand. She takes two steps toward a chair and comes to a balanced stop beside it. The bag swings gently as she settles.
+overall_soundscape: Quiet room tone with soft footsteps.
+non_diegetic_music: N/A
+```
+
+- **B** 将 `The bag swings gently as she settles.` 替换为 `The bag swings gently as she settles. Its swing gradually dies out, and it hangs still from her right hand through the end of the shot.`
+- **看片** 看见两次落脚，人物在椅旁站稳，袋子仍由右手持有，余摆在尾帧前消失且可见短暂静止。袋子仍在摆、被甩出画面或突然冻结均不通过。
+
+### P01 运镜遮掉交接
+
+若下倾已拍到两只手，但回抬把放手那一拍移出画框，只试回抬的触发点。
+
+```text
+integrated_multimodal_description: [Shot 1] One continuous vertical first-person shot from a phone's rear camera, held in the filmer's right hand. The filmer's partner, an adult woman, stands by a shop display and extends a small paper bag toward the camera. The camera tilts slightly down as the filmer's left hand enters to take the bag. The filmer grips the bag with the left hand, and the woman lets go once the filmer supports it. The camera tilts back up to her face when the filmer's left hand first grips the bag.
+overall_soundscape: Quiet shop ambience and a soft paper rustle during the handoff.
+non_diegetic_music: N/A
+```
+
+- **B** 将最后一句替换为 `The camera tilts back up to her face when the woman has let go and the filmer's left hand alone supports the bag.`
+- **看片** 顺放看见左手接稳、她松手、袋子由左手独立承托，随后镜头才回到她脸上。保留连续第一人称和原轻微下倾，拍摄者的脸和手机不入画。
+
+### D01 环境声盖住对白
+
+若说话人的口型和发声对得上、正常播放时仍听不清原句，只改声景中雨声与对白的相对层次。若原句漏字或复读，先查[对白与静默控制](../../h3-visual-prompting/references/h3-formats.md#对白与静默控制)。
+
+```text
+integrated_multimodal_description: [Shot 1] A vertical medium two-shot of two adults seated at the same table beside a window. A (S1) looks at B and says once: <d>[Chinese] 我到了。</d> B listens with eyes lowered and lips closed. [Shot 2] At 00:05.000, cut to a close-up of B at the same table. After A finishes speaking, B looks up and smiles with lips closed, remaining silent.
+overall_soundscape: Continuous rain against the window at a steady level throughout.
+non_diegetic_music: N/A
+```
+
+- **B** 将声景行替换为 `overall_soundscape: Continuous rain against the window, softer beneath A's line and back to its prior level after the line ends.`
+- **试听** 听清 A 只说一次完整原句，句中仍能听到低层雨声，句后雨声恢复；切点不变，B 听完才抬眼，闭唇且无发声。若只能看画面，声音记为无法判断。
 
 ## 纵向成稿验收：O01 与 V04（2026-12-01）
 
