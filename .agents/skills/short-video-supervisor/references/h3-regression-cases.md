@@ -274,7 +274,7 @@ L2 基线设计：第一镜同侧双人中景，A 说话后右手递杯，B 左�
 
 ### 合成基线正文
 
-将以下完整代码块含末尾换行保存为 baseline.txt。仅为维护测试，不供普通创作读取。
+将以下完整代码块含末尾换行保存为 baseline.txt。仅为维护测试，不供普通创作读取。当前版本可在格式命令中加 `--strict-reference-coverage`。只提供放杯动作的 `<Video 1>` 留在 B 的定义，第二镜用同一主体承接动作。重做越界反例时，把定义中唯一的 `<Video 1>` 改为 `<Video 2>`；下表保存原版运行记录与原样本哈希。
 
 ```text
 [SHOT_START]
@@ -308,7 +308,7 @@ retention_analysis:
 detailed_description:
 Natural live-action, vertical framing, soft fixed window light with gentle reflected fill.
 [Shot 1] A static medium two-shot from the open side of the wooden table in <Subject 3> shows <Subject 1> A on the left with her blue apron and <Subject 2> B on the right. A (S1) says softly in the timbre of <Audio 1>, <d>[Chinese] 给你。</d> She offers one upright white ceramic cup in her right hand. B grips the lower side of the cup with his left hand; A releases only after B supports its weight. B holds the same cup above the tabletop, lips closed.
-[Shot 2] At 00:05.000, the camera cuts to a static medium shot of <Subject 2> B from the same side of the table in <Subject 3>. He still holds the same cup with his left hand. Following only the cup-lowering motion from <Video 1>, he sets the base flat on the wood with one quiet tap, then releases his grip. B glances down at the cup. He stays silent; the cup remains upright and still under the same window light.
+[Shot 2] At 00:05.000, the camera cuts to a static medium shot of <Subject 2> B from the same side of the table in <Subject 3>. He still holds the same cup with his left hand. With his defined cup-lowering motion, he sets the base flat on the wood with one quiet tap, then releases his grip. B glances down at the cup. He stays silent; the cup remains upright and still under the same window light.
 
 overall_soundscape:
 Continuous quiet studio room tone and one ceramic-on-wood tap when the cup touches the table. No additional voices.

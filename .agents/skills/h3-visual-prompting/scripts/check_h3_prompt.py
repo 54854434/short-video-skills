@@ -216,8 +216,8 @@ def check_body(prompt, mode, duration, strict_reference_coverage=False):
         check_retention_markers(fields["retention_analysis"])
         if strict_reference_coverage:
             check_reference_coverage(fields)
-    if mode == "t2va" and re.search(r"<(?:Picture|Video|Audio) \d+>", prompt):
-        raise ValueError("T2VA uses a text-only body. Choose a reference mode for asset tags.")
+    if mode == "t2va" and REFERENCE_TAG.search(prompt):
+        raise ValueError("T2VA uses a text-only body. Choose a reference mode for reference tags.")
     return check_shots(fields[DESCRIPTION_FIELDS[mode]], mode, duration)
 
 

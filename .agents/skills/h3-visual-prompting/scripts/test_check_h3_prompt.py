@@ -35,6 +35,10 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(check_body(T2VA, "t2va", 10), 1)
         self.assertEqual(check_body(REF2VA, "ref2va", 10), 1)
 
+    def test_t2va_rejects_full_reference_labels(self):
+        for kind in ("Subject", "Picture", "Video", "Audio"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "T2VA uses a text-only body"):
+                check_body(T2VA.replace("A cat", f"<{kind} 1>"), "t2va", 10)
 
     def test_strict_reference_coverage_accepts_source_only_picture(self):
         self.assertEqual(check_body(REF2VA, "ref2va", 10, strict_reference_coverage=True), 1)
