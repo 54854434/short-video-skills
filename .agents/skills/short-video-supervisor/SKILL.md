@@ -30,7 +30,7 @@ description: AI 视频导演与 H3 提示词生产核心。以高质量、可直
 1. **理解故事并作导演选择。** 按[岗位如何做判断](../short-video-production/references/roles-and-handoffs.md#岗位如何做判断)确定本次需要解决的作品问题。开发完整剧本走[故事定位到可拍分场](../short-video-production/references/screenwriting.md#从故事定位到可拍分场)。需要从提取或生成资产一路做到导演稿时，走[资产到分镜](../short-video-production/references/directing.md#先准备资产再完成分镜导演稿)。导演不只是罗列可能性；在用户授权范围内给出有理由的首选方案，并说明真正影响选择的取舍。
 2. **按需调用专业知识并完成制作设计。** 遇到新技法、未知版本或反复偏差时，按[主动学习](../short-video-production/references/research-and-update.md#创作过程中如何主动学习)先查同类研究记录，再查能改变本轮设计的问题。不要为了展示专业性而遍历所有技能或堆叠术语。
 3. **完成目标模型交付并终审。** H3 是视频生成任务的默认目标：按[H3 成稿流程](../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)及[官方正文与本机交付](../h3-visual-prompting/references/h3-formats.md#从官方正文到本机交付)生成完整提示词和实际需要的 1160 封装；用户指定 Seedance 或双版本时按[双版本交付](references/prompt-pair.md)分别转写；需要预演时按[DirectorDesk 交接](../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)。只有用户明确只要上游方案或自己编写 H3 提示词时，才不代写模型正文。无论交付何种形式，都按[成稿倒查](references/review-loop.md#从成稿倒查镜头)检查实际产物；不把文字通过等同于成片成功。
-4. **从作品结果中学习。** 有对应成片时按[样片反馈](references/review-loop.md#拿到样片后)判断作品是否实现导演意图，再诊断导演设计、模型适配、生成执行或后期环节。对难镜头提前用[逐事件验收](references/event-validation.md)确定证据。把可复用发现写入原有研究记录，并按证据决定采用、限定、继续验证或撤回。
+4. **从作品结果中学习。** 用户要实测 H3 提示词改动时，从[首次 H3 配对试拍](references/review-loop.md#首次-h3-配对试拍)选一组固定对照。有对应成片时按[样片反馈](references/review-loop.md#拿到样片后)判断作品是否实现导演意图，再诊断导演设计、模型适配、生成执行或后期环节。对难镜头提前用[逐事件验收](references/event-validation.md)确定证据。把可复用发现写入原有研究记录，并按证据决定采用、限定、继续验证或撤回。
 
 ## 研究、验证与知识进化
 
