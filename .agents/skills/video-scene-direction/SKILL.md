@@ -1,6 +1,6 @@
 ---
 name: video-scene-direction
-description: 将一句话创意增强为视频分镜，设计人物站位与走位、真人表演、摄影机运动、正反打与动作接切、奇幻场面、对白时长、音乐与音效。适用于 AI 短剧、漫剧、舞蹈、多人互动，以及借鉴 Seedance 为 MiniMax H3 改写提示词。
+description: 将一句话创意增强为视频分镜，设计人物站位与走位、真人表演、摄影机运动、正反打与动作接切、奇幻场面、对白时长、音乐与音效（video scene direction, camera blocking, action choreography, audio design）。适用于 AI 短剧、漫剧、舞蹈、多人互动，以及借鉴 Seedance 为 MiniMax H3 改写提示词。
 ---
 
 # 视频动作与视听调度

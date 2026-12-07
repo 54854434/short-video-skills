@@ -4,6 +4,16 @@
 
 新增记录写下日期、问题、适用入口和设置、来源及定位、看见或听见了什么、本机试法和通过条件、当前状态。能对照时记样片标识、时间码、原本通过的项目及新结果。看不到关键画面或听不到音轨的项目记「无法判断」。模型或本机工作流更新时，优先复查依赖该版本的结论。
 
+## 快速导航索引（按主题跳转）
+
+| 主题域 | 收录条目（按需读对应锚点，勿全文扫读） |
+| --- | --- |
+| H3 格式、直达写词与生产调度 | [H3 提示词编译、素材预检与语义终审](#h3-提示词编译素材预检与语义终审) · [WenWu 镜头观察、表演肌理、全片视听与生产调度](#wenwu-镜头观察表演肌理全片视听与生产调度) · [Prompt Standardizer](#prompt-standardizer低歧义微事件与视频逆向重建) · [2026-12-06 直达写词质感与运镜声画](#h3-直达写词质感官方运镜词表与三层立体声对齐2026-12-06) |
+| 角色、美术、材质与空间 | [通用角色造型与视觉审美](#通用角色造型巨构生物与视觉审美) · [生产美术、动态构图与色彩脚本](#生产美术动态构图服装与色彩脚本) · [材质、毛发、天气及特效](#材质表面毛发织物天气及特效融合) · [衣发饰品重叠运动](#衣发饰品与服饰附属物的重叠运动及接触2026-12-02) · [场景纵深分层与焦点交接](#场景纵深分层摄影路径与焦点交接2026-12-02) · [空间连续性与摄影调度](#文生视频空间连续性与摄影因果调度) |
+| 动作、表演与摄影试法 | [动作速度、物件恒存与摄录](#动作速度物件恒存与真实摄录行为) · [单次冲击、反作用与受力链](#单次冲击反作用与受力链2026-12-02) · [表演主姿态与节奏层次](#角色表演的主姿态节奏层次与可读性2026-12-02) · [甩镜 / 环绕 / 微表情 / 分段接点排查](#甩镜停在原对象或运动太小) |
+| 声音、配乐与故障定位 | [Foley 视听因果](#prompt-workbench-属性覆盖与-foley-视听因果) · [听觉视点与声音叙事](#听觉视点与声音叙事2026-12-01) · [配乐主题发展](#电影配乐主题发展声画同步与无参考音频2026-12-02) · [配音表演与 ADR](#配音表演声音身份与-adr2026-12-02) · [声音透视、音效与角色声音](#声音透视原创音效与混音2026-12-02) |
+| 大型历史对照档案（2026-12-01..02） | [六专业与十领域上下文负荷研究](#六专业综合导演表现力研究2026-12-01) · [无参考布景 / 多人 / 复杂部件对照](#无参考图的布景重建与反向机位对照2026-12-02) |
+
 ## H3 提示词编译、素材预检与语义终审
 
 - **来源核对，2026-12-01。** 阅读 [minimax-h3-opencode-skills 的总导演](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-creative-director/SKILL.md)、[多镜规划器](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-multishot-planner/SKILL.md)、[审查清单](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-prompt-reviewer/references/validation-checklist.md)、[参考规则](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/skills/minimax-h3-reference-video-prompt/references/reference-rules.md) 和 [验证脚本](https://github.com/unknowlei/minimax-h3-opencode-skills/blob/main/tests/validate-skills.ps1)，并与 [MiniMax 官方全参考格式](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt) 对照。对方的核心贡献是流程门槛、镜头状态交接、模式及语义清单。其 PowerShell 脚本检查文件结构、字符串约束与 JSON 测试样本，并未运行 AI 路由或视频生成，不能证明其提示词提升成片质量。
@@ -147,7 +157,7 @@
 ## 从参考作品提炼写法时，提示词长度与输入变化混在一起
 
 - **公开证据，2026-11-28。** B 站创作者文章公开了多种简版、长版提示词的结果标签，其中一些同时更换了模型、首尾帧或提示词内容。本轮阅读了原文、配图说明与作者复盘。对照可用于找叙事及动作问题，单凭这些组别无法确认 H3 的最适合长度。[B 站作者的跨模型创作记录](https://www.bilibili.com/opus/1133522494599200769)
-- **本机试法。** 先固定同一批可验收事件、素材和入口，A 用简洁时序，B 只把动作或环境因果逐拍写开。检查哪条必要事件在何时清楚出现，原有镜头变化、角色辨识和声画是否保住。组别共用同一配对种子，合并更换提示词和素材的成片另列新版基线。方法见[一句话增强对照](../../short-video-supervisor/references/review-loop.md#比较一句话增强的收益)。
+- **本机试法。** 先固定同一批可验收事件、素材和入口，A 用简洁时序，B 只把动作或环境因果逐拍写开。检查哪条必要事件在何时清楚出现，原有镜头变化、角色辨识和声画是否保住。组别共用同一配对种子，合并更换提示词和素材的成片另列新版基线。方法见[一句话增强对照](../../short-video-supervisor/references/sample-review.md#比较一句话增强的收益)。
 
 ## 微表情的锚定词和部位顺序
 
@@ -169,11 +179,11 @@
 ## 镜头可生成性与重剪后的接点复查
 
 - **已采用审查方法，2026-11-28。** Director Agent 分别评估镜头叙事价值和单次生成负荷。Diffusers MiniMax H3 项目报告了 15 次提示词生成对照，时间分配是此样本中可检测的主要错误，其中一部分来自原台词本来就超出给定镜头时长。实验评估的是提示词助手，视频质量需另验。把并发动作和台词可用窗口写进[生成前审查](../../short-video-supervisor/references/event-validation.md#生成前检查提示词)。 [Director Agent 可生成性](https://github.com/SHIFT-R/director-agent/blob/main/references/generation-feasibility.md) · [Diffusers MiniMax H3 技术报告](https://github.com/animede/Diffusers_minimax-h3/blob/main/docs/internal/TECHNICAL_REPORT.en.md#10-llm-prompt-enhancement-and-its-quality-assurance)
-- **已采用接点版本核对，2026-11-28。** InkToFilm 的公开成片案例展示了从上一个已选片段截帧续拍，以及把审查结论指到具体画面。Film Production Skills 将选用片段与实际素材和源区间对应。把可复用的做法缩成[换片后的接点复查](../../short-video-supervisor/references/review-loop.md#拿到样片后)。公开样片采用 H3 Max，作为审片与素材追踪方法的参考。 [InkToFilm 提示词](https://github.com/yingwang/inktofilm/blob/main/examples/great-havoc-in-heaven/prompts.md) · [InkToFilm 审片报告](https://github.com/yingwang/inktofilm/blob/main/examples/great-havoc-in-heaven/report/index.html) · [Film Production Skills](https://github.com/zhangzhangco/film-production-skills/blob/main/README.md#7-review-and-assemble)
+- **已采用接点版本核对，2026-11-28。** InkToFilm 的公开成片案例展示了从上一个已选片段截帧续拍，以及把审查结论指到具体画面。Film Production Skills 将选用片段与实际素材和源区间对应。把可复用的做法缩成[换片后的接点复查](../../short-video-supervisor/references/sample-review.md#拿到样片后)。公开样片采用 H3 Max，作为审片与素材追踪方法的参考。 [InkToFilm 提示词](https://github.com/yingwang/inktofilm/blob/main/examples/great-havoc-in-heaven/prompts.md) · [InkToFilm 审片报告](https://github.com/yingwang/inktofilm/blob/main/examples/great-havoc-in-heaven/report/index.html) · [Film Production Skills](https://github.com/zhangzhangco/film-production-skills/blob/main/README.md#7-review-and-assemble)
 
 ## 对照提示词增强规则与保留可复验版本
 
-- **已采用对照与记录方法，2026-11-28。** Prompt Optimizer 仓库的对照 Skill 用已配置的模型测试文本候选，固定共用输入并保存原始结果和个别失败。产品的收藏还能保留变量、示例与来源。迁移到[增强对照](../../short-video-supervisor/references/review-loop.md#比较一句话增强的收益)时，分别检查写词结果和实际 H3 样片，保留能复跑的正文、素材和版本。仓库页面另列视频工作区，具体视频入口及模型接入能力按对应工作流验证。 [对照 Skill](https://github.com/linshenkx/prompt-optimizer/blob/develop/.agents/skills/prompt-optimizer-compare/SKILL.md) · [新版 MCP 操作与请求字段](https://github.com/linshenkx/prompt-optimizer/blob/develop/docs/user/desktop-mcp.md#优化测试评估与比较) · [变量与示例保存](https://github.com/linshenkx/prompt-optimizer/blob/develop/releases/v2.9.6.en.md)
+- **已采用对照与记录方法，2026-11-28。** Prompt Optimizer 仓库的对照 Skill 用已配置的模型测试文本候选，固定共用输入并保存原始结果和个别失败。产品的收藏还能保留变量、示例与来源。迁移到[增强对照](../../short-video-supervisor/references/sample-review.md#比较一句话增强的收益)时，分别检查写词结果和实际 H3 样片，保留能复跑的正文、素材和版本。仓库页面另列视频工作区，具体视频入口及模型接入能力按对应工作流验证。 [对照 Skill](https://github.com/linshenkx/prompt-optimizer/blob/develop/.agents/skills/prompt-optimizer-compare/SKILL.md) · [新版 MCP 操作与请求字段](https://github.com/linshenkx/prompt-optimizer/blob/develop/docs/user/desktop-mcp.md#优化测试评估与比较) · [变量与示例保存](https://github.com/linshenkx/prompt-optimizer/blob/develop/releases/v2.9.6.en.md)
 
 ## 观众知情差与信息节奏（2026-12-01）
 
@@ -292,7 +302,7 @@
 
 ### 综合取舍与实际文字证据
 
-以上为 E1/E2 专业经验、源码和有限理论推断；没有发现新的生产规则缺口。本轮实质增量是维护档案内的[正文精简与原创场景对照](../../short-video-supervisor/references/h3-regression-cases.md#研究转写与有效信息对照2026-12-01)：O01 原 A、保留独有信息的 B、故意删掉因果控制的 C，以及独立新原创《交班》。原版格式检查器在临时目录实际对四份完整 1160 文件全部退出 0；A/B/C 仅可比正文字符/空白分词，不是 token 计数。人工检查发现 C 虽更短且通过程序却丢失关键共享承托和先承托后撤手条件；B 保留动作、身份、光声、切点与结果。B 是编辑者明确设计的选择性改写，并非两个不同版本 Skill 独立生成的 A/B，不能将长度差归因为新增 Skill。原创《交班》完成完整候选和两种构图思路比较；导演选择属于假设，不是观众实测。实际 H3 运行、独立 Agent 加载负担、审美盲评仍缺失。只增加维护资料，运行时生产入口、专项文件、路由、代码和原固定案例全部保持字节不变；普通创作不读取整份研究档案。后续在有独立执行条件时固定写词模型/设置与输入，记录实际加载路径及输出，再决定是否合并、缩减或改写生产规则；无新证据不继续扩大。
+以上为 E1/E2 专业经验、源码和有限理论推断；没有发现新的生产规则缺口。本轮实质增量是维护档案内的[正文精简与原创场景对照](../../short-video-supervisor/references/h3-regression-archive-2026-12.md#研究转写与有效信息对照2026-12-01)：O01 原 A、保留独有信息的 B、故意删掉因果控制的 C，以及独立新原创《交班》。原版格式检查器在临时目录实际对四份完整 1160 文件全部退出 0；A/B/C 仅可比正文字符/空白分词，不是 token 计数。人工检查发现 C 虽更短且通过程序却丢失关键共享承托和先承托后撤手条件；B 保留动作、身份、光声、切点与结果。B 是编辑者明确设计的选择性改写，并非两个不同版本 Skill 独立生成的 A/B，不能将长度差归因为新增 Skill。原创《交班》完成完整候选和两种构图思路比较；导演选择属于假设，不是观众实测。实际 H3 运行、独立 Agent 加载负担、审美盲评仍缺失。只增加维护资料，运行时生产入口、专项文件、路由、代码和原固定案例全部保持字节不变；普通创作不读取整份研究档案。后续在有独立执行条件时固定写词模型/设置与输入，记录实际加载路径及输出，再决定是否合并、缩减或改写生产规则；无新证据不继续扩大。
 
 ## 无参考图的布景重建与反向机位对照（2026-12-02）
 
@@ -502,3 +512,19 @@ B 的第二段实际字段（原创）：`non_diegetic_music: Soft felt piano at
 - 主体沿纵深移动：持续跟焦不误写成叙事性焦点交接；摄影机平移与焦点变化分别判断。
 
 **验证边界。** 本轮完成外部专业资料定向阅读、现有规则差异审计、文本补充、路由及反例检查；发布后结构复核发现「摄影距离与人物关系」标题和原正文被新焦点章节隔开，已在提交 `4ffe79138f6337e1edf06143a2d66de8edcbe7e6` 将原正文恢复到原标题下，并复核章节顺序；此修正未改原摄影内容或 H3 格式。未执行 H3/ComfyUI、实体摄影、镜头测试、独立 Agent 或观众盲评。没有实际生成质量、空间一致性、焦点遵循率或观众注意力数据。下一步有样片时固定场景/人物/动作/机位路径和生成设置，对照「只写电影感/三层形容词」与「分层职责+可见遮挡/视差+必要焦点交接」；逐帧记录近远地标相对运动、首次揭示、清晰面变化和主动作可读性。若无样片，不把导演原则宣称为 H3 已验证控制能力。
+
+
+## H3 直达写词质感、官方运镜词表与三层立体声对齐（2026-12-06）
+
+- **本轮问题定位。** 检查本机 1160 `skills_1160.py` 实际加载切片（仅自动加载 `h3-visual-prompting/SKILL.md` 与 `references/shot-enhancement.md`，单文上限 `32 * 1024` 字节）及直接写词入口，发现其偏重交付结构、切点、槽位与防错清单，而缺少可直接执行的画面质地与声画细化约束：未内置 MiniMax 官方 12 类运镜词表及幅度/速度省略规则，缺少「光源方向/软硬/冷暖 + 表面材质反差 + 副运动 + 物理化情绪」替代空词的方法，`T2VA/I2VA/FL2VA/L2VA` 也缺少细节密度基线与 `overall_soundscape`/`non_diegetic_music` 的具体句式要求，导致直接生成正文易退化为语法合法但画面发干的骨架句。
+- **在线公开与官方核对（E1/E2，未运行外部代码或成片生成）。**
+  - MiniMax 官方提示词仓库 [h3-prompt-writing](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md)、[base-en.txt](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt) 与 [ref-en.txt](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt)：核实 §3 三类关键帧叙事曲线（`I2VA` 首帧锚定递进、`FL2VA` 单镜缩小差异落回尾帧、`L2VA` 前置兼容收束至末图）、§4.3 官方 `Motion type + Amplitude + Speed` 词表（区分 `Push/Pull` 与 `Zoom`，省略中等幅度/速度）、§4.6–4.7 `overall_soundscape`（1–4 句，非显式纯静音不写 `N/A`）与 `non_diegetic_music`（1–3 句写乐器/节奏/动态，不用抽象情绪词）、以及 `Ref2VA` 生成任务 `350–500` 英文词常态范围。
+  - [ComfyUI MiniMax H3 Prompt Guide](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)（E2）：确认把运镜自然嵌进动作句（不堆砌句末标签）、开场先行建立光源/气氛、以及区分画内引号原字与 `<d>` 人声标签的官方要点。
+  - 公开 Seedance 2.0/2.5 提示词工程资料与官网方法综述（火山方舟 / BytePlus / fal.ai 指南摘要，E1/E2）：交叉印证用实际光源方向、冷暖对比、材质响应与具体物理音效取代 `cinematic`/`dramatic` 等无效形容词。
+- **采用与落点（未复制下游复杂调度）。** 直接补强 `.agents/skills/h3-visual-prompting/SKILL.md`、`.agents/skills/h3-visual-prompting/references/shot-enhancement.md`、`references/h3-formats.md` 及 `references/camera-control.md`（修正其末段英语对照并与官方运镜语法对齐）；保持 `SKILL.md` 与 `shot-enhancement.md` 远低于 1160 `32 KB` 单文档上限，不跨目录在 `short-video-supervisor/SKILL.md` 重复维护同一套规则。在 [回归案例](../../short-video-supervisor/references/h3-regression-cases.md#t2va-提示词质感与声画密度升级回归2026-12-06) 新增同输入雨夜敲门 T2VA 平庸稿 vs 升级稿对照与格式检查。
+- **验证边界（E3 静态通过，E4 未测）。** 完成正文对比与全仓检查/单元测试，未执行 ComfyUI 渲染、Qwen3-VL/H3 模型前向或真人盲评；不宣称已实测提升出片画质或动作遵循率。实际有样片条件时，固定种子、步数、分辨率与参数，将「同输入旧写法」与「新增光影材质/副运动/官方运镜/具体声景音乐」成对出片比较首中末帧及 32 kHz 音轨。
+
+## V10 源码校准与首次 15s 9:16 Ref2VA 实跑观察（2026-12-06..07）
+
+- **本地代码核对（E1）：** 实际读取本机 `ComfyUI-JZL-MiniMax-H3`（`nodes_short_drama_creator.py`、`sheding/ref_compile.py`、`sheding/creator_shot_rules.py`、`support_llama/presets/minimax_*.py`）及 `ComfyUI/comfy/text_encoders/minimax.py`：确认 V10 `短剧创作` 节点时长支持 `4–20` 秒步进、已移除参考视频输入（仅吃图+音）、穿透模式按 `类型+字母` 精确查槽（不翻译 `@槽位`）、`AUDIO_INSTRUCTION` 合法前缀包含 `音色/配乐/念白`、官方 `<Audio N>` 定义行不写主观音色词、以及 `[Shot 1]` 段首留 ~1 秒画面铺垫再出现 `<d>`。据此修补 `check_h3_prompt.py`、`ref2va-dialogue-1160.txt`、`h3-formats.md` 与 `h3-batch-production.md`，并将 `h3-regression-cases.md`（102 KB → 37 KB）与 `review-loop.md`（37 KB → 25 KB）按冷档案与样片复盘拆出 [2026-12 纵向回归档案](../../short-video-supervisor/references/h3-regression-archive-2026-12.md) 与 [样片复盘与配对试拍](../../short-video-supervisor/references/sample-review.md)。
+- **单次 Ref2VA 实跑观察（E4，未做配对对照）：** 在本机 RX 9070 XT（16 GB VRAM / 24 GB RAM）使用 `Minimax-h3_Singularity_ref2va_v2_pruned_int8` + `pika_h3_flex_ref2va_v1_bf16`（1.0）+ `qwen3vl_32b_minimax_h3_int8_convrot` + `lcm/simple` 6 步运行 15 秒 9:16 `608×1056`（种子 `9096939865490935105`，耗时 `00:17:33`）：① 复合“上大头特写+下无头三视图”参考拆开映射后，身份、发卡、呆毛与赤足造型保住未分裂；② 四处可见偏差触发后续规则补入——`[Shot 2]` 同写头脚全入画与水线起幅 `Pedestal Up` 致 `06.25s–07.5s` 裁头、`[Shot 3]` 闭唇写在后句致 `10.0s` 首帧微张嘴、`[Shot 1]` 5.5 秒叠运镜+水涌+抬足滴水致 `03.5s` 趾间微粘连、以及 24 GB 内存跑 362 帧用 `int8_convrot`（25.3 GiB）换页耗时过长。以上均属于一次生成观察，音轨仅通过 `ffprobe` / `volumedetect` 验证非静音（32 kHz 立体声，均值 `-33.7 dB`）而未实听；新增 P1 规避规则与 `P01` 纸袋 A/B 均待同条件配对成片验证。

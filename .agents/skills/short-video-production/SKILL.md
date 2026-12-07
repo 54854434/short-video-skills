@@ -1,6 +1,6 @@
 ---
 name: short-video-production
-description: 为抖音、B 站做原创短视频、单元剧与连载短剧的热点选题、编剧、导演、ComfyUI 分镜和投稿运营。适用于现查各垂类热榜、老梗翻红、角色与系列设定、原创样片、数据复盘和红果短剧合作准备。
+description: 为抖音、B 站做原创短视频、单元剧与连载短剧的热点选题、编剧、导演、ComfyUI 分镜和投稿运营（short-video scriptwriting, ComfyUI storyboarding, Douyin/Bilibili production）。适用于现查各垂类热榜、老梗翻红、角色与系列设定、原创样片、数据复盘和红果短剧合作准备。
 ---
 
 # 原创短视频制作

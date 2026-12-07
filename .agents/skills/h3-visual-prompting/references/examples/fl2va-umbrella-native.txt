@@ -1,0 +1,9 @@
+How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 8.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action natural daylight medium shot matching the muted grey-blue rain light, framing, and wet asphalt texture established by Picture 1, where a cyclist in a dark waterproof coat stands beside her silver bicycle gripping a closed black umbrella in her right hand. Fine rain catches on the brushed metal crossbar and damp wool shoulder seam as distant streetlamps reflect dimly across wet slate paving. The camera pulls out with small amplitude at slow speed as she lets go of the rubber handlebar grip, lifts the closed umbrella above her shoulder, and presses the runner upward until the catch locks with a crisp metallic click and the black nylon canopy snaps open with a taut pop.
+
+Beads of rainwater shed immediately off the stretched canopy and patter steadily across the fabric as wet coat sleeves settle back over her wrists. She steps cleanly beneath the shade, twists the handle clockwise into its resting upright tilt, and eases her posture into the exact stance, hand height, bicycle angle, and overall framing established by Picture 2 at the end of the shot.
+
+overall_soundscape: Steady rain falls across wet asphalt and patters continuously against the nylon canopy once opened, punctuated by a crisp metallic runner click, one taut cloth snap, and light water drips from the metal frame.
+
+non_diegetic_music: N/A

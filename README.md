@@ -8,4 +8,4 @@
 | 从创意、剧本到完整导演分镜，或根据样片找问题 | [`$short-video-supervisor`](.agents/skills/short-video-supervisor/SKILL.md) |
 | 检查、维护或发布这套技能 | [维护规范](MAINTENANCE.md)与[项目状态](PROJECT_STATUS.md) |
 
-[全部技能与协作入口](.agents/skills/README.md)涵盖编剧、场面调度和可选的 DirectorDesk 预演。已有 H3 样片或准备试拍时，可用[首次 H3 配对试拍](.agents/skills/short-video-supervisor/references/review-loop.md#首次-h3-配对试拍)复验纸袋交接镜头。
+[全部技能与协作入口](.agents/skills/README.md)涵盖编剧、场面调度和可选的 DirectorDesk 预演。已有 H3 样片或准备试拍时，可用[首次 H3 配对试拍](.agents/skills/short-video-supervisor/references/sample-review.md#首次-h3-配对试拍)复验纸袋交接镜头。

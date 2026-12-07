@@ -6,10 +6,10 @@
 
 - 一个短片段先安排一条主要机位路径。首句给出**起始机位、主体朝向和起始构图**，第二句写**机位怎么走、相对哪个物体向哪一侧动、幅度和速度**，再写**结束时的机位和可见构图**。全程移动时，用「从开场第一拍持续横移，末尾仍保持缓慢移动」写出运动的起止。景别变化由该镜的路径和用途决定。
 - 用前后两个处于不同深度的地标检验机位。例如横移时观察近处石板接缝是否比远处树篱在画面上移动得快。环绕时观察画中人物与背景的相对角度，人物需要维持朝向时写明。推拉时写出镜头距离怎样变、什么近处边缘逐渐露出或退出画面。地标应从开头就可辨认。
-- 把画面方向、机位方向、人物朝向分开写清。需要精确控制时先锁定容易判断的起始和结束位置。比起只加「电影感、动态镜头、顺滑运镜」，先写摄影机与布景、人物之间的关系。术语可参考[拍摄与剪辑技法速查](../../short-video-production/references/camera-and-editing.md)。 [MiniMax 基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
+- 把画面方向、机位方向、人物朝向分开写清。需要精确控制时先锁定容易判断的起始和结束位置。比起只加「电影感、动态镜头、顺滑运镜」，先写摄影机与布景、人物之间的空间与焦深关系。中文规划后转英文正文时，按[H3 官方运镜词表与句式](shot-enhancement.md#h3-官方运镜词表与句式)写成自然动作句（如 `The camera trucks slowly to the right...`）。 [MiniMax 基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
 - 用户指定复杂一镜到底时，用[电影镜头设计](../../video-scene-direction/references/cinematic-shot-plan.md)把连续轨迹按动作节拍写清楚。短片段的一条主要路径是试拍起点。一条可走通的路径允许自然转向或升降。对长度和动作负荷做检查后，可先单测最易失效的那一拍，再验证完整长镜。
 
-可替换模板，直接放进本段的 `detailed_description`。
+先用下列结构在中文执行稿锁定路径与地标，默认英文交付时再转写为官方自然英文动作句：
 
 ```text
 [Shot 1] 开场机位在{人物或物体}的{方位、高度}，画面是{景别与主体在画面的位置}。从第一拍起，摄影机沿{实际路径和参照物}向{方向}持续{速度}地移动，镜头始终对准{跟随目标}。摄影机经过{固定近景的边缘}，在画框里逐渐揭示{远处信息}。关键固定道具的底座始终接触{同一表面或地标}。主体完成{主要动作}，保持{指定朝向或与相邻镜头对接的状态}。末尾机位到达{新的相对位置}，呈现{可辨认的构图变化}。
@@ -32,7 +32,7 @@
 | 人物转了，背景没按预期改变 | 写清人物胸口或视线朝向哪个固定物，再给出机位从哪一侧走到哪一侧。核对人物朝向与前后景的角度变化 |
 | 甩镜出现了，但没看到第二个主体或落幅又回摆 | 先确定观众到落幅要看清的动作。给第二主体一个固定地标，写出摄影机从第一主体甩向它，在它的动作清楚入画后收住。回看片时分别判断移动有没有发生、落点有没有到、动作是否可读。要验证落点写法对位移幅度的影响，按[甩镜对照试法](../../short-video-production/references/technique-findings.md#甩镜停在原对象或运动太小)取样 |
 | 只是画面放大，缺少实际推进感 | 在画面边缘放一个近处参照，描述它随摄影机靠近退出画面的过程。核对前后景相对透视以及主体尺寸 |
-| 镜头移动但脸、脚或道具被切掉 | 让机位保持所需的跟随距离和高度，写清需要完整保留的身体与道具范围。运动和幅度先保留一个变量，首、中、末帧逐帧核对 |
+| 镜头移动但脸、脚或道具被切掉 | 核对起幅高度与首句目标景别是否冲突：要求切镜首帧就头到脚全入画时，起幅高度就设在腰/胸高度而非从水线/地面上摇或 `Pedestal Up`；若确需从低位升拍，首句明写起幅只见足部/裙摆，升镜后再揭示全身与头顶，首、中、末帧逐帧核对 |
 | 多个镜头被揉成一镜，或切点迟到 | 给每个目标机位单独生成一条片段，后期在精确帧硬切。各段的前后动作、视线、人物左右、光线和地标对齐 |
 | 简化过的运镜仍无稳定方向 | 试自制或获授权的短运镜参考视频，用 `<Video 1>` 明确仅借机位路径、幅度或速度，人物身份继续由图片与主体定义承担。明确开场、中间、末尾构图时可试支持首尾帧或 `MiniMaxH3AddGuide` 的原生工作流，依实际接线设置锚点 |
 
@@ -50,8 +50,12 @@
 | 主段 | 摄影机沿石板边缘横移，女人从慢拍进入连续快拍 | 从同一屈膝状态起，靠下一次重拍衔接 |
 | 收束 | 摄影机缓慢后拉，女人打完最后重拍并转回镜头 | 开头脚位与上一段最后一拍一致，末尾保留人物与泳池 |
 
-首轮优先试最容易判断的横移段，可用下列正文替换该段的 `detailed_description`。角色素材仍按用户实际槽位绑定。
+首轮优先试最容易判断的横移段，中文执行稿与默认英文 `detailed_description` 对照如下。角色素材仍按用户实际槽位绑定。
 
 ```text
 [Shot 1] 竖屏全身，摄影机起始在女人的左前方，镜头约在腰部高度。女人面向斜前方，双脚踩在同一块石板上，双膝已微屈。开场第一拍，摄影机沿池边的石板接缝向右平稳横移，保持女人的头和双脚都在画内。近处石板接缝向画面左侧滑过，远处树篱向同侧缓慢移动，女人仍朝着原来的斜前方。女人随鼓点完成两次慢拍回弹，随后接连续小幅快拍。末尾摄影机仍在向右移动，池沿与女人的相对位置已明显偏移，女人回到双膝微屈的接拍姿态。
+```
+
+```text
+[Shot 1] In a vertical full shot with bright overcast poolside light, <Subject 1> stands angled diagonally forward beside the tiled coping, both feet planted on the same stone slab with knees slightly bent. The camera starts front-left at waist height and tracks smoothly while it trucks to the right at slow speed along the poolside stone seam, keeping her head and shoes in frame throughout. The foreground stone seam slides left faster than the distant hedge while she maintains her diagonal facing, hits two slow-beat knee rebounds on the drum pulse followed by rapid crisp steps, and ends poised with knees slightly bent as the pool edge sits shifted behind her.
 ```

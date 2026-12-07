@@ -1,4 +1,4 @@
-"""Compare two single-segment T2VA/Ref2VA prompts. No rendering or semantic scoring."""
+"""Compare two single-segment H3 prompts across all five modes. No rendering or semantic scoring."""
 import argparse
 from collections import Counter
 import difflib
@@ -11,7 +11,8 @@ import re
 from check_h3_prompt import (
     DESCRIPTION_FIELDS, MODE_FIELDS, SHOT_PATTERN, CUT_PATTERN,
     SEGMENT_PATTERN, SECTION_PATTERN, SECTIONS_1160,
-    check_body, parse_fields, parse_1160_bodies,
+    check_1160_slot_bindings, check_body, parse_1160_segments,
+    parse_fields, split_mode_header,
 )
 
 
@@ -102,18 +103,23 @@ def load_prompt(text, mode, duration):
     text = text.strip()
     slots = None
     metadata = None
+    section_slots = None
+    effective_duration = duration
     if text.startswith("[SHOT_START]"):
-        bodies = parse_1160_bodies(text, mode, duration)
-        if len(bodies) != 1:
+        segments = parse_1160_segments(text, mode, duration)
+        if len(segments) != 1:
             raise ValueError("Compare one independent segment at a time.")
         parts = SECTION_PATTERN.split(SEGMENT_PATTERN.fullmatch(text).group(1))
         metadata = parts[0].strip()
         slots = {name: json.loads(raw) for name, raw in zip(SECTIONS_1160[1:], parts[4::2])}
-        body = bodies[0]
+        body, section_slots, effective_duration = segments[0]
     else:
         body = text
-    check_body(body, mode, duration)
-    fields = parse_fields(body, mode)
+    check_body(body, mode, effective_duration)
+    if section_slots is not None:
+        check_1160_slot_bindings(body, section_slots, mode)
+    header, fields_text, _ = split_mode_header(body, mode, effective_duration)
+    fields = parse_fields(fields_text, mode)
     desc = fields[DESCRIPTION_FIELDS[mode]]
     matches = list(SHOT_PATTERN.finditer(desc))
     shots = {}
@@ -128,7 +134,7 @@ def load_prompt(text, mode, duration):
     regions = binding_regions(fields, DESCRIPTION_FIELDS[mode], prefix, shots)
     return {
         "regions": regions, "bindings": extract_bindings(regions),
-        "body": body, "fields": fields, "shots": shots, "cuts": cuts,
+        "header": header, "body": body, "fields": fields, "shots": shots, "cuts": cuts,
         "prefix": prefix, "slots": slots,
         "metadata": metadata, "dialogue": re.findall(r"<d>(.*?)</d>", body, re.S),
         "references": Counter(re.findall(r"<(?:Picture|Video|Audio) \d+>", body)),
@@ -138,12 +144,13 @@ def load_prompt(text, mode, duration):
 
 def compare(before, after, mode, allow_shots=None, allow_fields=(),
             allow_cuts=False, allow_dialogue=False, allow_slots=False,
-            allow_references=False, allow_metadata=False):
+            allow_references=False, allow_metadata=False, allow_header=False):
     desc = DESCRIPTION_FIELDS[mode]
     changed_fields = [f for f in MODE_FIELDS[mode] if before["fields"][f] != after["fields"][f]]
     changed_shots = sorted(n for n in before["shots"].keys() | after["shots"].keys()
                            if before["shots"].get(n) != after["shots"].get(n))
     flags = {
+        "header_changed": before["header"] != after["header"],
         "cut_sequence_changed": before["cuts"] != after["cuts"],
         "dialogue_payload_changed": before["dialogue"] != after["dialogue"],
         "reference_occurrences_changed": before["references"] != after["references"],
@@ -161,7 +168,8 @@ def compare(before, after, mode, allow_shots=None, allow_fields=(),
                        if f != desc and f not in allow_fields]
         if flags["description_prefix_changed"] and desc not in allow_fields:
             violations.append("Description prefix changed outside scope")
-    for key, allowed in (("cut_sequence_changed", allow_cuts),
+    for key, allowed in (("header_changed", allow_header),
+                         ("cut_sequence_changed", allow_cuts),
                          ("dialogue_payload_changed", allow_dialogue),
                          ("dialogue_locations_changed", allow_dialogue),
                          ("speaker_markers_changed", allow_dialogue),
@@ -195,7 +203,7 @@ def main():
     parser.add_argument("--allow-shots", nargs="*", type=int, default=None,
                         help="Enable scope checking; empty list permits no shot edits")
     parser.add_argument("--allow-fields", nargs="*", default=[])
-    for name in ("cuts", "dialogue", "slots", "references", "metadata"):
+    for name in ("cuts", "dialogue", "slots", "references", "metadata", "header"):
         parser.add_argument("--allow-" + name, action="store_true")
     args = parser.parse_args()
     if not math.isfinite(args.duration) or args.duration <= 0:
@@ -209,7 +217,7 @@ def main():
                          for p in (args.before, args.after)]
         report = compare(before, after, args.mode, args.allow_shots, args.allow_fields,
                          args.allow_cuts, args.allow_dialogue, args.allow_slots,
-                         args.allow_references, args.allow_metadata)
+                         args.allow_references, args.allow_metadata, args.allow_header)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(report, ensure_ascii=True, indent=2))

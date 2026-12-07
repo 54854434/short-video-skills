@@ -18,17 +18,28 @@
 
 只用于分析的图、视频或音频可转成文字依据，模式仍由本次实际送入模型的素材决定。用户锁定的参考素材缺失时，标明相应交付待绑定。
 
-原生三字段是 `integrated_multimodal_description`、`overall_soundscape`、`non_diegetic_music`。I2VA、FL2VA、L2VA 的首行从官方原文取对应固定句，替换末镜编号和有效时长（如适用）。有效时长依实际帧数及节点行为确定，首尾图先按目标画幅准备。本机亦可在 `ComfyUI/custom_nodes/ComfyUI-JZL-MiniMax-H3/support_llama/presets/` 查阅对应的 `minimax_i2va.py`、`minimax_fl2va.py`、`minimax_l2va.py`。 [MiniMax 原生基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
+- **原生三字段**：`integrated_multimodal_description`、`overall_soundscape`、`non_diegetic_music`。
+- **原生关键帧模式（I2VA / FL2VA / L2VA）**：首行必须严格使用下方固定对齐句，**空一行后**进入三字段，**不要套用本机 1160 `[SHOT_START]` 外层**（1160 遇到图片一律进 Ref2VA；要在 1160 内把首尾图作语义参考，改用 Ref2VA 六字段并标 `[keyframe completion]`）。
+- **本机对照参考**：有效时长依实际帧数及节点确定，首尾图先按目标画幅准备；原生预设见本机 `ComfyUI-JZL-MiniMax-H3/support_llama/presets/minimax_{i2va,fl2va,l2va}.py`。 [MiniMax 原生基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
 
-原生固定句之后留一个空行，再进入三字段。I2VA 的首帧落在 `[Shot 1]` 的 0.00 秒。FL2VA 先设计首帧到尾帧的连续可行路径，默认单镜；指定多镜时，由实际末镜抵达尾帧。FL2VA 与 L2VA 用实际末镜编号和两位小数的有效时长。两种句子的 `Picture` 和 `Shot` 括号写法不同，按各自官方模板原样取用。
+```text
+# I2VA（首帧落在 [Shot 1] 的 0.00 秒；后续允许切镜 [Shot 2]...）
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+# FL2VA（注意 Picture 1/2 无尖括号、Shot 1/N 无方括号；N 为末镜编号，S.SS 为两位小数有效时长）
+How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.
+
+# L2VA（注意 <Picture 1> 有尖括号、[Shot N] 有方括号；N 为末镜编号，S.SS 为两位小数有效时长）
+How the reference pictures align with the target video — <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video.
+```
+
+FL2VA 默认单镜以保持连续插值，指定多镜时由实际末镜抵达尾帧；L2VA 同样由实际末镜落在 `<Picture 1>`。两种句子的 `Picture` 和 `Shot` 括号写法不同，不得互换。
 
 ### 素材职责与运行环境预检
 
-先记录本段实际启用的素材类别、编号、槽位名称、提供的特征以及用途（身份、动作、构图、真实首尾帧、音色、音轨等）。只给角色外观的图片作为主体来源，不新增单独的 Picture 定义或保留条目；若图片另承担构图或分镜锚点才单列。视频只提供人物动作时可在主体定义内注明视频来源，不强行单列整段视频职责；没有启用相应音轨时不写 Audio 标签。编号按实际加载的类别独立计数，不能只按文件数或槽位字符串数推测。
-
-区别两类约束：Ref2VA 中写某参考图为首/尾画面，是提示词层面的语义锚点；实际接入原生 I2VA/FL2VA/L2VA、导引帧等，是工作流层面的帧控制。身份一致性和硬首帧可同时是用户意图，但实际能否在同一工作流接入由节点能力决定，不从图片用途自动推断互斥，也不将文字锚点宣传为硬绑定。在线 API 输入角色、数量、分辨率、时长、字符上限按对应版本的官方文档核对；本机按实际节点、工作流和日志，不能把第三方仓库列出的在线参数当本机默认。
-
-明确区分模型正文和 1160 外层封装。若有真实限制，按运行环境的计量口径检查；不要设置未经核实的固定 7000 字符或固定 token 上限。格式正确不代表模型能处理全部动作负荷。模型正文超限或含不支持的输入时，优先保留锁定项与必要动作，去冗余后才决定拆分或改工作流。
+- **独立编号原则：** 记录实际启用的素材类别、编号、槽位名及职责。仅提供角色外观的图片作 `<Subject N>` 来源时，不单列 `<Picture N>`；图片承担首尾帧、构图或分镜面板才单列。视频仅给动作时在主体定义注明；无启用音轨不写 `<Audio N>`。编号在图/视/音各类别内独立计数。
+- **语义锚点 vs 节点硬控制：** Ref2VA 中写「某图为首/尾帧」属提示词语义锚点；原生 `I2VA/FL2VA/L2VA` 与导引帧属工作流层硬控制。能否同开由实际节点决定，不可把文字锚点宣称为硬绑定。
+- **长度限制口径：** 在线 API 角色数、时长与字符上限查官方文档，本机以节点和日志为准；不预设未经核实的 7000 字符或固定 token 上限。正文超限先保锁定项与关键动作，去冗余后仍超再拆段。
 
 ### 完整微事件与生成段边界
 
@@ -63,20 +74,22 @@
 
 有参考才绑定对应来源。普通身份参考可写进 `<Subject N>` 的定义；图本身承担首帧、构图或多格分镜时，再单列 `<Picture N>` 并标出用到的镜头或面板。视觉关联可用 `fully_preserved`、`partially_preserved`、`attribute_transfer`、`weak_reference`。音频标记根据需求选 `fully_copy`、`partially_copy`、`reference` 或 `weak_reference`。参考音色时把本镜实际台词写清楚。 [MiniMax 官方全参考指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)
 
-视频的运镜、切镜与时间结构可以由独立的 `<Video N>` 描述。只借某个主体的表演或动作时，在该主体定义中注明视频来源，在实际镜头用同一主体标签写出动作。独立使用的视频标签需在定义和保留分析中各有一行。视频和音频各自编号，只有实际启用的音轨才能引用 `<Audio N>`。只借音色就为目标角色写实际台词。复用录音时注明复用范围和生效时机。
+视频的运镜、切镜与时间结构可以由独立的 `<Video N>` 描述。只借某个主体的表演或动作时，在该主体定义中注明视频来源，在实际镜头用同一主体标签写出动作。独立使用的视频标签需在定义和保留分析中各有一行。视频和音频各自编号，只有实际启用的音轨才能引用 `<Audio N>`。`<Audio N>` 在 `subject_definitions` 中只说明引用关系（如 `<Audio 1> is the voice-timbre reference for <Subject 1> (S1).`），不在该行主观形容音色；所需的发声质感写进 `detailed_description` 说话动作句，并写出本镜实际台词。复用录音时注明复用范围和生效时机。
 
 Ref2VA 的任务标记依据实际使用关系。`[video editing]` 适用于直接修改原视频，`[video continuation]` 适用于从它继续生成；只取拍法仍属 `[reference generation]`。直接复用已启用的声音信号用 `[audio reuse]`，只借音色、音质、节奏或延续感用 `[audio reference]`。多个目的组合时各写一次。视频文件内含声音但未实际接入音轨时，照实际输入写引用。
 
-检查正文是否可以从画面和声音验收。关键现场变化写明触发者、受影响的物件、可见过程与残留，并在下一镜接续。机位写明从何处出发、为何移动、最终露出什么。环境通篇持续的声音放进声景，接触音、对白及场内音乐在发生的镜头标出。英文官方指南给出的常规长度用于判断描述是否充分，镜头数量、对白和关键事件决定本机提示词实际写多细。 [MiniMax 官方提示词技能](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md)
+检查正文是否可由画面与声音验收，关键细节写到生效镜头；运镜语法（`Type + Amplitude + Speed`）与质感密度（`Ref2VA` 生成通常 `350–500` 英文词、基础模式约 `150–300` 词）见[镜头设计与提示词增强](shot-enhancement.md)。 [MiniMax 官方提示词技能](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md) · [MiniMax 全参考指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)
 
-按官方格式交付时，描述正文写英文，对白和可见文字保留原语言。Ref2VA 的风格开场放在 `[Shot 1]` 前；基础模式写入 `[Shot 1]`。第一镜从片头开始；后续镜头才加递增的切点，如 `[Shot 2] At 00:04.250, cut to an insert of the loose hinge.`。对白使用稳定的 `(S1)`、`(S2)`，台词写成 `<d>[Chinese] 你准备好了吗?</d>`，说话人和语气写在标签外。画外音说明嘴唇保持闭合；跨镜台词按官方 `<scenetrans>` 处理。 [ComfyUI 提示词与镜头规则](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
-
-说话、唱歌和独立旁白的编号按成片中首次发声顺序分配，同一个人跨镜复用，合说可写 `(S1,S2)`。Ref2VA 若在主体定义绑定目标角色音色，沿用成片的说话人编号。只有已复用的音轨里出现歌词、现场角色并未演唱时，用 `<Audio N>` 指明声源。跨镜延续同一句时，两段的连接处标 `<scenetrans>` 并说明声音连续。确因片尾截断的发声用 `<cutoff>`。官方英文画外音用 `says in an off-screen voiceover`，画面有对应角色时紧接对白写嘴唇闭合。实际要出现在画内的文字用英文双引号括起，保留原词和标点。
+- **语言与镜头号：** 正文写英文，对白和画内原字保留原语言；`Ref2VA` 风格开场放在 `[Shot 1]` 前，基础模式写在 `[Shot 1]` 后。`[Shot 1]` 不带时间戳；后续真实切镜用 `[Shot N] At MM:SS.mmm, ...`。
+- **发声与声景分层：** 说话人按成片首次发声顺序编 `(S1)`、`(S2)` 跨镜复用（合说 `(S1,S2)`），台词写成 `<d>[Language] 原文</d>`，语气放标签外。画外音写 `says in an off-screen voiceover` 并紧接写嘴唇闭合。仅复用原音轨 `<Audio N>` 中的歌词且现场角色未唱时，不额外编 `(Sx)`。跨镜续句两侧接点标 `<scenetrans>` 并写声音连续；片尾截断用 `<cutoff>`。画内可见原字用英文双引号括起。`overall_soundscape` 写 `1–4` 句环境/物理声（非纯静音不写 `N/A`、不含 `<d>`），`non_diegetic_music` 写 `1–3` 句体裁/乐器/速度/动态（无配乐写 `N/A`），`<Audio N>` 按所属层填入。 [ComfyUI 提示词与镜头规则](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
 
 ## 对白与静默控制
 
-- 列出成片要听到的每次发声、说话人和原文。一句只在实际发声的位置出现一次，续句跨镜按官方连接写法。把动作触发、对象与语气放在 `<d>` 外，标签内保留语言标签和台词原文。需要说完一句再反应时，让结尾明确落到自然闭唇、呼吸或下一动作，给关键句留足时间。
-- 要静默的表演用视线、闭唇微笑、肩部放松和手上动作写出来。出现额外说话时，检查静默段有没有「准备打招呼」「动嘴」「笑出声」等可能引向发声的描述，按导演意图换成准确的可见动作。纯环境声片段省去发声编号和标签。`overall_soundscape` 写环境声、动作声与确实需要的非语言声音，歌词和台词放在实际发声的镜头。无配乐时明写 `non_diegetic_music: N/A`。 [MiniMax 官方基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) · [ComfyUI 提示词与声景规则](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
+- **台词原文与标点：** 列出每次发声与原文，一句只在发声位置写一次；动作触发、对象与语气放 `<d>` 外，标签内保留 `[Language] 原文` 且只保留表达所需的 `, . ? !`（删掉多余波浪线、emoji 或项目符号）。
+- **音色定型与首尾闭唇：** 说话人首次发声须在 `<d>` 外给出可复现的音色条件（如参考 `<Audio 1>` 的音色或具体年龄段/性别/音高/语速，不在 `<Subject N>`/`<Audio N>` 定义行堆主观音色词）；`[Shot 1]` 开场前约 1 秒先落起幅构图、呼吸或动作起势再出现第一句 `<d>`，并在句尾紧跟自然闭唇、停顿或下一可见动作以防止句末继续乱张嘴；画外音使用 `says in an off-screen voiceover: <d>...</d> while his lips remain completely closed`。
+- **多声部与跨镜规则：** 合说用 `(S1,S2)`；跨镜续句在前后镜连接处各标 `<scenetrans>` 并写明声音连续（如 `continues seamlessly across the cut`），片尾截断用 `<cutoff>`；若仅复用歌曲 `<Audio N>` 的歌词而现场角色并未演唱，直接引 `<Audio N>` 触发点而不新建 `(Sx)`。
+- 例：`The woman (S1) speaks in a calm, lightly raspy alto voice: <d>[Chinese] 你先把伞收起来吧。</d> Her lips close cleanly over a quiet pause.`（在 `Ref2VA` 的 `retention_analysis` 内不得写 `(S1)` 等说话人编号；`summary` 必须以 `[reference generation]`、`[keyframe completion]`、`[video editing]`、`[video continuation]`、`[audio reuse]`、`[audio reference]` 之一或其 `+` 组合开头且不可重复。）
+- **切镜静默与防误发声：** 要静默的表演用视线、闭唇微笑、肩部放松和手上动作写出来；**切镜进入纯静默人物近景/特写时，将 `with lips softly closed` 直接写在 `[Shot N]` 第一句建立初始构图与表情**，防止首帧带出前段或默认发声的微张嘴惯性。出现额外说话时，检查静默段有没有「准备打招呼」「动嘴」「笑出声」等可能引向发声的描述，按导演意图换成准确的可见动作。纯环境声片段省去发声编号和标签。`overall_soundscape` 写环境声、动作声与确实需要的非语言声音，歌词和台词放在实际发声的镜头。无配乐时明写 `non_diegetic_music: N/A`。 [MiniMax 官方基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) · [ComfyUI 提示词与声景规则](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
 - 样片多说、复读或说不清时，先定位发生在开口前、句中还是句后，并查嘴是否跟着动。核对实际送进节点的正文、增强是否重写台词，以及参考视频或音频有无原人声被带入。只有多余音频时，可保住画面并按时间线剪掉多余人声，用底声补齐；嘴也在多说时，重做对应片段或调整镜头覆盖。需要逐字交付时，独立录制准确音轨，并复查口型或按实际入口使用音频引导。
 
 ## 画内文字与可读性
@@ -90,41 +103,29 @@ Ref2VA 的任务标记依据实际使用关系。`[video editing]` 适用于直�
 - **T2VA** 按官方示例排版，三个字段在各自的行内开始填写。第一行把 `[Shot 1]` 紧接在 `integrated_multimodal_description:` 后，先写画风和起始构图，再按动作顺序叙述。1160 的单镜内用动作顺序和明确触发安排节奏。实际切镜另起递增的 `[Shot N]`，用单一的 `At MM:SS.mmm` 写切点。Seedance 的时间段可作为导演稿，转成 H3 正文时依真实镜头数量组织。
 - **Ref2VA** 按上表的顺序保留六字段。首镜从 `[Shot 1]` 直接写画面；后续实际切镜用 `[Shot N] At MM:SS.mmm`。时间范围可留在导演稿。最后按实际绑定顺序核对素材槽和编号，确认每个参考标签的职责与对应保留标记一致。同一标签同时承担身份和服装、且计划调整服装时，可用 `partially_preserved` 逐项写明身份保留与服装变化。
 - **语言** 按[分级成稿](../../video-scene-direction/references/prompt-enhancement.md#h3-四阶段成稿)，L1 以核对后的共享设计/执行记录、L2/L3 以中文模型执行稿为依据写自然英文；L0 保留原文和非目标内容。按必要事件或[逐拍保留细节](../../video-scene-direction/references/prompt-enhancement.md#逐拍保留细节)倒查每个实际镜头。逐项复核方向、起终点、持续状态与声音落点。对白、画内文字、角色或槽位需要精确匹配的名称保留原文。本机封装按下节交付。
-- **声音和文字** 按[对白与静默控制](#对白与静默控制)核对明示的发声次数、标签与非对白声景。完整静音时两个声音字段填 `N/A`。要求读到字时按[画内文字与可读性](#画内文字与可读性)检查实际镜头。
+- **声音和文字** 按[对白与静默控制](#对白与静默控制)核对明示的发声次数、标签与非对白声景。需要与动作、接触卡点的声响及场内音乐必须紧跟触发动作写进对应 `[Shot N]`，不能只留在 `overall_soundscape`；`<d>` 须带 `[Language]` 前缀且不得出现在 `overall_soundscape` 或 `non_diegetic_music`。完整静音时两个声音字段填 `N/A`。要求读到字时按[画内文字与可读性](#画内文字与可读性)检查实际镜头。
 
-官方英文正文示例见[门缝里的钥匙](examples/door-key-t2va.txt)。[格式检查器](../scripts/check_h3_prompt.py)可从该技能目录运行，输入可以是正文或 1160 完整分段块。例如 `python scripts/check_h3_prompt.py references/examples/biscuit-1160.txt --mode t2va --duration 10`。它检查字段、镜号和切点，以及完整封装使用的分段标记和素材槽 JSON。语言与实际素材关系由交付审查核对。 [MiniMax 官方基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
+官方示例见纯文生 [门缝里的钥匙](examples/door-key-t2va.txt)、全参考含对白 1160 [茶室对坐留白](examples/ref2va-dialogue-1160.txt) 及原生首尾帧 [雨中撑伞 FL2VA](examples/fl2va-umbrella-native.txt)。可用[格式检查器](../scripts/check_h3_prompt.py)静态校验五种模式，完整参数详见[检查器与对照指南](../scripts/README.md)。 [MiniMax 官方基础模式指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
 
 ### 检查器可选参数与回归测试
 
-默认检查原有字段、镜号、切点和 1160 结构，并在 Ref2VA 的 `retention_analysis` 中校验明确的单行 `<Subject N>`、`<Picture N>`、`<Video N>` 或 `<Audio N>` 条目（可带括号内用途/镜号说明，冒号后为固定英文关系标记）。视觉条目只接受 `fully_preserved`、`partially_preserved`、`attribute_transfer`、`weak_reference`；音频只接受 `fully_copy`、`partially_copy`、`reference`、`weak_reference`。大小写、空标记、错类或未知值报错，未识别为上述结构的行不作枚举判断。默认不检查条目覆盖率；Ref2VA 可额外启用 `--strict-reference-coverage`，要求 `subject_definitions` 中每个独立定义标签恰好出现一次、在 `retention_analysis` 中恰有一行，并要求摘要、逐镜正文和声音字段使用的标签均已定义。只作为来源、嵌套在 Subject 定义中的 Picture/Video 标签不强制单独定义；若它们在其他字段中独立出现，则须有自己的定义和保留行。该检查只验证标签闭合，不判断素材职责、属性解释或实际绑定是否正确。T2VA 不增加此检查。版本比较器复用默认正文检查；严格覆盖需显式运行格式检查器。
-
-已核对本段实际启用素材数量时，可额外使用 `--asset-counts`；三个独立类别必须全部提供非负整数，0 表示没有启用。只检查一段，多个 1160 分段分别校验，避免错误复用编号。它会检查正文中 Picture、Video、Audio 来源标签的索引是否在对应数量内；允许未被引用的素材，也不要求仅作为来源的 Picture/Video 另立条目。它不读取节点日志，不验证实际文件、绑定名称、语义职责或独立主体的保留关系。
-
-若运行环境已确认正文字符上限，可选 `--max-body-chars` 传入正整数。计量的是提取并去首尾空白后的每段模型正文的 Python Unicode 字符数，不含 1160 元数据和 JSON 调度；不是 token、字节或在线接口的实际计费/限长证明。未传参数就不猜测上限。
-
-从 h3-visual-prompting 技能目录运行（以下 6000 仅为演示，按实际入口替换或省略；素材数量也必须按日志填写，JSON 引号按所用 shell 传递）：
+- **默认校验：** 五种模式字段与顺序、原生关键帧对齐首行与空行（拒绝套 1160）、连续镜号与递增切点（1160 省略 `--duration` 时按 `**时长**` 检验）、Ref2VA `summary` 6 类任务前缀、`retention_analysis` 枚举与禁放 `(Sx)`、`(S0)` 非法 ID、`<d>[Language]` 前缀与声音字段禁放 `<d>`，以及 1160 三组调度槽前缀/数量覆盖。
+- **可选参数：** Ref2VA 可启 `--strict-reference-coverage` 检查标签闭合与图槽全覆盖；已核对素材计数或长度上限时传 `--asset-counts`（非负三元 JSON）和 `--max-body-chars`。版本对比复用上述全部校验（默认锁首行，可传 `--allow-header`）。
+- **参数明细与测试边界：** 完整命令行选项与单元测试列表见[检查器与版本对照指南](../scripts/README.md)；动作物理与语义遵循交由[终审与样片验收](../../short-video-supervisor/references/review-loop.md)。
 
 ```bash
 python scripts/check_h3_prompt.py prompt.txt --mode ref2va --duration 15 --asset-counts '{"Picture":1,"Video":0,"Audio":0}' --strict-reference-coverage --max-body-chars 6000
 python -m unittest discover -s scripts -p 'test_check_h3_prompt.py' -v
 ```
 
-测试覆盖原有模式、镜号及切点、来源图片无需独立定义、越界及禁用输入编号、独立计数、非法数量、正文长度、1160 单/多段入口、Ref2VA 关系标记枚举，以及可选严格覆盖检查中的缺失/重复定义、缺失/重复保留行、未定义引用和独立 Picture 锚点；版本比较复用枚举检查。脚本仅检测确定性结构与边界；动作物理可行性、景别、标签语义和实际声画遵循由[终审与样片验收](../../short-video-supervisor/references/review-loop.md)处理。
-
 ## 适配本机 1160
 
-此项目默认只给可直接粘贴的完整分段块，从 `[SHOT_START]` 到 `[SHOT_END]`。外层标题与元数据值保留中文，`===H3_PROMPT===` 里的生成描述默认用英文。用户要求中文正文或中英对照时依要求交付。字段、标记、台词、画内文字和实际素材槽名按原文保留。纯文生用三字段，三组 `slots` 留空；带参考用六字段并填实际槽位。用户明确需要时间表或 [DirectorDesk 预演清单](../../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)时再附。英文封装见下文参考示例。指定中文正文时可参考[最后一块饼干](examples/biscuit-1160.txt)。
+- **交付外壳与语言：** 常规生成交付完整 `[SHOT_START]`..`[SHOT_END]` 分段块（原生 `I2VA`/`FL2VA`/`L2VA` 不套外层）。外层标题与元数据用中文，`===H3_PROMPT===` 默认英文（指定中文正文可参考[最后一块饼干](examples/biscuit-1160.txt)）；字段、标记、台词、画内字和槽名按原文保留。纯文生填三字段与空 `slots:[]`，带参考填六字段与实际槽位。
+- **时长与分段：** 每个 `[SHOT_START]` 块对应一个独立生成段，块内 `[Shot N]` 从 `[Shot 1]` 编号；当前本机「短剧创作 V10」每段时长支持 `4–20` 秒整秒步进（多段共用面板时长；旧版节点或原生预设按实际界面为准）。排期与参考视频时长见 [DirectorDesk 参考时长](../../directordesk-h3-previs/references/h3-handoff.md#有效参考时长)。
+- **槽位顺序、V10 边界与配对规则：** 图、视、音分别进对应槽位并独立从 `1` 编号；**注意本机 V10 `短剧创作` 节点已移除参考视频输入（仅支持图片与音频槽位，需传 `<Video N>` 时用旧资产管理器或原生 `MiniMaxH3ReferenceToVideo`）**，且穿透模式（`主界面文本`）下按资产配置的 `类型+字母` 精确键匹配（如 `角色:角色A`、`场景:场景A`、`音频:音色A` / `音色:音色A`），不再像旧版按人物显示名模糊匹配，正文也不得残留未编译的 `@角色A`。`1160` 启用视频参考时还会把 `AUDIO_INSTRUCTION` 前 `N` 个槽位按序配对给 `VIDEO_INSTRUCTION` 前 `N` 个视频作同步音轨，第 `N+1` 个起才是独立参考音频。
+- **工作流预设：** 不凭提示词或 INT8 推断采样步数。旧 `Ref2VA INT8 + Ref2V Turbo v0.1` 4 步与 `Pika H3 Flex Ref2VA` 6 步 LCM 为不同适配器预设，按实际接入节点和日志核对。 [ComfyUI 原生 R2V 与 Turbo](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native) · [ComfyUI Pika H3 Flex](https://docs.comfy.org/tutorials/video/pika/pika-h3-flex)
 
-1160 是外层封装与调度，不绑定固定采样步数。旧的 **Ref2VA INT8 + Ref2V Turbo v0.1 四步**是可选预设；实际走 **Pika H3 Flex Ref2VA** 时，按已接入的适配器及其六步 LCM 调度核对，不照搬旧四步、也不叠第二个加速 LoRA。以工作流及日志确认实际模型、LoRA、时长、采样和素材，不从 INT8 精度或提示词推断步数。两类预设使用同一套外层标记与实际模式对应的 H3 正文字段。身份参考按实际 Ref2VA 槽绑定；需要原生首帧或首尾帧精确接线时，选相应原生节点和模型路径。 [ComfyUI 原生 R2V 与 Turbo](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native) · [ComfyUI Pika H3 Flex](https://docs.comfy.org/tutorials/video/pika/pika-h3-flex)
-
-- 原生节点粘贴模型正文。下面的 `[SHOT_START]`、`[SHOT_END]`、`===H3_PROMPT===` 与调度行是 1160 管理器读的外层。用户贴出的片段末尾有结束标记；整理成完整分段时补齐开头，使用真实换行。
-- 1160 穿透模式成功提取 `===H3_PROMPT===` 时，用提取出的正文生成。外层的标题、动作描述和画面说明用于标记分镜，逐秒设计里的关键动作、等待、连续状态和接触条件须落实到模型正文。
-- 穿透模式的单段正文可直接贴入中央提示词框。需要明确调度时，用下面的完整块。每个外层块是独立生成的一个视频段，正文内的 `[Shot N]` 是这段视频内部的镜头。当前本机管理器的「每段视频时长」支持 4–15 秒、整秒步进。多段先确认运行时如何分配各段时长，排期与文字标题以真实节点设置为准。对白装不下时先试读再按可用时长安排分段。参考视频的有效输入时长另见 [DirectorDesk 参考时长](../../directordesk-h3-previs/references/h3-handoff.md#有效参考时长)。
-- 图片、视频、音频分别放在相应槽位。图片槽位的实际绑定顺序决定 `<Picture 1>` 等编号。每段重算，早一个素材绑定失败会改变后续顺序；通过日志和实际素材核对。无参考时留空槽位并去掉虚构的 `<Picture N>` 等引用。带参考视频或音频的模板要核对该管理器的音轨配对；原生节点的音轨接线按其独立输入。
-- 使用本机 1160 的「参考元素切换」时，素材管理的名称写实际人物、道具和场景名称。正文的主体定义保留这些名称及 `<Subject N>`、`<Picture N>`，首次入镜或重入画时沿用完整名称。显示引用按名称转为缩略图，编辑器序列化时保留名称。优先用完整分段和实际槽位固定引用顺序。当前本机穿透模式在未获得参考图时，可按启用素材名称在正文中首次出现的顺序补绑定。采用这条路径时核对名称唯一、文件已启用以及正文的编号与顺序一致。运行时用节点日志核对实际加载的图片数量。
-- 下例假设已有角色A的兔子参考图和道具A的胡萝卜参考图。对首次只想测原来纯文字版本的人，可沿用原来的无图输入和中文正文，仅把待测背景动作加到原有镜头中。
-
-### 可粘贴的六字段样例与调度
+下例为可粘贴六字段调度参考（无参考纯文字试测留空三组 `slots`）。
 
 ```text
 [SHOT_START]

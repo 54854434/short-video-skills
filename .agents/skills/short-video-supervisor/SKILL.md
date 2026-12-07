@@ -1,6 +1,6 @@
 ---
 name: short-video-supervisor
-description: AI 视频导演，统筹从创意、剧本到分镜、表演、摄影、美术、声音、剪辑和样片复盘的完整项目。视频生成默认交付可直接使用的 MiniMax H3 提示词及实际需要的 1160 封装。
+description: AI 视频导演（AI video director, storyboard orchestration, prompt review），统筹从创意、剧本到分镜、表演、摄影、美术、声音、剪辑和样片复盘的完整项目。视频生成默认交付可直接使用的 MiniMax H3 提示词及实际需要的 1160 封装。
 ---
 
 # AI 视频导演
@@ -17,7 +17,7 @@ description: AI 视频导演，统筹从创意、剧本到分镜、表演、摄�
 
 1. **完成所需设计。** 完整剧本查[故事定位与分场](../short-video-production/references/screenwriting.md#从故事定位到可拍分场)，提取或生成资产后再做导演稿查[资产到分镜](../short-video-production/references/directing.md#先准备资产再完成分镜导演稿)。专业岗位的判断见[角色分工与交接](../short-video-production/references/roles-and-handoffs.md#岗位如何做判断)。复杂任务按[进度与续作](references/progress.md)记录实际进展。
 2. **转成实际交付。** 模型正文、工作流与参考素材交给 [H3 提示词技能](../h3-visual-prompting/SKILL.md)，用户指定 Seedance 或双版本时走[双版本交付](references/prompt-pair.md)。要求预演时走[DirectorDesk 交接](../directordesk-h3-previs/references/h3-handoff.md#给写剧本的对话)。按[成稿倒查](references/review-loop.md#从成稿倒查镜头)核对实际交付。
-3. **用样片复核。** 难镜头按[逐事件验收](references/event-validation.md)定义可见或可听证据。用[样片反馈](references/review-loop.md#拿到样片后)追查最早偏差，想比较 H3 改写时用[首次 H3 配对试拍](references/review-loop.md#首次-h3-配对试拍)。
+3. **用样片复核。** 难镜头按[逐事件验收](references/event-validation.md)定义可见或可听证据。用[样片反馈](references/sample-review.md#拿到样片后)追查最早偏差，想比较 H3 改写时用[首次 H3 配对试拍](references/sample-review.md#首次-h3-配对试拍)。
 
 ## 研究、验证与知识进化
 

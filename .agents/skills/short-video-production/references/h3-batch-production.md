@@ -32,7 +32,7 @@
 
 ## 1160 适配边界
 
-- 优先现有工作流的实际保存状态。识别管理器、穿透模式、参考元素、生成和输出节点连接；UI JSON 与 API JSON 分开处理，不覆盖原工作流。节点参数按真实版本及可用元数据核对。
+- 优先现有工作流的实际保存状态。本机 V10 一体化节点 `JZL_MiniMaxAssetManagerShortDramaCreator` 通过 `internal_prompt` 与 `manager_settings` JSON（`skills.prompt_source="主界面文本"`、`assets.images` `type/letter` 精确键如 `角色A`）驱动，且已关闭参考视频输入；Stage 1 只读探测除核对 LoRA 与采样设置外，应顺手核对 `CLIPLoader` 所选 `qwen3vl` 量化版本是否匹配主机物理内存与显存（例如 24 GB 内存跑 10–15 秒段优先确认选用 `qwen3vl_32b_minimax_h3_int4_convrot` 而非 >24 GB 的 `int8_convrot`，避免换页拖慢推理）。UI JSON 与 API JSON 分开处理，不覆盖原工作流。节点参数按真实版本及可用元数据核对。
 - 不按 class_type 批量覆盖所有同类节点。上游 build_workflows.py 的 apply_prompt 会替换所有 PrimitiveStringMultiline；apply_refs 按 LoadImage 遍历，图不足时重复最后一图，图多于加载器时不会全部绑定。复杂工作流含多个提示词、人物、构图或首尾帧时，直接移植会有错绑风险。
 - 每项改动列出节点 ID、连接路径、字段、类型、原值、目标值和素材职责。存在多个候选且无法确认时阻止提交。不自动重复末图、忽略多余图、把身份图当硬首帧或启用未接入的音轨；slots 字符串数量不等于实际加载图片数量。
 - 时长、帧数、帧率、种子、步数、分辨率及 LoRA 以实际工作流为准，不套用上游 5–15 秒、24 fps、4–40 步限制。继续用现有格式检查器核对确定性规则，不能将其通过当成真实接线通过。

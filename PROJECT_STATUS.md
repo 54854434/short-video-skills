@@ -2,9 +2,16 @@
 
 维护时读取；日常提示词任务不加载。以下记录是相对于本轮重构基线的维护状态，不以聊天历史替代实际 Git HEAD。更新本页时核对真实证据、删除过时的待办并保留关键决定。详见[维护规范](MAINTENANCE.md)。
 
+| 快速跳转 | 说明 |
+| --- | --- |
+| [H3 对照分支交接（2026-12-04..07）](#h3-对照分支交接2026-12-04) | 当前工作分支状态、2026-12-06/07 优化、首次 15s 实跑与待验项 |
+| [当前交接（2026-12-02）](#当前交接2026-12-02) · [架构与能力地图](#架构与能力地图) | 五个技能与检验工具的唯一职责分工表 |
+| [重要决定](#重要决定) · [优先任务与结束条件](#优先任务与结束条件) | D01–D07 约束决定与里程碑验收条件 |
+| [自检校准与 2026-12-01..02 历史记录](#自检校准记录) | 历史维护基线与逐项归档 |
+
 ## H3 对照分支交接（2026-12-04）
 
-从 `h3/seedance-quality-targets` 的 `78d5fd6` 继续。导演与 H3 两个入口按需指向[首次 H3 配对试拍](.agents/skills/short-video-supervisor/references/review-loop.md#首次-h3-配对试拍)，复用 P01 纸袋交接和现有终审。云端全仓检查及 67 项单测通过，已静态复验 P01 三字段正文和 1160 封装的 A/B 格式及改句范围。待取得实际送模正文、配置与两条可比样片后，按记录卡回收首次偏差，再决定对应 Skill 的下一项改动。
+从 `h3/seedance-quality-targets` 的 `78d5fd6` 继续。导演与 H3 两个入口按需指向[首次 H3 配对试拍](.agents/skills/short-video-supervisor/references/sample-review.md#首次-h3-配对试拍)，复用 P01 纸袋交接和现有终审。云端全仓检查及 67 项单测通过，已静态复验 P01 三字段正文和 1160 封装的 A/B 格式及改句范围。待取得实际送模正文、配置与两条可比样片后，按记录卡回收首次偏差，再决定对应 Skill 的下一项改动。
 
 从 `a73e9a7` 做收尾复核。T2VA 结构检查覆盖残留主体标签，合成 Ref2VA 递杯案例通过了严格覆盖检查，越界索引、串槽和说话人误改反例均被拦截。P01 样例及记录卡无改动。全仓检查和 68 项单测通过（E3）；实际素材接线和本机配对样片仍待验证（E4）。
 
@@ -13,6 +20,10 @@
 MiniMax 基础与全参考指南分别核对了 `40cf586a` 和 `7ae1b2d0` 两个官方文件版本（格式来源 E2）。[Seedance 2.5 发布说明](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5)提供该产品案例与观察目标（E1），H3 改写的实际效果待 E4。云端人工走查及程序验证覆盖 R01/R03/R04/R09、三种原生关键帧开头、合成 Ref2VA、P01 两种文本入口与既有记录卡；全仓检查及 68 项单测通过（E3）。真实绑定、独立 Agent 路由执行和生成样片仍待验证。
 
 从 `d7f6404` 补齐单镜分流。精简前后入口用同一[细节密集递杯案例](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#单镜细节覆盖)做人工对照。简写反例虽过格式，却漏掉四组必要时序或末态。现在用户明确要细写或镜内关键控制相互依赖时按 L2 处理，按事件倒查生效句。R03 简单直达、R01 原样排版、P01 及记录卡通过复核。全仓检查与样例正文均通过 E3，独立模型执行和样片待验。
+
+从 `d1342da` 连续推进三轮 H3 优化（2026-12-06）。第一轮修复原生关键帧模式交付（[H3 技能入口](.agents/skills/h3-visual-prompting/SKILL.md) 与 [H3 格式规范](.agents/skills/h3-visual-prompting/references/h3-formats.md) 补齐 I2VA/FL2VA/L2VA 首行固定句、明确不套 1160 外层、补充音视频槽配对顺序与 `[Shot N]` 声画触发）、扩展 `check_h3_prompt.py` 与 `compare_h3_prompts.py` 支持五模式、`<d>` 字段/[Language] 与 1160 槽位校验，并新增[原生关键帧与 1160 回归](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#原生关键帧交付与-1160-槽位绑定回归)。第二轮结合官方 MiniMax-H3 `base-en.txt`/`ref-en.txt`、ComfyUI H3 Prompt Guide 与 Seedance 2.5 提示词工程资料，在 `SKILL.md` 与 `shot-enhancement.md`（各自维持远低于 1160 32 KB 上限）补齐具体光源/材质反差、物理化表演与副运动、防套话/防标签堆叠、五模式开场与 150–300 / 350–500 词细节密度、`overall_soundscape`/`non_diegetic_music` 句式与 12 类官方 `Type + Amplitude + Speed` 运镜词表，并新增[T2VA 质感升级回归](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#t2va-提示词质感与声画密度升级回归2026-12-06)。第三轮继续补齐少样本示范与校验盲区：新增黄金标准范例 [Ref2VA 对白多镜 1160](.agents/skills/h3-visual-prompting/references/examples/ref2va-dialogue-1160.txt) 与 [FL2VA 原生首尾帧](.agents/skills/h3-visual-prompting/references/examples/fl2va-umbrella-native.txt)，在 `SKILL.md`/`shot-enhancement.md`/`h3-formats.md` 补全多人防串脸与媒介锁定、音色锚定+句尾闭唇/`<scenetrans>`/`<Audio N>` 歌词范式及 5 秒交付自检，并在 `check_h3_prompt.py` 增加 Ref2VA `summary` 方括号任务枚举校验、`retention_analysis` 禁写 `(Sx)`、`(S0)` 非法 ID 及 1160 省略 `--duration` 时按 `**时长**` 核对切点；并在 [h3-formats.md](.agents/skills/h3-visual-prompting/references/h3-formats.md) 拆出 [检查器与对照指南](.agents/skills/h3-visual-prompting/scripts/README.md) 降回 32 KB 内、精简 [review-loop.md](.agents/skills/short-video-supervisor/references/review-loop.md) 重复总则、为三大归档/状态页补顶部导航、统一 [camera-and-editing.md](.agents/skills/short-video-production/references/camera-and-editing.md) 官方运镜词表、四份范例全锁入单测、补 `.gitignore` 并给核心入口补英文触发词。P01 纸袋交接设置与记录卡未改动。
+
+2026-12-07 结合本机 `D:\comfyui` V10 源码（`nodes_short_drama_creator.py`、`ref_compile.py`、`minimax_ref2va.py`、`minimax.py`）与一次 15 秒 9:16 Ref2VA 浅水赤足实测（`Singularity_ref2va_v2_pruned_int8` + `pika_h3_flex_ref2va_v1_bf16`，6 步 LCM `608×1056`，种子 `9096939865490935105`，耗时 `17:33`，E4 单次观察）：① 为 `check_h3_prompt.py` 补全 `AUDIO_INSTRUCTION` V10 真实前缀（`音色/配乐/念白`）、拦截穿透块内未编译 `@槽位`、拦截孤立 `At MM:SS.mmm`、`(word:1.5)` 权重语法与 Markdown 围栏，并兼容 Windows PowerShell `--asset-counts` 传参；② 对齐 `ref2va-dialogue-1160.txt` 与 `h3-formats.md` 到 V10 `类型+字母` 精确槽位及 `<Audio N>` 不写主观音色词规则，注明 V10 短剧节点 `4–20` 秒步进与关闭参考视频、以及 `h3-batch-production.md` 的 24 GB 内存 `int4_convrot` 探测提示；③ 将实测发现的「全入画起幅高度自洽」「静默近景首句闭唇」「非标准复合三视图映射」「5 秒精细流体接触负载上限」「段首 1 秒再开口 `<d>`」补入对应规范；④ 将 `h3-regression-cases.md`（102 KB → 37 KB）历史纵向样例迁至 [2026-12 纵向回归档案](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md)，将 `review-loop.md`（37 KB → 25 KB）成片复盘拆至 [样片复盘与配对试拍](.agents/skills/short-video-supervisor/references/sample-review.md)。P01 纸袋 A/B 配对成片仍未测（E4）。
 
 ## 当前交接（2026-12-02）
 
@@ -146,11 +157,11 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 
 ## 纵向文字成稿验收 O01/V04（2026-12-01）
 
-基线 `d7a3c7a76ea0e546227fdd30b6a53a76c22cfb93`。前一轮核对入口和官方基础模式指南，本轮完成[纵向成稿验收](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#纵向成稿验收o01-与-v042026-12-01)：O01 双人递杯完整四阶段，V04 儿童动画反例哨兵，两份 10 秒无参考的完整 1160 可复验正文及实际检查结果均写入固定回归档案。人工语义审查为本次执行者所做，非独立 Agent；轻物交接不套用重载动作，简洁儿童动画不套写实光影。使用基线 Git Blob 核实的原版检查器，Python 3.13.5 实际 O01/V04 退出 0；越界切点、虚假槽位退出 2；接稳前松手的语义反例退出 0（预期结构通过，人工语义拒绝）。候选预检发现结果表行首编号会被 CASE 规则识别成重复固定任务，已改为正例/反例前缀；复核原 25 项完全一致。未改变检查器或生产规则。完整 Git 直连仍因 DNS 失败（实际退出 128），仅执行聚焦格式检查；未重跑 51 项历史测试、完整检出扫描或 H3。候选只修改两份已有维护 Markdown，保留原任务、路由及官方结构。下一轮优先 Ref2VA 职责与局部修订，实际生成仍待环境和授权。
+基线 `d7a3c7a76ea0e546227fdd30b6a53a76c22cfb93`。前一轮核对入口和官方基础模式指南，本轮完成[纵向成稿验收](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md#纵向成稿验收o01-与-v042026-12-01)：O01 双人递杯完整四阶段，V04 儿童动画反例哨兵，两份 10 秒无参考的完整 1160 可复验正文及实际检查结果均写入固定回归档案。人工语义审查为本次执行者所做，非独立 Agent；轻物交接不套用重载动作，简洁儿童动画不套写实光影。使用基线 Git Blob 核实的原版检查器，Python 3.13.5 实际 O01/V04 退出 0；越界切点、虚假槽位退出 2；接稳前松手的语义反例退出 0（预期结构通过，人工语义拒绝）。候选预检发现结果表行首编号会被 CASE 规则识别成重复固定任务，已改为正例/反例前缀；复核原 25 项完全一致。未改变检查器或生产规则。完整 Git 直连仍因 DNS 失败（实际退出 128），仅执行聚焦格式检查；未重跑 51 项历史测试、完整检出扫描或 H3。候选只修改两份已有维护 Markdown，保留原任务、路由及官方结构。下一轮优先 Ref2VA 职责与局部修订，实际生成仍待环境和授权。
 
 ## Ref2VA 素材职责与局部修订验收（2026-12-01）
 
-基线 `2cf0f70415306d9149d0b766cac2dfa351603527`。完成[合成 Ref2VA 纵向验收](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#ref2va-素材职责与局部修订验收2026-12-01)，固定六字段、4 个图片/1 个动作视频/1 个音色的假设槽位及两镜样本；实际没有资产文件或加载日志。复原并核对两份原版检查器 Blob，Python 3.13.5 实际重跑 3 次格式检查（2 正例通过、越界标签拦截）和 7 次版本比较（1 正例通过但需复核、4 越权/结构反例拦截、2 属性/音色语义反例通过结构但提示人工复核）。初稿误用音频关系标记，原格式程序未拒绝；核对官方 Ref2VA 指南后纠正并重跑，记录下一轮可评估的枚举检查缺口。保留原有语义终审，不将人工推断当作自动验证。Git 直连实际退出 128（DNS），未重跑完整仓库扫描及历史 51 项测试；未运行实际模型或独立 Agent。仅两份既有维护 Markdown 变化，生产规则、检查器与原 25 项任务不改。
+基线 `2cf0f70415306d9149d0b766cac2dfa351603527`。完成[合成 Ref2VA 纵向验收](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md#ref2va-素材职责与局部修订验收2026-12-01)，固定六字段、4 个图片/1 个动作视频/1 个音色的假设槽位及两镜样本；实际没有资产文件或加载日志。复原并核对两份原版检查器 Blob，Python 3.13.5 实际重跑 3 次格式检查（2 正例通过、越界标签拦截）和 7 次版本比较（1 正例通过但需复核、4 越权/结构反例拦截、2 属性/音色语义反例通过结构但提示人工复核）。初稿误用音频关系标记，原格式程序未拒绝；核对官方 Ref2VA 指南后纠正并重跑，记录下一轮可评估的枚举检查缺口。保留原有语义终审，不将人工推断当作自动验证。Git 直连实际退出 128（DNS），未重跑完整仓库扫描及历史 51 项测试；未运行实际模型或独立 Agent。仅两份既有维护 Markdown 变化，生产规则、检查器与原 25 项任务不改。
 
 ## Ref2VA 关系标记枚举校验（2026-12-01）
 
@@ -168,7 +179,7 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 
 ## R03/R07 执行深度对照（2026-12-01）
 
-基线 `732991657cce92e93221b9e136d46661c36933ef`。在原回归档案保存[实际文字交付](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#r03-与-r07不同执行深度的实际文字交付2026-12-01)：R03 为 L1、15 秒固定猫窗边 T2VA 完整 1160，正文 980 字符，样本 Blob 49a0e3f1b79af8ad26e548f702c4c636efd81977；R07 为 L3 原创《潮线》三段 30 秒六镜导演方案，工业机甲与两栖生物功能造型、共同空间及两处接点，唯一堤岸损伤 D1 由第一段产生并延续到末尾，无 H3 编译。新设计的造型、时长分配、画幅和动作细节明确属于导演选择。实际读取指定入口、相关专项与官方基础模式指南；用当前执行者反查用户锁定项及跨段继承。已见预期答案，不是独立 Agent 盲测；不构造或提交虚假 observations，不报告路由准确率或耗时改善。R03 本地原检查器 SHA 与基线一致（70def59d3f54f26ba28796e4e8443038dd0156da），Python 3.13.5 实际退出 0（1 段、3 字段、1 镜）；R07 不适用模型格式检查。Git 直连重新尝试退出 128，未重跑全仓扫描/57 项单测或 H3。本轮无明确生产规则缺口，只修改两份既有维护文档，原 25 项固定 H3 案例和 10 项调度输入不变。下一步优先真实样片或独立 Agent 证据，无新证据不再重复提交。
+基线 `732991657cce92e93221b9e136d46661c36933ef`。在原回归档案保存[实际文字交付](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md#r03-与-r07不同执行深度的实际文字交付2026-12-01)：R03 为 L1、15 秒固定猫窗边 T2VA 完整 1160，正文 980 字符，样本 Blob 49a0e3f1b79af8ad26e548f702c4c636efd81977；R07 为 L3 原创《潮线》三段 30 秒六镜导演方案，工业机甲与两栖生物功能造型、共同空间及两处接点，唯一堤岸损伤 D1 由第一段产生并延续到末尾，无 H3 编译。新设计的造型、时长分配、画幅和动作细节明确属于导演选择。实际读取指定入口、相关专项与官方基础模式指南；用当前执行者反查用户锁定项及跨段继承。已见预期答案，不是独立 Agent 盲测；不构造或提交虚假 observations，不报告路由准确率或耗时改善。R03 本地原检查器 SHA 与基线一致（70def59d3f54f26ba28796e4e8443038dd0156da），Python 3.13.5 实际退出 0（1 段、3 字段、1 镜）；R07 不适用模型格式检查。Git 直连重新尝试退出 128，未重跑全仓扫描/57 项单测或 H3。本轮无明确生产规则缺口，只修改两份既有维护文档，原 25 项固定 H3 案例和 10 项调度输入不变。下一步优先真实样片或独立 Agent 证据，无新证据不再重复提交。
 
 ## 关键创意择优与分镜静态证据（2026-12-01）
 
@@ -180,11 +191,11 @@ Git 直连受限时，使用连接器读取固定版本源码，将四个原始 
 
 ## 十领域研究与正文有效信息对照（2026-12-01）
 
-基线 `9053ef452f72d348c0b3a99e50e4c3843c700659`。针对用户关于深度及 Skill 扩充风险的询问，完成[十领域专业研究](.agents/skills/short-video-production/references/technique-findings.md#十领域深度对照与上下文负荷控制2026-12-01)及[四份文字样本](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#研究转写与有效信息对照2026-12-01)。明确将专业知识储备、当前任务加载、模型正文和实际效果分开。复用原格式检查器，实际 4 次 CLI 全部退出 0；人工判定 O01 B 保留独有信息，C 虽格式通过但缺必要承托条件，故拒绝。A/B/C 正文分别 1740/1494/1405 字符，非 token 或性能指标。《交班》12 秒双人两镜 1513 字符，比较构图并保留完整四阶段设计。以上由同一当前执行者手工完成，不是两个 Skill 版本的独立 A/B。实际 Git 直连退出 128（DNS）；一篇 Deakins masterclass 返回 403、Pixar 课程目录打开无正文，未以其未读正文为依据。无 H3、盲测、实际 Agent 加载与耗时数据，未重跑 57 项测试。仅三份既有维护文档修改，所有生产 Skill、脚本和路由均保持字节不变；不提高普通创作默认加载成本。下一轮以新作品或实际证据驱动，不重复堆叠规则。
+基线 `9053ef452f72d348c0b3a99e50e4c3843c700659`。针对用户关于深度及 Skill 扩充风险的询问，完成[十领域专业研究](.agents/skills/short-video-production/references/technique-findings.md#十领域深度对照与上下文负荷控制2026-12-01)及[四份文字样本](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md#研究转写与有效信息对照2026-12-01)。明确将专业知识储备、当前任务加载、模型正文和实际效果分开。复用原格式检查器，实际 4 次 CLI 全部退出 0；人工判定 O01 B 保留独有信息，C 虽格式通过但缺必要承托条件，故拒绝。A/B/C 正文分别 1740/1494/1405 字符，非 token 或性能指标。《交班》12 秒双人两镜 1513 字符，比较构图并保留完整四阶段设计。以上由同一当前执行者手工完成，不是两个 Skill 版本的独立 A/B。实际 Git 直连退出 128（DNS）；一篇 Deakins masterclass 返回 403、Pixar 课程目录打开无正文，未以其未读正文为依据。无 H3、盲测、实际 Agent 加载与耗时数据，未重跑 57 项测试。仅三份既有维护文档修改，所有生产 Skill、脚本和路由均保持字节不变；不提高普通创作默认加载成本。下一轮以新作品或实际证据驱动，不重复堆叠规则。
 
 ## 跨题材原创导演文字验证（2026-12-01）
 
-基线 `cfd547a19d672b08676e50f0c6fe2e44ef0c6c92`。实际完成[三份完整导演与模型正文](.agents/skills/short-video-supervisor/references/h3-regression-cases.md#跨题材原创导演文字验证2026-12-01)：《潮线·反制》12秒双镜独立艺术候选（非整片 V3 或固定 R07 替换）、《门槛》12秒双镜中文对白及亲情表演、《折光》10秒单镜产品遮挡与光学展示。三份原版格式 CLI 实际退出0，正文字符2243/1691/1748；样本 Blob 与实际本地测试字节一致。语义自审修正一处旧缺口措辞及一处前景揭示关系；既有规则足够，不改生产文件。仅两份维护文档修改，固定25例和10项调度输入保留。未运行实际模型、图像或独立 Agent，未重跑旧57项测试；无质量提升、token 或运行时测量结论。下一步只响应真实创作需求或实证缺口。
+基线 `cfd547a19d672b08676e50f0c6fe2e44ef0c6c92`。实际完成[三份完整导演与模型正文](.agents/skills/short-video-supervisor/references/h3-regression-archive-2026-12.md#跨题材原创导演文字验证2026-12-01)：《潮线·反制》12秒双镜独立艺术候选（非整片 V3 或固定 R07 替换）、《门槛》12秒双镜中文对白及亲情表演、《折光》10秒单镜产品遮挡与光学展示。三份原版格式 CLI 实际退出0，正文字符2243/1691/1748；样本 Blob 与实际本地测试字节一致。语义自审修正一处旧缺口措辞及一处前景揭示关系；既有规则足够，不改生产文件。仅两份维护文档修改，固定25例和10项调度输入保留。未运行实际模型、图像或独立 Agent，未重跑旧57项测试；无质量提升、token 或运行时测量结论。下一步只响应真实创作需求或实证缺口。
 
 ## 生产资料静态负荷对照（2026-12-01）
 

@@ -4,22 +4,22 @@
 
 ## 12 种运镜
 
-| 运镜 | 摄影机或镜头怎么动 | 作用与应用 | H3 写法起点 |
+| 运镜 | 摄影机或镜头怎么动 | 作用与应用 | H3 官方写法起点 |
 | --- | --- | --- | --- |
-| 固定 | 机位和构图保持稳定 | 把注意力留给表演或画中事件。冷幽默、对白、观察道具动作 | `The camera holds a locked-off medium shot as ...` |
-| 推 | 机位向主体靠近 | 逐步集中注意。秘密揭晓、表情变化、压力增加 | `The camera slowly pushes from a medium shot to a close-up of ...` |
-| 拉 | 机位离开主体 | 逐渐露出环境与规模。收尾、孤独感、看清人物保护了什么 | `The camera pulls back, revealing ... behind the subject.` |
+| 固定 | 机位和构图保持稳定 | 把注意力留给表演或画中事件。冷幽默、对白、观察道具动作 | `The camera holds a static shot at medium framing as ...` |
+| 推 | 机位向主体靠近 | 逐步集中注意。秘密揭晓、表情变化、压力增加 | `The camera pushes in with small amplitude at slow speed toward ...` |
+| 拉 | 机位离开主体 | 逐渐露出环境与规模。收尾、孤独感、看清人物保护了什么 | `The camera pulls out at slow speed, revealing ... behind the subject.` |
 | 摇 | 机位位置固定，镜头左右转或上下转 | 沿视线揭示新信息。扫过室内、从脚边往上揭示巨物 | `The camera pans right ...` / `The camera tilts up from ... to ...` |
 | 移 | 整个机位横向平移 | 利用前后景视差揭示空间。沿街并排拍、从门框后露出人物 | `The camera trucks left past the foreground doorway, revealing ...` |
-| 跟 | 机位跟随运动主体，维持已选距离或角度 | 陪伴或紧迫。追逐、穿过走廊、跟住交战中的一人 | `The camera tracks alongside ... at a steady distance.` |
-| 升 | 整个机位升高 | 从人物打开到环境。阵列、城市、战场范围或俯看走位 | `The camera rises from shoulder height to reveal ... below.` |
-| 降 | 整个机位降低 | 把视线从空间收回人物或关键物件。从高处进入街道、落到道具旁 | `The camera descends from ... and settles at eye level with ...` |
-| 环绕 | 机位沿主体周围的弧线移动 | 改变前后景关系、展示主体体积。高光登场、对峙、产品展示 | `The camera arcs a quarter turn around ... and settles on ...` |
-| 手持晃动 | 带少量不规则位移和转动，画面重点仍可辨认 | 现场感、失衡或危险临近。冲突和慌忙走位 | `Slight handheld sway as ...; keep the face readable.` |
-| 甩镜 | 快速横摇，运动模糊短暂覆盖画面 | 突然把注意力甩向新事件，也可按相同方向拼接两段做转场 | `The camera whip-pans left and settles on ...` |
-| 滑动变焦（dolly zoom，原表称变焦推） | 机位后移加变焦拉近，或机位前移加变焦拉远，主体画面大小近似稳定 | 背景透视显著变化。真相揭露、心理失衡、察觉危险 | `The camera moves backward while the lens zooms in. The subject stays nearly the same size as the background appears to move closer.` |
+| 跟 | 机位跟随运动主体，维持已选距离或角度 | 陪伴或紧迫。追逐、穿过走廊、跟住交战中的一人 | `The camera follows in a tracking shot alongside ... at a steady distance.` |
+| 升 | 整个机位升高 | 从人物打开到环境。阵列、城市、战场范围或俯看走位 | `The camera pedestals up from shoulder height to reveal ... below.` |
+| 降 | 整个机位降低 | 把视线从空间收回人物或关键物件。从高处进入街道、落到道具旁 | `The camera pedestals down from ... and settles at eye level with ...` |
+| 环绕 | 机位沿主体周围的弧线移动 | 改变前后景关系、展示主体体积。高光登场、对峙、产品展示 | `In an arc shot, the camera moves smoothly around ... and settles on ...` |
+| 手持晃动 | 带少量不规则位移和转动，画面重点仍可辨认 | 现场感、失衡或危险临近。冲突和慌忙走位 | `The camera shakes slightly as ... while keeping the face readable.` |
+| 甩镜 | 快速横摇，运动模糊短暂覆盖画面 | 突然把注意力甩向新事件，也可按相同方向拼接两段做转场 | `The camera pans left with large amplitude at fast speed and settles on ...` |
+| 滑动变焦（dolly zoom，原表称变焦推） | 机位后移加变焦拉近，或机位前移加变焦拉远，主体画面大小近似稳定 | 背景透视显著变化。真相揭露、心理失衡、察觉危险 | `The camera pulls out while zooming in. The subject stays nearly the same size as the background appears to move closer.` |
 
-**推拉、变焦、升降各写实际动作。** 单纯变焦只改焦距。上摇改变镜头朝向，机位升高改变摄影机位置。大幅绕拍、滑动变焦和快速甩镜对低步数生成的稳定性要求较高，先试一段独立镜头。甩镜转场也可在剪辑里按方向与速度衔接。 [MiniMax 基础运镜指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) · [Adobe 滑动变焦说明](https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles/dolly-zoom-shot.html)
+**推拉、变焦、升降各写实际动作。** 单纯 `Zoom In / Zoom Out` 只改焦距，`Push In / Pull Out` 与 `Pedestal Up / Pedestal Down` 才会改变物理机位（大幅度或慢/快节奏按需附 `with small/large amplitude` 与 `at slow/fast speed`，详见 [H3 官方运镜词表与句式](../../h3-visual-prompting/references/shot-enhancement.md#h3-官方运镜词表与句式)）。甩镜与滑动变焦对低步数生成稳定性要求较高，建议先单测一段独立镜头或结合剪辑完成。 [MiniMax 基础运镜指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) · [Adobe 滑动变焦说明](https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles/dolly-zoom-shot.html)
 
 ## 特殊机位、运动与时间效果
 

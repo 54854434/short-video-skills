@@ -1,6 +1,6 @@
 ---
 name: directordesk-h3-previs
-description: 把普通剧本、分镜或 H3 提示词转换为可编辑的 DirectorDesk 本地白模预演工程，导出普通画面 MP4，并为 ComfyUI 1160 MiniMax H3 Ref2VA 绑定实际的视频参考。适用于需要把站位、走位、动作、机位或切镜写进工程的任务。
+description: 把普通剧本、分镜或 H3 提示词转换为可编辑的 DirectorDesk 本地白模预演工程，导出普通画面 MP4，并为 ComfyUI 1160 MiniMax H3 Ref2VA 绑定实际的视频参考（DirectorDesk 3D previs, camera blocking MP4 for H3 Ref2VA）。适用于需要把站位、走位、动作、机位或切镜写进工程的任务。
 ---
 
 # DirectorDesk 白模预演与 H3 多参

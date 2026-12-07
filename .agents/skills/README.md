@@ -23,6 +23,6 @@
 
 ## 按导演任务查阅
 
-按[专项路由表](short-video-supervisor/references/execution-plan.md#专项路由与取舍)查动作、摄影、表演、美术、声音等专题。制作身份参考可直接看[角色资产总览](h3-visual-prompting/references/reference-assets.md#完整角色资产总览)。复盘或比较写法时用[成片反馈](short-video-supervisor/references/review-loop.md#拿到样片后)与[固定回归任务](short-video-supervisor/references/h3-regression-cases.md)。
+按[专项路由表](short-video-supervisor/references/execution-plan.md#专项路由与取舍)查动作、摄影、表演、美术、声音等专题。制作身份参考可直接看[角色资产总览](h3-visual-prompting/references/reference-assets.md#完整角色资产总览)。复盘或比较写法时用[成片反馈](short-video-supervisor/references/sample-review.md#拿到样片后)与[固定回归任务](short-video-supervisor/references/h3-regression-cases.md)。
 
 维护入口见[仓库维护规范](../../MAINTENANCE.md)及[项目状态](../../PROJECT_STATUS.md)。安装或复制到本机时，保留各技能与相邻资料的相对位置。

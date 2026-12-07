@@ -3,11 +3,18 @@
 ## 四步 Turbo 的改写顺序
 
 1. **先锁住用户的意图。** 把角色身份、原对白、关键道具、时代与空间关系、时长、目标景别、画风和不能改变的结局记下来。用户只让背景动时保留主动作、景别、切点和口型。
-2. **先建立可见的静态条件，再推进动作。** 镜头开头写相机在哪、角色在哪、重要物品在哪、谁遮挡谁、光从哪里来。随后按起始状态、触发、变化、结果排动作。细节有画面或声音的证据。一次性给四步模型太多竞争动作时，优先保障本镜叙事动作，把其他动作变为弱背景、拆到下一镜或分段生成。
-3. **从局部增强开始。** 只润色画面或运动时先改对应镜头正文，T2VA 用 `integrated_multimodal_description`，Ref2VA 用 `detailed_description`。声响随动作变化时同步整体声景。引用或保留范围变化时，同步相应的素材定义、摘要、保留分析与调度。
+2. **先建立可见与光影条件，再推进动作。** 镜头开头定好景别、起幅机位高度（要求头脚全入画的镜头必须一开始从腰/胸高度起幅，勿同句写全身全入画又从地面/水线低位升镜，否则切镜前 1–2 秒易先裁头）、**具体主光方向/软硬/冷暖与表面材质反应**、角色位置、关键道具与前中后景遮挡。随后按「初态 → 触发 → 接触/承重与副运动 → 同步声响 → 末态停留」展开；长单镜用自然段落按节拍分段，避免把动作揉成一句干瘪梗概。一次性给快采蒸馏模型（含四步 Turbo 与六步 Pika Flex）太多竞争动作时，优先保障一条核心叙事链，把其余动势转为柔和背景或拆分到下一镜/下一段；涉及赤足/手指与浅水折射、水滴交互等精细接触的 4–6 秒短镜，机位优先锁定或极缓微调，聚焦「水漫静足」或「单次抬落滴水」中的一项为主变化，防趾缝与反光粘连。
+3. **从局部增强开始。** 只润色画面、质感或运动时先改对应镜头正文，T2VA/I2VA/FL2VA/L2VA 用 `integrated_multimodal_description`，Ref2VA 用 `detailed_description`。声响随动作变化时同步修订相应 `[Shot N]` 触发声与 `overall_soundscape`。引用或保留范围变化时，同步相应的素材定义、摘要、保留分析与调度。
 4. **按证据升级。** 保持种子、参考图及其顺序、长度、分辨率、采样器、步数与 LoRA 一致，先对照提示词。对关键信息仍不稳的镜头，再单独测试更清晰的参考、固定机位或更短的段。原生 R2V 的基础采样与四步 Turbo 是两套工作设置；对照基础模型时按官方原生分支使用匹配权重和采样设定。 [ComfyUI 原生 Turbo 与参考说明](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native)
 
-官方 Ref2VA 指南鼓励生成任务细写可见可听的信息，给出通常 350–500 英文词的参考范围。当前四步分支用实测来决定细节密度。短镜头保留有效的动作链，复杂镜头可写足各层次，再根据生成结果删去争抢注意力的细节。 [MiniMax 全参考详细描述规则](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)
+官方 Ref2VA 指南明确生成任务的 `detailed_description` 通常为 **350–500 英文词**（对白密集段优先容纳完整台词时序，视频编辑随源片复杂度增减，单个镜头不等于自动写短）；基础模式（T2VA/I2VA/FL2VA/L2VA）通常写到约 **150–300 英文词**的完整可拍分拍密度，再依四步实测删去真正争抢注意力的动作负担，而不是删掉光线、接触反应和停留时间。 [MiniMax 全参考详细描述规则](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md) · [ComfyUI H3 提示词指南](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
+
+### 五模式开场与质感声画基准
+
+- **关键帧三式路线（据官方基础模式指南）。** `I2VA` 先锚定 `<Picture 1>` 的画风、人物与布景位置，再写起势动作、连续推进与反应；`FL2VA` 默认保持单镜，聚焦初态、中段身体/道具/构图变化与差距逐步收窄，使末尾自然落入 `Picture 2`（不把首尾静态描写生硬并列）；`L2VA` 先建立兼容的较早状态，再写清晰路径与渐进收束直至末镜落入 `<Picture 1>`。关键帧与带场景/画风参考的 `Ref2VA` 均从输入图推导风格与光色，不套用互相打架的风格 buzzwords。
+- **光色、材质对比与反差。** 用具体光源与两种以上不同表面响应代替 `cinematic`、`photorealistic`、`8k`、`dramatic`、`beautiful lighting` 等无效空词，例如：`Cool overcast window light grazes the matte charcoal wool coat on her shoulder, while a narrow strip of warm amber hallway light slides across the dusty oak floor and rims the brass key.`（哑光织物吸光、木地板漫反射、金属边缘锐高光共同构成可拍质感）。
+- **物理化情绪与副运动。** 把抽象情绪（悲伤/焦虑/犹豫）落到目光方向、肩线微沉、拇指摩擦纸角、指节微紧停顿及呼吸起伏。明显位移必须带出衣摆、发丝、水滴、纸张折痕或尘埃的次级随动；静止或对话段落保留眨眼、呼吸和反光微变，防「雕像感」。严禁「话音刚落/时间仿佛静止/氛围瞬间拉满」及句末 `camera: ..., lighting: ...` 标签堆叠。
+- **32 kHz 原生声画三层对齐。** 对话 `(S1)` + `<d>[Language] ...</d>` 与触发硬音效/场内音乐紧贴动作写进 `[Shot N]`；`overall_soundscape` 写 **1–4 句**全片底噪/环境/物理声，**非刻意绝对静音不写 `N/A`**（如 `Quiet indoor room tone beneath steady distant rain...` 可防止模型自发乱加杂音）；`non_diegetic_music` 写 **1–3 句**「体裁与乐器演奏法 + 速度 + 随画面转折起伏的动态变化」，不用「悲伤配乐/史诗感」等空词，无配乐写 `N/A`。
 
 ## 让主体外形在画面里可辨认
 
@@ -15,6 +22,7 @@
 - 后续镜头沿用同一称呼和形体。按露出的部位重申必要特征，让外形随动作或镜头自然显露。大远景侧重可辨的剪影和相对尺度。画面切近、主体转身或完全出遮挡时，再交代此刻可见的细节。参考图锁定的外观按实际绑定职责继承，文字补充与画面一致的特征和需要变化的部分。
 - 用户强调「要看清」造型、鞋帽或配件时，先给那个细节一段可见的景别与停留。写清它在主体哪个位置、哪一段如何入画、和相邻颜色或表面的区分、何时抬镜或切向表情。进近、遮挡或柔光都可保留，只需核对它们发生在关键细节已读清之后。只在脸部近景提出全身服装细节时，先解决画框覆盖。
 - 成片外形过于通用，先查原提示词是否指定足够可见的识别特征。做文字对照时保持镜头、动作、场景和种子等设置一致。若同一特征在多个角度仍漂移，再考虑用身份参考或实际首帧约束。
+- **多人同框防串脸串装与媒介锁定。** 两人及以上入画时，在 `[Shot 1]` 开头即锁定各自画面左右（`frame-left` / `frame-right`）、相对朝向与差异鲜明的服饰廓形/主色，避免身份标签、配饰左右或服装颜色在中途互相串位。整段开场锁定单一清晰的视觉媒介（如实拍 35mm 自然电影感、2D 水彩手绘、风格化 3D CG 或毛毡定格），不把互斥风格词堆进同一镜。
 
 ## 把场景交互写进镜头正文
 
@@ -48,9 +56,25 @@
 
 ## 用运镜、切镜表达感情
 
-先写观众此刻要看见什么、何时意识到它，再选镜头语言。推进是摄影机实际靠近，变焦是焦距变化；摇镜转动机位的朝向，横移让机位在空间平移。运镜写进动作句，写清方向、幅度、速度、结束构图和触发时机。
+先写观众此刻要看见什么、何时意识到它，再选镜头语言。把运镜按官方**「运镜类型 + 幅度 + 速度」**自然融入 `[Shot N]` 动作句（不要在句末堆标签），写清起始景别、前景/中景纵深关系、焦域或拉焦变化、方向、幅度、速度、触发时机和结束构图。
 
-具体的英文机位写法和正反打、视线匹配、声音桥的适用场景见[拍摄与剪辑技法速查](../../short-video-production/references/camera-and-editing.md)。把技术名称转换为镜头起点、方向、终点和画面结果后写入 H3，跨镜声画关系可交给时间线处理。
+### H3 官方运镜词表与句式
+
+依据 MiniMax 官方基础模式指南，运镜由 **Motion type**、可选 **Amplitude**（仅微幅 `with small amplitude` 或大幅 `with large amplitude` 时写，常规中幅省略）与可选 **Speed**（仅慢速 `at slow speed` 或快速 `at fast speed` 时写，常规速度省略）构成，并配合浅景深或前景边缘穿出构建纵深视差：
+
+| 官方可用表达 | 物理含义与用法 |
+| --- | --- |
+| `Push In / Pull Out` | 摄影机机位真实向前/向后位移（透视和前景遮挡大小改变） |
+| `Zoom In / Zoom Out` | 机位不动、仅改变镜头焦距（适合无空间位移的凝视感缩放） |
+| `Pan Left / Pan Right` · `Tilt Up / Tilt Down` | 机位固定原地，镜头水平左右摇或上下俯仰 |
+| `Truck Left / Truck Right` · `Pedestal Up / Pedestal Down` | 整台摄影机横向平移或垂直升降（配合近远地标看视差） |
+| `Arc Shot` · `Tracking Shot` · `Static Shot` | 环绕主体移动 / 持续跟拍运动主体 / 机位与焦距完全静止 |
+| `Shake Slightly / Shake Strongly` · `POV` · `Roll Clockwise / Roll Counterclockwise` | 轻/强手持晃动 / 主观第一人称视角 / 沿镜轴顺逆时针滚转 |
+
+- **自然嵌句示例：** `The camera pushes in with small amplitude at slow speed past a softly blurred doorframe toward her trembling fingers, shifting sharp focus from the latch to the brass key.`（比只写 `slow push in` 多出前景景深与焦点交接证据。）
+- **常见硬切句式：** 后续 `[Shot N] At MM:SS.mmm,` 后接 `the camera cuts to` / `the shot cuts to` / `the shot transitions to` / `the shot changes to` / `the shot switches to`（仅在明确要换新视角、空间、状态或时间时切镜；小幅度改距离优先用镜内运镜）。 [MiniMax 基础模式运镜指南](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
+
+具体的中英文机位对照与正反打、视线匹配、声音桥适用场景见[拍摄与剪辑技法速查](../../short-video-production/references/camera-and-editing.md)。把技术名称转换为镜头起点、方向、终点和画面结果后写入 H3，跨镜声画关系可交给时间线处理。
 
 实际出片有机位不动、动错方向、主体靠自转代替摄影机运动或切点迟到时，用[运镜控制与分段验收](camera-control.md)先找可观察的失败，再决定简化提示、加参考或分段剪辑。
 

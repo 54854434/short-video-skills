@@ -37,4 +37,4 @@ ISO、镜头品牌、风格后缀、固定字数与固定光学数字是特定�
 - **走位与剧本压力测试。** 走位包对跟随站位图和画风串入分别测量，入口记录不全。本机试验按[走位图研究记录](../../short-video-production/references/technique-findings.md#走位图到底能控制什么)。剧本包的因果、移除节拍与最小改写适合诊断，峰值比例及反转间隔需对应具体类型和样片。
 - **Infinite Canvas 与资产到分镜。** 多机位图供选择，节拍图供排演，出片所需单格与版本从已核对资产中取。备份主参考与镜号清单，按[资产到导演稿](../../short-video-production/references/directing.md#先准备资产再完成分镜导演稿)标明来源及实际用途。
 
-文字验证检查格式、译写和实际引用。关于可执行程度与成片观感的结论按[逐事件验收](event-validation.md)记录。外部提示词习惯的增益按[同条件对照](review-loop.md#比较一句话增强的收益)复验。 [MiniMax 官方提示词技能](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/.agents/skills/h3-prompt-writing/SKILL.md) · [ComfyUI H3 指南](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)
+文字验证检查格式、译写和实际引用。关于可执行程度与成片观感的结论按[逐事件验收](event-validation.md)记录。外部提示词习惯的增益按[同条件对照](sample-review.md#比较一句话增强的收益)复验。 [MiniMax 官方提示词技能](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/.agents/skills/h3-prompt-writing/SKILL.md) · [ComfyUI H3 指南](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide)

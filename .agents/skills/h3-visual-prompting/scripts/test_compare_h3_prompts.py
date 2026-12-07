@@ -150,6 +150,37 @@ class RevisionTests(unittest.TestCase):
         self.assertTrue(r['manual_review_required'])
         self.assertIn('dialogue_context_changed', r['manual_review'][0]['reasons'])
 
+    def test_keyframe_mode_comparison_and_header_lock(self):
+        fl_a = (
+            'How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the '
+            '0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 8.00-second mark of the target video.\n\n'
+            'integrated_multimodal_description: [Shot 1] Starting from Picture 1, she lifts the umbrella and settles into Picture 2.\n'
+            'overall_soundscape: Rain on pavement.\n'
+            'non_diegetic_music: N/A'
+        )
+        fl_b = fl_a.replace('lifts the umbrella', 'lifts the umbrella with a metallic click')
+        res = compare(load_prompt(fl_a, 'fl2va', 8), load_prompt(fl_b, 'fl2va', 8), 'fl2va', allow_shots=[1])
+        self.assertEqual(res['status'], 'text_checks_passed')
+
+        fl_two_shots = fl_a.replace('Shot 1) aligns with the 8.00', 'Shot 2) aligns with the 8.00').replace(
+            'and settles into Picture 2.', '[Shot 2] At 00:04.000, she settles into Picture 2.'
+        )
+        locked = compare(load_prompt(fl_a, 'fl2va', 8), load_prompt(fl_two_shots, 'fl2va', 8), 'fl2va', allow_cuts=True)
+        self.assertIn('header_changed', locked['violations'])
+        unlocked = compare(load_prompt(fl_a, 'fl2va', 8), load_prompt(fl_two_shots, 'fl2va', 8),
+                           'fl2va', allow_cuts=True, allow_header=True)
+        self.assertEqual(unlocked['status'], 'text_checks_passed')
+
+    def test_wrapped_1160_slot_mismatch_rejected(self):
+        bad_wrapped = wrap(R.replace('<Picture 1>', '<Picture 2>'), '["角色:甲"]')
+        with self.assertRaisesRegex(ValueError, '<Picture 2> exceeds SCENE_INSTRUCTION slot count'):
+            load_prompt(bad_wrapped, 'ref2va', 10)
+
+    def test_wrapped_1160_enforces_declared_duration_when_none(self):
+        late = wrap(T.replace('00:04.000', '00:10.500'))
+        with self.assertRaisesRegex(ValueError, 'Cut times must increase and stay within the video duration'):
+            load_prompt(late, 't2va', None)
+
 
 if __name__ == '__main__':
     unittest.main()

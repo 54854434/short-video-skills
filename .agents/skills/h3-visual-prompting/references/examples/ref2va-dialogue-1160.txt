@@ -1,0 +1,48 @@
+[SHOT_START]
+### Video_001
+**标题**: 茶室对坐留白
+**时长**: 10 秒
+**景别**: 中近景转手部与眼神特写
+**运镜**: 缓慢小幅物理推近后同轴切近景
+**角色**: 林夏
+**场景**: 雨后老茶室包厢窗边
+**道具**: 青瓷盖碗、木桌面
+**动作描述**: 林夏在窗边轻触茶碗开口说完台词后静听，随后切近景抬眼看对方并轻放盖碗。
+**氛围光影**: 阴天北窗柔冷光打在深蓝棉麻袖口与瓷釉面，室内木柱后方略带暖灯反光
+
+===H3_PROMPT===
+subject_definitions:
+<Subject 1> is Lin Xia in <Picture 1>, wearing a dark-blue linen blouse with a subtle silver hairpin above her right ear.
+<Subject 2> is the wooden tea-room booth by the rain-wet window in <Picture 2>, with dark timber beams, soft overcast light, and a celadon lidded teacup on the table.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] In a two-shot tea-room exchange using <Subject 2>, <Subject 1> speaks one quiet line using the voice timbre referenced from <Audio 1>, then shifts the celadon cup as the shot cuts closer.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2]): fully_preserved - her facial proportions, silver hairpin side, and dark-blue linen blouse stay unchanged.
+<Subject 2> (appears in [Shot 1], [Shot 2]): fully_preserved - the window light, dark wood booth, and celadon teacup remain continuous.
+<Audio 1>: reference - guides the voice timbre of <Subject 1> without copying original speech content.
+
+detailed_description:
+Naturalistic live-action drama style with cool overcast daylight diffused through a frame-left rain-streaked wooden window, warm low interior lantern spill grazing the dark timber beams behind, and crisp material separation between matte dark-blue linen, damp hair strands, dark oiled walnut table wood, and glossy pale celadon porcelain.
+
+[Shot 1] Medium close-up inside the quiet tea-room booth of <Subject 2>, framing <Subject 1> (S1) seated on the right side of the dark walnut table angled slightly toward the unseen doorway off-left, leaving balanced negative space on the left beside the window lattice. Beside her left wrist, a celadon lidded teacup sits centered on a small matching saucer while thin silver-white steam curls slowly upward into a slant of cool window light and dark-green tea leaves rest faintly beneath the half-open lid edge. Raindrops streak slowly down the exterior glass pane behind her left shoulder, casting faint shifting shadows across the rough plaster wall. Soft overcast daylight defines the matte weave of her dark-blue linen sleeves, catches damp loose strands along her collarbone, and leaves a clean silver gleam on the hairpin above her right ear, while matte lacquer along a foreground wooden screen post blurs softly at the extreme right frame edge. Starting just past that foreground post, the camera pushes in with small amplitude at slow speed across the tabletop, letting the blurred timber post ease cleanly out of frame as sharp focus narrows onto her eyes and resting fingers. Holding her posture steady with shoulders relaxed, she rests her left fingertips lightly along the warm ceramic saucer rim without sliding the cup, draws a quiet breath that lifts her collarbone subtly, turns her gaze directly toward the left threshold, and speaks in the calm, lightly textured young female alto voice referenced from <Audio 1> at an unhurried, intimate pace: <d>[Chinese] 你先把伞收起来吧。</d> Immediately after the final syllable fades, her lips close cleanly together, her fingers rest motionless against the saucer, and she blinks once while rain still beads slowly outside the glass.
+
+[Shot 2] At 00:05.200, the camera cuts on the same side of the dialogue line to a tight close-up framing her lower face, eyes, dark-blue linen sleeve, and left hand over the celadon teacup. Shallow depth of field keeps the dark wood grain beside the saucer softly separated from her fingertips and brow while the silver hairpin edge remains dimly legible in soft bokeh above her ear. Maintaining the same calm posture and unhurried tempo from the end of Shot 1, she lets her thumb and index finger settle lightly over the warm domed porcelain lid, slides the teacup roughly one inch forward toward the center of the table with a soft crisp ceramic-on-wood scrape, then releases her fingers back onto the dark timber. Her linen cuff settles naturally against her wrist as she lifts her eyes across the frame toward the doorway, keeping her mouth gently closed through a calm two-second stillness hold while thin steam continues drifting through the cool window beam.
+
+overall_soundscape:
+Quiet wooden tea-room ambience beneath muffled exterior street air after rain continues through both shots. Light linen rustle accompanies her arm movement, followed by one soft porcelain scrape against dry timber in the second shot.
+
+non_diegetic_music:
+Sparse dry acoustic-guitar notes at a slow tempo enter softly after her line finishes, backed by a quiet low bowed string sustain that fades cleanly during the final hold.
+
+===SCENE_INSTRUCTION===
+{"slots":["角色:角色A","场景:场景A"]}
+
+===VIDEO_INSTRUCTION===
+{"slots":[]}
+
+===AUDIO_INSTRUCTION===
+{"slots":["音频:音色A"]}
+[SHOT_END]
