@@ -1,5 +1,7 @@
 # 短视频制作技能
 
+只记两个入口。视频创作使用 `$short-video-supervisor`，其余任务使用 [`$skill-dispatch`](.agents/skills/skill-dispatch/SKILL.md) 加一句目标。两套 MIT 授权的上游技能与许可证放在调度目录的离线包中，版本见 catalog.json。首次安装在仓库根目录运行 `python .agents/skills/skill-dispatch/restore.py`，将 100 个方法解包到菜单外。已有资料库时脚本会停止。
+
 这套 Codex 技能用于原创短片、单元剧和连载的剧本、角色与场景资产、分镜、MiniMax H3／ComfyUI 1160 提示词以及样片复盘。
 
 在此仓库的 Codex 对话中发送 `$short-video-supervisor` 加上具体任务，就能从调度台开始。只做某项工作时，可以直接用对应技能。
