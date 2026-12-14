@@ -45,7 +45,7 @@ class CheckerTests(unittest.TestCase):
             check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
 
     def test_strict_reference_coverage_requires_retention_row(self):
-        prompt = REF2VA.replace("<Subject 1>: fully_preserved - appearance.\n", "")
+        prompt = REF2VA.replace("<Subject 1>: fully_preserved - appearance.\n", "Appearance retained.\n")
         with self.assertRaisesRegex(ValueError, "missing a row for <Subject 1>"):
             check_body(prompt, "ref2va", 10, strict_reference_coverage=True)
 
